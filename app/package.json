@@ -21,6 +21,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "fixtures": "vitest run src/import/seeded-referrals.test.ts --update",
     "test:e2e": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build && npm run test:e2e"

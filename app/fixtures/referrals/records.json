@@ -1,0 +1,23 @@
+[
+  {
+    "id": "S-204118",
+    "name": "Aamina Warsame",
+    "dob": "03/14/1988",
+    "phone": "(507) 555-0142",
+    "memberId": "XJH-448-210"
+  },
+  {
+    "id": "S-310077",
+    "name": "Lan Thi Nguyen",
+    "dob": "11/02/1975",
+    "phone": "(507) 555-0171",
+    "memberId": "KLM-220-114"
+  },
+  {
+    "id": "S-118230",
+    "name": "Grace Holm",
+    "dob": "04/12/1990",
+    "phone": "(507) 555-0190",
+    "memberId": "TUV-300-118"
+  }
+]

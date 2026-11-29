@@ -1,0 +1,191 @@
+{
+  "file": "referrals_week43.csv",
+  "records": "records.json",
+  "today": "2026-10-28",
+  "rows": [
+    {
+      "row": 1,
+      "name": "Daniel Lee",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 2,
+      "name": "Grace Holm",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 3,
+      "name": "Amina Warsame Abdi",
+      "status": "review",
+      "flags": [
+        {
+          "check": "duplicate",
+          "severity": "review",
+          "action": "compare"
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "name": "Peter Lindqvist",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 5,
+      "name": "Santos, Maria",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 6,
+      "name": "Ahmed Farah",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 7,
+      "name": "J. Okafor",
+      "status": "held",
+      "flags": [
+        {
+          "check": "dob-missing",
+          "severity": "held",
+          "action": "request"
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "name": "Kelly Brooks",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 9,
+      "name": "Joan Albrecht",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 10,
+      "name": "Luis Ortega",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 11,
+      "name": "Rosa Delgado",
+      "status": "review",
+      "flags": [
+        {
+          "check": "id-masked",
+          "severity": "review",
+          "action": "mask"
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "name": "Hannah Steiner",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 13,
+      "name": "Omar Haji",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 14,
+      "name": "Nguyen Thi Lan",
+      "status": "note",
+      "flags": [
+        {
+          "check": "name-order",
+          "severity": "note"
+        }
+      ]
+    },
+    {
+      "row": 15,
+      "name": "Beth Larkin",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 16,
+      "name": "Hamza Yusuf",
+      "status": "review",
+      "flags": [
+        {
+          "check": "phone-length",
+          "severity": "review",
+          "action": "request"
+        }
+      ]
+    },
+    {
+      "row": 17,
+      "name": "Chen Wei",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 18,
+      "name": "Ruth Becker",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 19,
+      "name": "Sukarni",
+      "status": "note",
+      "flags": [
+        {
+          "check": "single-name",
+          "severity": "note"
+        }
+      ]
+    },
+    {
+      "row": 20,
+      "name": "Isaac Moore",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 21,
+      "name": "Marcus Webb",
+      "status": "held",
+      "flags": [
+        {
+          "check": "dob-future",
+          "severity": "held",
+          "action": "fixdate"
+        }
+      ]
+    },
+    {
+      "row": 22,
+      "name": "Noor Ali",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 23,
+      "name": "Evelyn Park",
+      "status": "ready",
+      "flags": []
+    },
+    {
+      "row": 24,
+      "name": "Tom Vang",
+      "status": "ready",
+      "flags": []
+    }
+  ]
+}
