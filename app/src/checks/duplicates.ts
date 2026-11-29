@@ -8,7 +8,7 @@ export type FieldResult = 'same' | 'close' | 'different' | 'missing'
 export type FieldCheck = { field: 'name' | 'dob' | 'phone' | 'memberId'; result: FieldResult; why?: string }
 export type DuplicateCheck = { score: number; flagged: boolean; fields: FieldCheck[]; nameOrderDiffers: boolean }
 
-/** Points out of 100. A name alone can't reach the flag line, because many people share a name. */
+// a name alone stays under FLAG_AT
 const POINTS = { nameSame: 30, nameClose: 20, dob: 30, phone: 20, memberId: 20 }
 const FLAG_AT = 40
 
@@ -21,7 +21,6 @@ function compareValues(a: string | null, b: string | null): FieldResult {
 
 const cleanMemberId = (value?: string | null) => (value ?? '').replace(/[^a-z0-9]/gi, '').toUpperCase() || null
 
-/** Scores how likely two records are the same person. It only ever reports: nothing is merged here. */
 export function checkDuplicate(incoming: Person, existing: Person): DuplicateCheck {
   const name = compareNames(incoming.name, existing.name)
   const dob = compareValues(parseDate(incoming.dob), parseDate(existing.dob))
@@ -30,7 +29,7 @@ export function checkDuplicate(incoming: Person, existing: Person): DuplicateChe
 
   const score = (name.result === 'same' ? POINTS.nameSame : name.result === 'close' ? POINTS.nameClose : 0) + (dob === 'same' ? POINTS.dob : 0) + (phone === 'same' ? POINTS.phone : 0) + (memberId === 'same' ? POINTS.memberId : 0)
 
-  // Spouses can share a phone and a plan. With different names, only a matching date of birth (twins, a typo) is worth a look.
+  // spouses often share a phone and plan, so with different names only a matching DOB counts
   const nameAgrees = name.result === 'same' || name.result === 'close'
   return {
     score,

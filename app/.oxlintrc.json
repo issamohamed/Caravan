@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  // oxlint runs ESLint's rule sets (core, typescript, react, react-hooks, jsx-a11y)
-  // without needing the TypeScript compiler API, which TypeScript 7 doesn't ship.
+  // oxlint instead of ESLint: typescript-eslint doesn't support TypeScript 7
   "plugins": ["typescript", "react", "jsx-a11y", "unicorn", "oxc", "import", "vitest"],
   "categories": {
     "correctness": "error",
@@ -16,22 +15,20 @@
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
 
-    // React Compiler rules. Caravan doesn't use the compiler, and the patterns they
-    // flag (live demo clocks read during render, latest-value refs) are intentional.
+    // React Compiler rules; the compiler isn't used
     "react/purity": "off",
     "react/refs": "off",
     "react/set-state-in-effect": "off",
     "react/preserve-manual-memoization": "off",
 
-    // Labels here wrap their input with the text a level or two down.
+    // labels wrap their inputs
     "jsx-a11y/label-has-associated-control": ["error", { "depth": 4 }],
     "jsx-a11y/control-has-associated-label": ["error", { "depth": 4 }],
-    // Scroll areas get tabIndex={0} so keyboard users can scroll them (axe: scrollable-region-focusable).
+    // scrollable regions need tabIndex for keyboard access
     "jsx-a11y/no-noninteractive-tabindex": ["error", { "roles": ["tabpanel", "region"], "tags": ["pre", "ul"] }],
-    // Custom radio groups should move to native radios. Kept visible as warnings.
+    // TODO: move custom radio groups to native radios
     "jsx-a11y/prefer-tag-over-role": "warn",
 
-    // Style-only rules that would churn working code.
     "import/no-unassigned-import": "off",
     "unicorn/consistent-function-scoping": "off",
     "eslint/no-underscore-dangle": ["warn", { "allow": ["__CARAVAN_START__"] }]

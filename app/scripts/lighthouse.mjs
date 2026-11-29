@@ -1,9 +1,5 @@
-// Runs Lighthouse's accessibility audit on every page of the production build.
-// Usage: npm run build:site && npm run lighthouse
-//
-// Lighthouse isn't a project dependency: it runs through npx, with the Chrome installed on this machine
-// (set CHROME_PATH to use another one).
-// Fails if any page scores below 95 (the Stage 1 target).
+// Lighthouse accessibility scores per page. Run `npm run build:site` first.
+// Uses the installed Chrome (or CHROME_PATH). Fails below 95.
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { preview } from 'vite'
@@ -13,7 +9,7 @@ const BASE = `http://localhost:${PORT}`
 const MIN = 95
 const PAGES = ['/', '/case-study/', '/patient/#arrival', '/patient/#review', '/clinic/#/home', '/clinic/#/desk', '/clinic/#/review', '/clinic/#/insights']
 
-// Async on purpose: the preview server runs in this process and must keep answering while Lighthouse loads pages.
+// async: the preview server runs in this process and has to keep responding
 const run = promisify(execFile)
 const server = await preview({ preview: { port: PORT, strictPort: true, open: false }, logLevel: 'warn' })
 let failed = false

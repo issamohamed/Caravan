@@ -2,20 +2,14 @@ import { Check, ChevronLeft, ChevronRight, Compass, Minus, X } from 'lucide-reac
 import { useCallback, useEffect, useState } from 'react'
 import { cn } from './util'
 
-/**
- * A small guided tour for the gallery. It points at what to try and says when you've done it,
- * but it never moves on by itself: the visitor always presses Next.
- * Start it with `?tour` in the URL, for example /patient/?tour#arrival.
- */
+// Guided tour overlay. Starts when the URL has ?tour.
 export type TourStep = {
   title: string
   body: string
-  /** CSS selector for the element to point at. */
   target?: string
-  /** Returns true once the visitor has done what the step asks. Checked a few times a second. */
+  // polled while the step is open
   done?: () => boolean
   doneText?: string
-  /** A link shown on the last step. */
   cta?: { label: string; href: string }
 }
 
@@ -68,12 +62,11 @@ export function useTour(name: string, steps: TourStep[]) {
     }
   }, [active, step])
 
-  // When a step is done, open the panel again so the visitor sees the check mark and Next.
+  // reopen a hidden panel once the step is done
   useEffect(() => {
     if (done) setCollapsed(false)
   }, [done])
 
-  // Bring the thing to try into view when a step starts.
   useEffect(() => {
     if (!active || !step.target) return
     const id = window.setTimeout(() => {
@@ -115,7 +108,6 @@ export function useTour(name: string, steps: TourStep[]) {
   }
 }
 
-/** A ring drawn around the element the current step points at. */
 export function TourHighlight({ tour }: { tour: TourApi }) {
   if (!tour.active || !tour.box) return null
   const b = tour.box
@@ -128,7 +120,6 @@ export function TourHighlight({ tour }: { tour: TourApi }) {
   )
 }
 
-/** The step card. Used inline (in a layout column) or inside TourFloating. */
 export function TourPanel({ tour, className }: { tour: TourApi; className?: string }) {
   const { step, i, n, done } = tour
   const last = i === n - 1
@@ -186,10 +177,7 @@ export function TourPanel({ tour, className }: { tour: TourApi; className?: stri
   )
 }
 
-/**
- * The step card pinned to the window. It sits at the bottom left, and moves to the top
- * when the thing to try is low on the screen, so it never covers what it points at.
- */
+// flips to the top when the target is in the lower half, so it doesn't cover it
 export function TourFloating({ tour, className }: { tour: TourApi; className?: string }) {
   if (!tour.active) return null
   const b = tour.box

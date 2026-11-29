@@ -10,7 +10,6 @@ mkdirSync(outDir, { recursive: true })
 const patient = readFileSync('dist-mobile/patient/index.html', 'utf8')
 const clinic = readFileSync('dist-web/clinic/index.html', 'utf8')
 
-// One list of screens, shared with the gallery and the tests.
 const SCREENS = JSON.parse(readFileSync('src/site/screens.json', 'utf8'))
 
 function make(src, start, title, app) {

@@ -40,7 +40,6 @@ describe('check-in steps', () => {
   })
 })
 
-/* Principle 4: every decision has a reason and an audit entry. */
 describe('audit log', () => {
   it('adds entries to the top with a new id and a 24-hour time', () => {
     const s0 = initial()

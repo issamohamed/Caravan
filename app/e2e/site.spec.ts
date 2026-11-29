@@ -11,7 +11,6 @@ test.describe('gallery', () => {
     const cards = page.getByRole('main').locator('ul.grid > li > a')
     await expect(cards).toHaveCount(total)
 
-    // Every screenshot loads.
     const imgs = page.locator('ul.grid img')
     for (let i = 0; i < (await imgs.count()); i++) await imgs.nth(i).scrollIntoViewIfNeeded()
     const broken = await imgs.evaluateAll((els) => els.filter((el) => !(el as HTMLImageElement).complete || (el as HTMLImageElement).naturalWidth === 0).map((el) => el.getAttribute('src')))
@@ -74,7 +73,7 @@ test.describe('guided tours', () => {
 
     await page.getByRole('button', { name: /I’m at the clinic, start/ }).click()
     await expect(tour).toContainText('Nice, that’s it.')
-    // The tour never moves on by itself.
+    // no auto-advance
     await expect(tour).toContainText('step 1 of 8')
     await tour.getByRole('button', { name: 'Next' }).click()
     await expect(tour).toContainText('step 2 of 8')

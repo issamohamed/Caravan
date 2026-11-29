@@ -1,7 +1,6 @@
 import type { TourStep } from './Tour'
 
-/* The steps for the two guided tours. Each `done` check reads data attributes the apps put on
-   the page (data-screen, data-route and so on), so the tour never reaches into app state. */
+// `done` checks read the data-* attributes the apps put on the page
 
 const attr = (name: string) => document.querySelector(`[data-${name}]`)?.getAttribute(`data-${name}`) ?? ''
 const screen = () => attr('screen')

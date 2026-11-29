@@ -53,7 +53,6 @@ export type WebState = {
   liveEvent: LiveEvent | null
 }
 
-/** The demo's starting state. Exported for the tests. */
 export const initial = (): WebState => ({
   arrivals: structuredClone(seedArrivals),
   selected: 'warsame',
@@ -141,7 +140,6 @@ function runTick(s0: WebState): WebState {
   return s
 }
 
-/** Exported for the tests. */
 export function reducer(s: WebState, a: Act): WebState {
   switch (a.type) {
     case 'replace':

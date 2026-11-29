@@ -1,7 +1,4 @@
-/* Compares names with care. Spelling variants, a different name order, an initial or a single legal name
-   come back as "close", never as an error, and a person decides what they mean.
-   Name order is only ever judged against the record on file: guessing which names "come first" from the name itself
-   would be guessing someone's background. */
+// Name order is only compared against the record on file, never guessed from the name itself.
 
 export type NameComparison = { result: 'same' | 'close' | 'different' | 'missing'; why?: string; orderDiffers: boolean }
 
@@ -9,7 +6,7 @@ type Token = { key: string; text: string }
 type Kind = 'exact' | 'variant' | 'similar' | 'initial'
 type Pair = { shortIndex: number; longIndex: number; kind: Kind }
 
-/** Spelling variants that string similarity alone would miss. */
+// variants that Jaro-Winkler alone would miss
 const VARIANT_GROUPS = [
   ['aamina', 'amina', 'ameena'],
   ['mohamed', 'mohammed', 'muhammad', 'mohammad', 'mohamad', 'muhamed'],
@@ -29,13 +26,13 @@ const VARIANT_GROUPS = [
 ]
 const VARIANT_GROUP = new Map(VARIANT_GROUPS.flatMap((group, i) => group.map((name) => [name, i] as const)))
 
-/** How alike two spellings must be to count as close. High on purpose: "Jan" and "Jen" are different people. */
+// high enough that Jan and Jen stay different
 const SIMILAR_AT = 0.9
 const KIND_ORDER: Kind[] = ['exact', 'variant', 'similar', 'initial']
 
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/['’.]/g, '')
 
-/** Splits a name into parts. "Last, First" is read as First Last. */
+// 'Last, First' is read as First Last
 export function nameTokens(raw: string): Token[] {
   const [before, ...after] = raw.split(',')
   const ordered = after.length ? `${after.join(' ')} ${before}` : raw
@@ -50,7 +47,6 @@ export const isSingleName = (raw: string) => {
   return tokens.length === 1 && tokens[0].key.length > 1
 }
 
-/** Jaro-Winkler similarity from 0 to 1. It suits names because it rewards a shared start. */
 export function jaroWinkler(a: string, b: string) {
   if (a === b) return 1
   const reach = Math.max(0, Math.floor(Math.max(a.length, b.length) / 2) - 1)
@@ -90,7 +86,7 @@ function matchKind(a: string, b: string): Kind | null {
   return Math.min(a.length, b.length) >= 4 && jaroWinkler(a, b) >= SIMILAR_AT ? 'similar' : null
 }
 
-/** Pairs each part of the shorter name with a part of the longer one, best kind of match first. */
+// exact matches claim tokens first, then variants, then fuzzy, then initials
 function align(short: Token[], long: Token[]) {
   const pairs: Pair[] = []
   const usedLong = new Set<number>()

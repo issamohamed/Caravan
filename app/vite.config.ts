@@ -10,13 +10,13 @@ import { fileURLToPath } from 'node:url'
 const here = fileURLToPath(new URL('.', import.meta.url))
 const designDir = join(here, '..', 'design')
 
-/** The site is one multi-page build. These two modes make the single-file copies used by `npm run demo`. */
+// single-file builds for `npm run demo`
 const SINGLE_FILE: Record<string, string> = {
   mobile: 'patient/index.html',
   web: 'clinic/index.html',
 }
 
-/** Serves ../design at /design in dev and copies it into the build, so the gallery can link to the design history. */
+// serve ../design in dev and copy it into the build
 function designHistory(): Plugin {
   const types: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' }
   return {

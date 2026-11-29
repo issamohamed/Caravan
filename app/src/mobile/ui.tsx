@@ -19,7 +19,6 @@ export function BigButton({
   className?: string
   icon?: ReactNode
   type?: 'button' | 'submit'
-  /** Marks the button for the guided tour. */
   tour?: string
 }) {
   const tones = {

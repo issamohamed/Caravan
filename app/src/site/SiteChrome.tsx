@@ -4,7 +4,7 @@ import { cn } from '../shared/util'
 
 type Page = 'gallery' | 'case-study'
 
-/** `root` is the path from the current page back to the site root, such as '' or '../'. */
+// root: path back to the site root ('' or '../')
 export function SiteHeader({ root, current }: { root: string; current: Page }) {
   const home = root || './'
   const links: { href: string; label: string; page?: Page }[] = [

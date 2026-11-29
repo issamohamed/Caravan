@@ -52,7 +52,6 @@ describe('moving through the questions', () => {
   })
 })
 
-/* Principle 1: the wording follows the patient's answers, never their age. */
 describe('question 2 sets the wording', () => {
   const after = (meds: 'yes' | 'some' | 'no' | 'none') => run(preset('meds', at), answer({ meds }), next)
 
@@ -119,7 +118,6 @@ describe('Back', () => {
   })
 })
 
-/* Principle 2: help brings a person to the patient, and nothing is lost. */
 describe('help from the desk', () => {
   it('logs one help request and keeps the answers', () => {
     const start = run(preset('reason', at), answer({ reason: 'bp' }))

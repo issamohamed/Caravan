@@ -9,7 +9,7 @@ const records: ExistingRecord[] = [
   { id: 'S-310077', name: 'Lan Thi Nguyen', dob: '11/02/1975', phone: '(507) 555-0171', memberId: 'KLM-220-114' },
 ]
 
-/* The seeded problems from the roadmap, with row numbers matching the demo's import file. Each lists exactly the flags it should raise. */
+// row numbers match the demo's Imports screen
 const seeded: { label: string; row: ReferralRow; status: string; checks: string[]; action?: string }[] = [
   { label: 'spelling variant, same person', row: { row: 3, name: 'Amina Warsame Abdi', dob: '03/14/1988', phone: '(507) 555-0142', memberId: 'XJH-448-210' }, status: 'review', checks: ['duplicate'], action: 'compare' },
   { label: 'missing date of birth', row: { row: 7, name: 'J. Okafor', dob: '', phone: '(507) 555-0133' }, status: 'held', checks: ['dob-missing'], action: 'request' },
@@ -68,7 +68,6 @@ describe('checkRow()', () => {
     expect(result.flags[0].finding).toMatch(/different order/)
   })
 
-  /* Principle 3: checks flag; people decide. */
   it('never changes the row or the records it’s given', () => {
     const row = Object.freeze({ ...seeded[0].row })
     const frozen = Object.freeze(records.map((r) => Object.freeze({ ...r }))) as ExistingRecord[]
@@ -80,7 +79,6 @@ describe('checkRow()', () => {
     expect(checkRow(seeded[0].row, records, today)).toEqual(checkRow(seeded[0].row, records, today))
   })
 
-  /* Principle 5: spelling variants, family name first and a single legal name are "close" or a "note", never an error. */
   it.each(['Sukarni', 'Nguyen Thi Lan', 'Amina Warsame', 'Muhammad Ali', "Anne-Marie O'Brien", 'Nguyễn Lan'])('never holds a row because of the name “%s”', (name) => {
     const result = checkRow({ row: 2, name, dob: '01/01/1980', phone: '5075550100' }, records, today)
     expect(result.flags.some((f) => f.severity === 'held')).toBe(false)

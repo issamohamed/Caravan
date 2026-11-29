@@ -1,13 +1,12 @@
 import type { Flag } from './types'
 
-/* Dates are compared as ISO strings (YYYY-MM-DD), so time zones can't shift a day.
-   "Today" is always passed in: a check never reads the clock, so the same input always gives the same result. */
+// Dates are compared as ISO strings. `today` is passed in, never read from the clock.
 
 const MDY = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/
 const ISO = /^(\d{4})-(\d{2})-(\d{2})$/
 const pad = (n: number) => String(n).padStart(2, '0')
 
-/** Reads MM/DD/YYYY or YYYY-MM-DD and returns an ISO date, or null if it isn't a real calendar date. */
+// MM/DD/YYYY or YYYY-MM-DD -> ISO, or null if it isn't a real date
 export function parseDate(value?: string | null): string | null {
   const text = value?.trim() ?? ''
   const mdy = MDY.exec(text)
@@ -19,13 +18,12 @@ export function parseDate(value?: string | null): string | null {
   return `${year}-${pad(month)}-${pad(day)}`
 }
 
-/** Turns an ISO date into the MM/DD/YYYY the desk reads. */
 export function displayDate(iso: string) {
   const [year, month, day] = iso.split('-')
   return `${month}/${day}/${year}`
 }
 
-/** Findings never repeat an unreadable value, in case something like an SSN was typed into a date field. */
+// don't echo the raw value: it could be an SSN typed into the wrong column
 export function checkBirthDate(value: string | null | undefined, today: string): Flag | null {
   if (!value?.trim()) return { check: 'dob-missing', severity: 'held', finding: 'Date of birth is blank. Without it the record can’t be matched safely.', action: 'request' }
   const iso = parseDate(value)
@@ -34,7 +32,7 @@ export function checkBirthDate(value: string | null | undefined, today: string):
   return null
 }
 
-/** A blank end date means the coverage is open-ended. Coverage still counts on the day it ends. */
+// no end date means open-ended; the end date itself still counts as covered
 export function checkCoverageEnd(end: string | null | undefined, visitDate: string): Flag | null {
   if (!end?.trim()) return null
   const iso = parseDate(end)

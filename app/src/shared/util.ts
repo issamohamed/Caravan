@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 
 export const cn = (...v: ClassValue[]) => clsx(v)
 
-/** Link back to the gallery: the site root on the gallery site, or index.html next to the single-file copies in demo/. */
+// the single-file copies sit next to demo/index.html
 export const galleryHref = __SITE__ ? '../' : 'index.html'
 
 /** The screen a file should open on: hash wins, then the per-file start value. */

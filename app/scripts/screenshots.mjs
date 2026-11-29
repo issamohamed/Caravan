@@ -1,9 +1,4 @@
-// Takes the gallery's screenshots from the production build, with Playwright.
-// Usage: npm run shots   (builds, runs this, then builds again so dist/ has the new images)
-//
-// Writes public/shots/<app>-<screen>.jpg for every screen in src/site/screens.json, one shot of the
-// first desk board mockup for the case study, and docs/screenshots/site-gallery.png for the README.
-// The images are committed, so the site build itself never needs a browser.
+// Gallery screenshots from the production build. Run with `npm run shots`.
 import { chromium } from '@playwright/test'
 import { cpSync, mkdirSync, readFileSync } from 'node:fs'
 import { preview } from 'vite'
@@ -12,7 +7,7 @@ const SCREENS = JSON.parse(readFileSync('src/site/screens.json', 'utf8'))
 const OUT = 'public/shots'
 const PORT = 4179
 const BASE = `http://localhost:${PORT}/`
-// A fixed morning, so greetings and clocks look the same on every run.
+// fixed time so greetings and clocks don't change between runs
 const MORNING = new Date('2026-10-28T09:20:00')
 
 mkdirSync(OUT, { recursive: true })

@@ -1,6 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// Smoke and accessibility tests run against the production build, at desktop and phone sizes.
 const PORT = 4180
 const CI = !!process.env.CI
 

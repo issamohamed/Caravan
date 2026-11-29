@@ -1,5 +1,3 @@
-# Runs on GitHub once the repo is there. Nothing here deploys anything:
-# the site goes to Cloudflare Pages only with the owner's permission.
 name: CI
 
 on:

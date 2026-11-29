@@ -37,7 +37,6 @@ describe('gradeLabel()', () => {
   })
 })
 
-/* Project rule: keep simple wording at grade 5 or below. These guard the copy the patient sees. */
 describe('simple wording stays at grade 5 or below', () => {
   const phone = Object.entries(questions).map(([id, q]) => [id, q.simple.title] as const)
   it.each(phone)('patient app question %s', (_id, text) => {

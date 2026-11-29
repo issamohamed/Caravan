@@ -12,15 +12,14 @@ export type RowResult = {
   name: string
   status: 'ready' | Severity
   flags: Flag[]
-  /** The referral note with ID-shaped numbers hidden. This is the only copy of the note to keep. */
+  // masked copy of the note
   note: string | null
-  /** Records worth comparing, closest first. */
+  // closest first
   matches: { recordId: string; check: DuplicateCheck }[]
 }
 
 const WORST_FIRST: Severity[] = ['held', 'review', 'note']
 
-/** Runs every check on one referral row. `today` is an ISO date. The inputs are never changed. */
 export function checkRow(row: ReferralRow, records: ExistingRecord[], today: string): RowResult {
   const note = checkNote(row.note)
   const compared = records.map((record) => ({ recordId: record.id, check: checkDuplicate(row, record) }))

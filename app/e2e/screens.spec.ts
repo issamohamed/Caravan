@@ -1,9 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { SCREENS, seriousViolations, settle, watchErrors } from './helpers'
 
-// One smoke test per screen: it opens with the right heading, axe finds no serious
-// accessibility violations, and nothing is logged to the console as an error.
-
 for (const sc of SCREENS.patient) {
   test(`patient · ${sc.num} ${sc.title}`, async ({ page }) => {
     const errors = watchErrors(page)

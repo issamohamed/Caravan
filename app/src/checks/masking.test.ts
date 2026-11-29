@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { checkNote, MASK, maskIds } from './masking'
 
-/* Test numbers start with 000 or 900, which are never issued as real SSNs. */
+// SSNs starting with 000 or 900 are never issued
 
 describe('maskIds()', () => {
   it.each(['000-12-3456', '000 12 3456', '000.12.3456', '000123456', 'SSN:000123456', 'SSN-000-12-3456', 'ID000123456'])('hides %s', (value) => {
@@ -28,7 +28,6 @@ describe('maskIds()', () => {
   })
 })
 
-/* Principle 6: ID-shaped numbers are never stored unmasked. */
 describe('checkNote()', () => {
   it('masks the seeded SSN-shaped number and flags it for a person to confirm', () => {
     const result = checkNote('Prior chart lists SSN 000-12-3456, please update.')

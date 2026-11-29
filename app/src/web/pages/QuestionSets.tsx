@@ -155,7 +155,7 @@ export function QuestionSets() {
                             <textarea
                               id={`${it.id}-${w}`}
                               rows={3}
-                              // The person just pressed Edit, so focus moves into the editor they opened.
+                              // focus the editor the user just opened
                               // oxlint-disable-next-line jsx-a11y/no-autofocus
                               autoFocus={w === 'simple'}
                               value={draft[w]}

@@ -1,8 +1,7 @@
 import type { Flag } from './types'
 
-/* Hides ID-shaped numbers in free text. The result never keeps the original number, so it can't be stored by accident.
-   It catches SSN-shaped numbers and runs of 9 or more digits. A bare 10-digit run could be a phone number or an ID,
-   so it's hidden to be safe. Formatted phone numbers, dates and ZIP codes are left alone. */
+// SSN-shaped numbers and runs of 9+ digits. A bare 10-digit run could be a phone or an ID, so it gets masked too.
+// Formatted phones, dates and ZIP codes are left alone.
 
 export const MASK = '[number hidden]'
 
@@ -25,7 +24,6 @@ export function maskIds(text: string) {
   return { text: masked, ssnShaped, other }
 }
 
-/** Masks a referral note and flags it for a person to confirm. */
 export function checkNote(note?: string | null): { text: string | null; flag: Flag | null } {
   if (!note) return { text: note ?? null, flag: null }
   const { text, ssnShaped, other } = maskIds(note)
