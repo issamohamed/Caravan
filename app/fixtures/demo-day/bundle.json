@@ -5,6 +5,186 @@
     {
       "resource": {
         "resourceType": "Practitioner",
+        "id": "osei",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "9999000001"
+          }
+        ],
+        "name": [
+          {
+            "family": "Osei",
+            "given": [
+              "Maya"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/osei"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "hale",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "9999000002"
+          }
+        ],
+        "name": [
+          {
+            "family": "Hale",
+            "given": [
+              "Ruth"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/hale"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "shah",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "9999000003"
+          }
+        ],
+        "name": [
+          {
+            "family": "Shah",
+            "given": [
+              "Priya"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/shah"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "brandt",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "9999000004"
+          }
+        ],
+        "name": [
+          {
+            "family": "Brandt",
+            "given": [
+              "Lars"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/brandt"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "patel",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "9999000005"
+          }
+        ],
+        "name": [
+          {
+            "family": "Patel",
+            "given": [
+              "Anita"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/patel"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Practitioner",
         "id": "e321e0ea-cf32-3fde-86ab-fe87b636aa54",
         "meta": {
           "security": [
@@ -111,6 +291,548 @@
       "request": {
         "method": "PUT",
         "url": "Practitioner/a9131cc7-c662-33aa-9433-aa06249817dd"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "kerr",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-118402"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Kerr",
+            "given": [
+              "Thomas"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(507) 555-0110",
+            "use": "mobile"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1961-07-02",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US",
+                  "display": "English (United States)"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/kerr"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "nguyen",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-230871"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "Nguyen Thi Lan",
+            "family": "Nguyen",
+            "given": [
+              "Thi",
+              "Lan"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(507) 555-0123",
+            "use": "mobile"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1974-11-19",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US",
+                  "display": "English (United States)"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/nguyen"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "warsame",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/individual-pronouns",
+            "extension": [
+              {
+                "url": "value",
+                "valueCodeableConcept": {
+                  "text": "she/her"
+                }
+              }
+            ]
+          }
+        ],
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-204118"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Warsame",
+            "given": [
+              "Aamina"
+            ]
+          },
+          {
+            "use": "usual",
+            "family": "Warsame",
+            "given": [
+              "Amina"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(507) 555-0142",
+            "use": "mobile"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1988-03-14",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "so",
+                  "display": "Somali"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/warsame"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "warsame-referral",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-604311"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Warsame Abdi",
+            "given": [
+              "Amina"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "507-555-0142",
+            "use": "mobile"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1988-03-14",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US",
+                  "display": "English (United States)"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/warsame-referral"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "delgado",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-309554"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Delgado",
+            "given": [
+              "Rosa"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(507) 555-0156",
+            "use": "mobile"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1957-05-30",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US",
+                  "display": "English (United States)"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/delgado"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "lee",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-412090"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Lee",
+            "given": [
+              "Daniel"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(507) 555-0164",
+            "use": "mobile"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1990-01-08",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US",
+                  "display": "English (United States)"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/lee"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "sukarni",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-500327"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "Sukarni",
+            "given": [
+              "Sukarni"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(507) 555-0178",
+            "use": "mobile"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1949-09-23",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "id",
+                  "display": "Indonesian"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/sukarni"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "webb",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-511876"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Webb",
+            "given": [
+              "Marcus"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(507) 555-0189",
+            "use": "mobile"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1962-04-02",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US",
+                  "display": "English (United States)"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/webb"
       }
     },
     {
@@ -3604,6 +4326,267 @@
     {
       "resource": {
         "resourceType": "Coverage",
+        "id": "coverage-kerr",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "KTR-310-552",
+        "beneficiary": {
+          "reference": "Patient/kerr"
+        },
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-12-31"
+        },
+        "payor": [
+          {
+            "display": "Northstar Health Plan"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-kerr"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-nguyen",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "PLH-204-871",
+        "beneficiary": {
+          "reference": "Patient/nguyen"
+        },
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-12-31"
+        },
+        "payor": [
+          {
+            "display": "Prairie Lake Health"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-nguyen"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-warsame",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "XJH-448-210",
+        "beneficiary": {
+          "reference": "Patient/warsame"
+        },
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-09-30"
+        },
+        "payor": [
+          {
+            "display": "Northstar Health Plan"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-warsame"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-warsame-referral",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "xjh448210",
+        "beneficiary": {
+          "reference": "Patient/warsame-referral"
+        },
+        "period": {
+          "start": "2026-01-01"
+        },
+        "payor": [
+          {
+            "display": "Northstar Health Plan"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-warsame-referral"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-delgado",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "RDM-557-309",
+        "beneficiary": {
+          "reference": "Patient/delgado"
+        },
+        "period": {
+          "start": "2026-01-01"
+        },
+        "payor": [
+          {
+            "display": "Medicare"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-delgado"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-lee",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "DLR-901-412",
+        "beneficiary": {
+          "reference": "Patient/lee"
+        },
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-12-31"
+        },
+        "payor": [
+          {
+            "display": "Red Pine Health Plan"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-lee"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-sukarni",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "SKM-327-500",
+        "beneficiary": {
+          "reference": "Patient/sukarni"
+        },
+        "period": {
+          "start": "2026-01-01"
+        },
+        "payor": [
+          {
+            "display": "Medicare"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-sukarni"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-webb",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "MWN-876-511",
+        "beneficiary": {
+          "reference": "Patient/webb"
+        },
+        "period": {
+          "start": "2024-01-01",
+          "end": "2024-12-31"
+        },
+        "payor": [
+          {
+            "display": "Northstar Health Plan"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-webb"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
         "id": "coverage-8c5fa9a2-4100-1e1c-1287-7effbfe0c0d2",
         "meta": {
           "security": [
@@ -4984,6 +5967,38 @@
       "request": {
         "method": "PUT",
         "url": "Coverage/coverage-6c56f201-20c5-05fc-0fdd-c613ce93b885"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "referral-delgado",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "text": "Imaging"
+        },
+        "subject": {
+          "reference": "Patient/delgado"
+        },
+        "note": [
+          {
+            "text": "Prior chart lists SSN [number hidden], please update."
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ServiceRequest/referral-delgado"
       }
     },
     {
@@ -8990,7 +10005,152 @@
     {
       "resource": {
         "resourceType": "Appointment",
-        "id": "appt-001",
+        "id": "appt-kerr",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "checked-in",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "lab",
+              "display": "Lab only"
+            }
+          ],
+          "text": "Lab only"
+        },
+        "start": "2026-10-28T10:20:00-05:00",
+        "end": "2026-10-28T10:30:00-05:00",
+        "minutesDuration": 10,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/kerr"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-kerr"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-nguyen",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "arrived",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "new",
+              "display": "New patient"
+            }
+          ],
+          "text": "New patient"
+        },
+        "specialty": [
+          {
+            "text": "Cardiology"
+          }
+        ],
+        "start": "2026-10-28T10:30:00-05:00",
+        "end": "2026-10-28T11:10:00-05:00",
+        "minutesDuration": 40,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/nguyen"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/osei"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-nguyen"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-warsame",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "arrived",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "return",
+              "display": "Return visit"
+            }
+          ],
+          "text": "Return visit"
+        },
+        "specialty": [
+          {
+            "text": "Dermatology"
+          }
+        ],
+        "start": "2026-10-28T10:40:00-05:00",
+        "end": "2026-10-28T11:00:00-05:00",
+        "minutesDuration": 20,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/warsame"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/hale"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-warsame"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-delgado",
         "meta": {
           "security": [
             {
@@ -9001,6 +10161,214 @@
           ]
         },
         "status": "booked",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "lab",
+              "display": "Lab only"
+            }
+          ],
+          "text": "Lab only"
+        },
+        "serviceType": [
+          {
+            "text": "Imaging"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/referral-delgado"
+          }
+        ],
+        "start": "2026-10-28T10:45:00-05:00",
+        "end": "2026-10-28T10:55:00-05:00",
+        "minutesDuration": 10,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/delgado"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Radiology"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-delgado"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-lee",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "booked",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "return",
+              "display": "Return visit"
+            }
+          ],
+          "text": "Return visit"
+        },
+        "specialty": [
+          {
+            "text": "Endocrinology"
+          }
+        ],
+        "start": "2026-10-28T11:00:00-05:00",
+        "end": "2026-10-28T11:20:00-05:00",
+        "minutesDuration": 20,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/lee"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/shah"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-lee"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-sukarni",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "booked",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "new",
+              "display": "New patient"
+            }
+          ],
+          "text": "New patient"
+        },
+        "specialty": [
+          {
+            "text": "Neurology"
+          }
+        ],
+        "start": "2026-10-28T11:15:00-05:00",
+        "end": "2026-10-28T11:55:00-05:00",
+        "minutesDuration": 40,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/sukarni"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/brandt"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-sukarni"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-webb",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "arrived",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "sameday",
+              "display": "Same-day add-on"
+            }
+          ],
+          "text": "Same-day add-on"
+        },
+        "start": "2026-10-28T11:30:00-05:00",
+        "end": "2026-10-28T11:50:00-05:00",
+        "minutesDuration": 20,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/webb"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/patel"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-webb"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-001",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9047,7 +10415,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9094,7 +10462,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9135,7 +10503,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9176,7 +10544,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9217,7 +10585,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9264,7 +10632,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9311,7 +10679,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9358,7 +10726,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9405,7 +10773,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9446,7 +10814,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9493,7 +10861,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "checked-in",
         "appointmentType": {
           "coding": [
             {
@@ -9540,7 +10908,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "arrived",
         "appointmentType": {
           "coding": [
             {
@@ -9587,7 +10955,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "arrived",
         "appointmentType": {
           "coding": [
             {
@@ -9628,7 +10996,7 @@
             }
           ]
         },
-        "status": "booked",
+        "status": "arrived",
         "appointmentType": {
           "coding": [
             {

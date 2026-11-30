@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import committedJson from '../../fixtures/demo-day/bundle.json'
 import { checkCoverageEnd } from '../checks/dates'
-import type { AnyResource, Appointment, Bundle, Coverage, MedicationRequest, Patient, Practitioner } from '../fhir/types'
-import { buildDemoDay, DEMO_DAY, ROUTINES, type SyntheaOutput, WORDING_URL } from './demo-day'
+import type { AnyResource, Appointment, Bundle, Coverage, MedicationRequest, Patient, Practitioner, ServiceRequest } from '../fhir/types'
+import { WORDING_URL } from '../fhir/caravan'
+import { DEMO_DAY, ROUTINES } from './day'
+import { buildDemoDay, type SyntheaOutput } from './demo-day'
 
 // a small stand-in for Synthea output, with the fields the seed has to drop
 const PAYERS = ['Medicare', 'Medicaid', 'Dual Eligible', 'NO_INSURANCE', 'Acme Mutual']
@@ -66,6 +68,9 @@ function synthea(n: number, change: (patient: AnyResource, i: number) => void = 
 const resources = (b: Bundle) => (b.entry ?? []).map((e) => e.resource)
 const ofType = <T>(b: Bundle, type: string) => resources(b).filter((r) => r.resourceType === type) as T[]
 const minute = (iso = '') => iso.slice(11, 16)
+// the sample's own patients, not the hand-written stories
+const fromSample = (id = '') => /^(Patient\/)?p\d{3}$/.test(id)
+const sampleVisits = (b: Bundle) => ofType<Appointment>(b, 'Appointment').filter((a) => fromSample(a.participant[0].actor?.reference))
 
 const built = buildDemoDay(synthea(80))
 const committed = committedJson as unknown as Bundle
@@ -89,14 +94,20 @@ describe.each([
 
   it('points every reference at a resource in the bundle', () => {
     const ids = new Set((bundle.entry ?? []).map((e) => e.request?.url))
-    const refs = [...appointments.flatMap((a) => a.participant.map((p) => p.actor?.reference)), ...coverages.map((c) => c.beneficiary.reference), ...ofType<MedicationRequest>(bundle, 'MedicationRequest').map((m) => m.subject.reference)]
+    const refs = [
+      ...appointments.flatMap((a) => [...a.participant.map((p) => p.actor?.reference), ...(a.basedOn ?? []).map((b) => b.reference)]),
+      ...coverages.map((c) => c.beneficiary.reference),
+      ...ofType<MedicationRequest>(bundle, 'MedicationRequest').map((m) => m.subject.reference),
+      ...ofType<ServiceRequest>(bundle, 'ServiceRequest').map((r) => r.subject.reference),
+    ].filter((r) => r !== undefined)
     expect(refs.filter((r) => !ids.has(r))).toEqual([])
   })
 
   it('books every patient once, on the demo day, inside clinic hours', () => {
     const booked = appointments.map((a) => a.participant[0].actor?.reference)
     expect(new Set(booked).size).toBe(booked.length)
-    expect(booked.length).toBe(patients.length)
+    // the one record nobody booked: the duplicate the referral import made
+    expect(patients.filter((p) => !booked.includes(`Patient/${p.id}`)).map((p) => p.id)).toEqual(['warsame-referral'])
     for (const a of appointments) {
       expect(a.start?.slice(0, 10)).toBe(DEMO_DAY)
       expect(minute(a.start) >= '07:30' && minute(a.end) <= '17:00').toBe(true)
@@ -115,14 +126,28 @@ describe.each([
     }
   })
 
-  it('uses all four routines, and only lab visits have no provider', () => {
+  it('uses all four routines, and only lab visits have no doctor', () => {
     expect(new Set(appointments.map((a) => a.appointmentType?.coding?.[0].code))).toEqual(new Set(Object.keys(ROUTINES)))
-    for (const a of appointments) expect(a.participant.length === 1).toBe(a.appointmentType?.coding?.[0].code === 'lab')
+    for (const a of appointments) expect(a.participant.some((p) => p.actor?.reference?.startsWith('Practitioner/'))).toBe(a.appointmentType?.coding?.[0].code !== 'lab')
   })
 
-  it('gives the coverage check exactly four cards that ended before the visit', () => {
-    const flags = coverages.map((c) => checkCoverageEnd(c.period?.end, DEMO_DAY)).filter((f) => f !== null)
-    expect(flags.map((f) => f.check)).toEqual(['coverage-ended', 'coverage-ended', 'coverage-ended', 'coverage-ended'])
+  it('has the hand-written stories where they stand at 10:41', () => {
+    const status = Object.fromEntries(appointments.map((a) => [a.id, `${minute(a.start)} ${a.status}`]))
+    expect([status['appt-kerr'], status['appt-nguyen'], status['appt-warsame'], status['appt-delgado'], status['appt-lee'], status['appt-sukarni'], status['appt-webb']]).toEqual([
+      '10:20 checked-in',
+      '10:30 arrived',
+      '10:40 arrived',
+      '10:45 booked',
+      '11:00 booked',
+      '11:15 booked',
+      '11:30 arrived',
+    ])
+  })
+
+  it('gives the coverage check six cards that ended before the visit: four sampled, plus Warsame and Webb', () => {
+    const ended = coverages.filter((c) => checkCoverageEnd(c.period?.end, DEMO_DAY)?.check === 'coverage-ended').map((c) => c.beneficiary.reference)
+    expect(ended.length).toBe(6)
+    expect(ended).toEqual(expect.arrayContaining(['Patient/warsame', 'Patient/webb']))
   })
 
   it('saves a "Simple words" choice for five patients', () => {
@@ -133,7 +158,7 @@ describe.each([
   it('keeps no ID numbers, demographics, emails or provider contact details', () => {
     const text = JSON.stringify(bundle)
     expect(text).not.toMatch(/us-ssn|passport|Driver|us-core-race|us-core-ethnicity|geolocation|maiden|email|urn:uuid/)
-    for (const d of ofType<Practitioner>(bundle, 'Practitioner')) expect(Object.keys(d).toSorted()).toEqual(['gender', 'id', 'identifier', 'meta', 'name', 'resourceType'])
+    for (const d of ofType<Practitioner>(bundle, 'Practitioner')) expect(['telecom', 'address'].filter((key) => key in d)).toEqual([])
   })
 })
 
@@ -150,18 +175,17 @@ describe('buildDemoDay()', () => {
     expect(plans).toContain('Medicaid')
     expect(plans).toContain('Medicare and Medicaid')
     const covered = new Set(ofType<Coverage>(built, 'Coverage').map((c) => c.beneficiary.reference))
-    for (const p of ofType<Patient>(built, 'Patient')) expect(covered.has(`Patient/${p.id}`)).toBe(PAYERS[Number(p.id.slice(1)) % PAYERS.length] !== 'NO_INSURANCE')
+    for (const p of ofType<Patient>(built, 'Patient').filter((x) => fromSample(x.id))) expect(covered.has(`Patient/${p.id}`)).toBe(PAYERS[Number(p.id.slice(1)) % PAYERS.length] !== 'NO_INSURANCE')
   })
 
   it('keeps only active medicines, without visit links or dates', () => {
     const meds = ofType<MedicationRequest>(built, 'MedicationRequest')
-    expect(meds.length).toBe(ofType<Patient>(built, 'Patient').length)
+    expect(meds.length).toBe(sampleVisits(built).length)
     expect(meds.every((m) => m.status === 'active' && !('authoredOn' in m) && !('encounter' in m))).toBe(true)
   })
 
   it('books only as many visits as there are patients', () => {
-    const day = buildDemoDay(synthea(6))
-    expect(ofType<Appointment>(day, 'Appointment').length).toBe(6)
+    expect(sampleVisits(buildDemoDay(synthea(6))).length).toBe(6)
   })
 
   it('never books a patient who has died', () => {
@@ -171,6 +195,6 @@ describe('buildDemoDay()', () => {
       }),
     )
     expect(ofType<Patient>(day, 'Patient').map((p) => p.id)).not.toContain('p002')
-    expect(ofType<Appointment>(day, 'Appointment').length).toBe(5)
+    expect(sampleVisits(day).length).toBe(5)
   })
 })

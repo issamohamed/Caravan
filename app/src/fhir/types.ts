@@ -7,7 +7,7 @@ export type Identifier = { type?: CodeableConcept; system?: string; value?: stri
 export type Period = { start?: string; end?: string }
 export type Extension = { url: string; valueCode?: string; [key: string]: unknown }
 export type Meta = { security?: Coding[]; profile?: string[] }
-export type HumanName = { use?: string; family?: string; given?: string[]; prefix?: string[] }
+export type HumanName = { use?: string; text?: string; family?: string; given?: string[]; prefix?: string[] }
 export type ContactPoint = { system?: string; value?: string; use?: string }
 export type Address = { line?: string[]; city?: string; state?: string; postalCode?: string; country?: string; extension?: Extension[] }
 
@@ -52,10 +52,21 @@ export type MedicationRequest = Base<'MedicationRequest'> & {
 export type Appointment = Base<'Appointment'> & {
   status: string
   appointmentType?: CodeableConcept
+  serviceType?: CodeableConcept[]
+  specialty?: CodeableConcept[]
+  basedOn?: Reference[]
   start?: string
   end?: string
   minutesDuration?: number
   participant: { actor?: Reference; status: string }[]
+}
+
+export type ServiceRequest = Base<'ServiceRequest'> & {
+  status: string
+  intent: string
+  code?: CodeableConcept
+  subject: Reference
+  note?: { text: string }[]
 }
 
 export type Claim = Base<'Claim'> & { billablePeriod?: Period; insurance?: { coverage: Reference }[] }

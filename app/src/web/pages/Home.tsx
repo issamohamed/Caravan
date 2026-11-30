@@ -56,7 +56,11 @@ export function Home({ openPalette }: { openPalette: () => void }) {
       body: 'Arrivals, check-in routines and checks for the patient in front of you.',
       icon: <LayoutGrid size={22} />,
       color: 'bg-hot',
-      chip: <Chip tone="info">{c.checkedToday} of 42 checked in</Chip>,
+      chip: (
+        <Chip tone="info">
+          {c.checkedToday} of {c.arrivalsToday} checked in
+        </Chip>
+      ),
       cta: 'Desk board',
     },
     {

@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react'
 import { toast } from 'sonner'
+import { DEMO_NOW } from '../seed/day'
 import { fmtClock24, makeDemoClock } from '../shared/util'
 import {
-  arrivals as seedArrivals,
   auditSeed,
   fieldMap as seedFieldMap,
   importRows as seedRows,
@@ -23,7 +23,7 @@ import {
   type StepState,
 } from './data'
 
-export const clock = makeDemoClock(10, 41, 0)
+export const clock = makeDemoClock(DEMO_NOW.hours, DEMO_NOW.minutes, 0)
 export const nowHM = () => fmtClock24(clock())
 
 export type ImportState = {
@@ -53,8 +53,8 @@ export type WebState = {
   liveEvent: LiveEvent | null
 }
 
-export const initial = (): WebState => ({
-  arrivals: structuredClone(seedArrivals),
+export const initial = (arrivals: Arrival[]): WebState => ({
+  arrivals: structuredClone(arrivals),
   selected: 'warsame',
   phone: structuredClone(seedPhone),
   imp: {
@@ -198,8 +198,8 @@ type StoreCtx = {
 
 const Ctx = createContext<StoreCtx | null>(null)
 
-export function StoreProvider({ children, go }: { children: ReactNode; go: (route: string, focus?: string) => void }) {
-  const [s, dispatch] = useReducer(reducer, undefined, initial)
+export function StoreProvider({ children, go, arrivals }: { children: ReactNode; go: (route: string, focus?: string) => void; arrivals: Arrival[] }) {
+  const [s, dispatch] = useReducer(reducer, arrivals, initial)
   const ref = useRef(s)
   ref.current = s
 
@@ -262,11 +262,14 @@ export function useCounts() {
   return useMemo(() => {
     const help = s.phone.filter((p) => p.state === 'help').length
     const reviewOpen = s.queue.filter((q) => q.status === 'open').length
-    const checkedToday = 10 + s.arrivals.filter((a) => a.status === 'checked-in').length + s.phone.filter((p) => p.state === 'checked').length
-    const byPhone = 4 + s.phone.filter((p) => p.state === 'checked').length
+    // phone check-ins for people who aren't on the arrivals list yet
+    const phoneOnly = s.phone.filter((p) => !s.arrivals.some((a) => a.name === p.name))
+    const arrivalsToday = s.arrivals.length + phoneOnly.length
+    const checkedToday = s.arrivals.filter((a) => a.status === 'checked-in').length + phoneOnly.filter((p) => p.state === 'checked').length
+    const byPhone = s.arrivals.filter((a) => a.status === 'checked-in' && a.channel === 'phone').length + phoneOnly.filter((p) => p.state === 'checked').length
     const heldRows = s.imp.rows.filter((r) => r.status === 'held').length
     const readyRows = s.imp.rows.filter((r) => r.status === 'ready').length
     const reviewRows = s.imp.rows.filter((r) => r.status === 'review').length
-    return { help, reviewOpen, checkedToday, byPhone, heldRows, readyRows, reviewRows, arrivalsToday: 42 }
+    return { help, reviewOpen, checkedToday, byPhone, heldRows, readyRows, reviewRows, arrivalsToday }
   }, [s])
 }

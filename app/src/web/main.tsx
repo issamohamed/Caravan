@@ -10,10 +10,15 @@ import '@fontsource/atkinson-hyperlegible/latin-700.css'
 import '../styles/base.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { MockAdapter } from '../data/mock'
+import { DEMO_DAY } from '../seed/day'
 import { App } from './App'
+import { morningArrivals } from './morning'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+void new MockAdapter().day(DEMO_DAY).then((records) =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App arrivals={morningArrivals(records)} />
+    </StrictMode>,
+  ),
 )

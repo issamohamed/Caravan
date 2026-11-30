@@ -14,6 +14,7 @@ import { QuestionSets } from './pages/QuestionSets'
 import { ReviewQueue } from './pages/ReviewQueue'
 import { Routines } from './pages/Routines'
 import { CommandPalette, ROUTES, Shell, ShortcutsDialog, useGlobalKeys, useTheme, type RouteId } from './Shell'
+import type { Arrival } from './data'
 import { StoreProvider } from './store'
 
 const TITLES: Record<RouteId, string> = {
@@ -28,7 +29,7 @@ const TITLES: Record<RouteId, string> = {
   insights: 'Insights',
 }
 
-export function App() {
+export function App({ arrivals }: { arrivals: Arrival[] }) {
   const [route, setRoute] = useState<RouteId>(() => startRoute(ROUTES, 'home'))
   const [focus, setFocus] = useState<string | undefined>(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('f') ?? undefined)
   const [theme, setTheme] = useTheme()
@@ -64,7 +65,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <StoreProvider go={go}>
+      <StoreProvider go={go} arrivals={arrivals}>
         <Frame route={route} focus={focus} theme={theme} setTheme={setTheme} />
       </StoreProvider>
     </MotionConfig>

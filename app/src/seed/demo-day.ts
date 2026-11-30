@@ -1,27 +1,10 @@
-import type { AnyResource, Appointment, Bundle, Claim, Coding, Coverage, MedicationRequest, Patient, Practitioner } from '../fhir/types'
+import { MR_TYPE, MRN_SYSTEM, NPI_SYSTEM, ROUTINE_SYSTEM, testData, WORDING_URL } from '../fhir/caravan.ts'
+import type { AnyResource, Appointment, Bundle, Claim, Coverage, MedicationRequest, Patient, Practitioner } from '../fhir/types'
+import { at, DEMO_NOW, ROUTINES, type RoutineId } from './day.ts'
+import { STORIES, storyResources } from './stories.ts'
 
 // Turns Synthea output into one clinic day. Same input and seed, same day.
-// `npm run seed` runs this under plain Node, so only type imports here.
-
-export const DEMO_DAY = '2026-10-28'
-const OFFSET = '-05:00' // Minnesota, before the clocks change on Nov 1
-
-// .example is reserved, so these can never point at a real site
-const CARAVAN = 'https://caravan.example/fhir'
-export const MRN_SYSTEM = `${CARAVAN}/mrn`
-export const ROUTINE_SYSTEM = `${CARAVAN}/CodeSystem/routine`
-// what the patient picked on the Wording switch last time
-export const WORDING_URL = `${CARAVAN}/StructureDefinition/wording`
-
-const TEST_DATA: Coding = { system: 'http://terminology.hl7.org/CodeSystem/v3-ActReason', code: 'HTEST', display: 'test health data' }
-
-export const ROUTINES = {
-  return: { name: 'Return visit', minutes: 20 },
-  new: { name: 'New patient', minutes: 40 },
-  lab: { name: 'Lab only', minutes: 10 },
-  sameday: { name: 'Same-day add-on', minutes: 20 },
-} as const
-export type RoutineId = keyof typeof ROUTINES
+// `npm run seed` runs this under plain Node: imports need their .ts extension.
 
 const PROVIDERS = 3
 const SAME_DAY = 4
@@ -52,14 +35,16 @@ function shuffle<T>(items: T[], rand: () => number): T[] {
   return out
 }
 
-function unique(n: number, make: () => string): string[] {
+function unique(n: number, make: () => string, taken: string[] = []): string[] {
   const seen = new Set<string>()
-  while (seen.size < n) seen.add(make())
+  while (seen.size < n) {
+    const value = make()
+    if (!taken.includes(value)) seen.add(value)
+  }
   return [...seen]
 }
 
 const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
-const meta = () => ({ security: [TEST_DATA] })
 const digits = (rand: () => number, n: number) => Array.from({ length: n }, () => Math.floor(rand() * 10)).join('')
 const LETTERS = 'ABCDEFGHJKLMNPRSTUVWXYZ'
 const letters = (rand: () => number, n: number) => Array.from({ length: n }, () => LETTERS[Math.floor(rand() * LETTERS.length)]).join('')
@@ -111,7 +96,9 @@ function schedule(rand: () => number): Slot[] {
   return slots.toSorted((a, b) => a.start - b.start || (a.provider ?? -1) - (b.provider ?? -1))
 }
 
-const at = (minutes: number) => `${DEMO_DAY}T${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}:00${OFFSET}`
+// where each visit stands when the desk board opens
+const NOW = DEMO_NOW.hours * 60 + DEMO_NOW.minutes
+const statusAt = (start: number) => (start < NOW - 25 ? 'checked-in' : start < NOW + 5 ? 'arrived' : 'booked')
 
 export function buildDemoDay({ patients, practitioners }: SyntheaOutput, seed = 42): Bundle {
   const rand = random(seed)
@@ -123,8 +110,16 @@ export function buildDemoDay({ patients, practitioners }: SyntheaOutput, seed = 
   const slots = schedule(rand).filter((s) => s.provider === null || s.provider < doctors.length)
   const chosen = shuffle(people, rand).slice(0, slots.length)
 
-  const mrns = unique(chosen.length, () => `S-${digits(rand, 6)}`)
-  const memberIds = unique(chosen.length, () => `${letters(rand, 3)}-${digits(rand, 3)}-${digits(rand, 3)}`)
+  const mrns = unique(
+    chosen.length,
+    () => `S-${digits(rand, 6)}`,
+    STORIES.map((s) => s.mrn),
+  )
+  const memberIds = unique(
+    chosen.length,
+    () => `${letters(rand, 3)}-${digits(rand, 3)}-${digits(rand, 3)}`,
+    STORIES.map((s) => s.plan.memberId),
+  )
   const plans = chosen.map((c) => planFor(c.payer, rand))
   const canExpire = chosen.flatMap((_, i) => (plans[i] && plans[i] !== 'Medicare' ? [i] : []))
   const expired = new Map(
@@ -135,31 +130,40 @@ export function buildDemoDay({ patients, practitioners }: SyntheaOutput, seed = 
   // picked at random, never from age or anything else about the patient
   const simple = new Set(shuffle([...chosen.keys()], rand).slice(0, SIMPLE_WORDING))
 
-  const out: (Practitioner | Patient | Coverage | MedicationRequest | Appointment)[] = doctors.map((d) => ({
-    resourceType: 'Practitioner',
-    id: d.id,
-    meta: meta(),
-    identifier: d.identifier?.filter((i) => i.system === 'http://hl7.org/fhir/sid/us-npi'),
-    name: d.name?.map(({ family, given, prefix }) => ({ family, given, prefix })),
-    gender: d.gender,
-  }))
+  const stories = storyResources()
+  const out: AnyResource[] = [...stories.practitioners]
+  out.push(
+    ...doctors.map(
+      (d) =>
+        ({
+          resourceType: 'Practitioner',
+          id: d.id,
+          meta: testData(),
+          identifier: d.identifier?.filter((i) => i.system === NPI_SYSTEM),
+          name: d.name?.map(({ family, given, prefix }) => ({ family, given, prefix })),
+          gender: d.gender,
+        }) satisfies Practitioner,
+    ),
+  )
 
+  out.push(...stories.patients)
   chosen.forEach(({ patient: p }, i) => {
     out.push({
       resourceType: 'Patient',
       id: p.id,
-      meta: meta(),
+      meta: testData(),
       ...(simple.has(i) ? { extension: [{ url: WORDING_URL, valueCode: 'simple' }] } : {}),
-      identifier: [{ type: { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/v2-0203', code: 'MR' }] }, system: MRN_SYSTEM, value: mrns[i] }],
+      identifier: [{ type: MR_TYPE, system: MRN_SYSTEM, value: mrns[i] }],
       name: p.name?.filter((n) => n.use === 'official').map(({ use, family, given }) => ({ use, family, given })),
       telecom: p.telecom?.filter((t) => t.system === 'phone'),
       gender: p.gender,
       birthDate: p.birthDate,
       address: p.address?.map(({ line, city, state, postalCode, country }) => ({ line, city, state, postalCode, country })),
       communication: p.communication,
-    })
+    } satisfies Patient)
   })
 
+  out.push(...stories.coverages)
   chosen.forEach(({ patient: p }, i) => {
     const plan = plans[i]
     if (!plan) return
@@ -167,30 +171,34 @@ export function buildDemoDay({ patients, practitioners }: SyntheaOutput, seed = 
     out.push({
       resourceType: 'Coverage',
       id: `coverage-${p.id}`,
-      meta: meta(),
+      meta: testData(),
       // still "active": nobody updated the record, which is the problem the desk has to catch
       status: 'active',
       subscriberId: memberIds[i],
       beneficiary: { reference: `Patient/${p.id}` },
       period: end ? { start: '2025-01-01', end } : plan === 'Medicare' ? { start: '2026-01-01' } : { start: '2026-01-01', end: '2026-12-31' },
       payor: [{ display: plan }],
-    })
+    } satisfies Coverage)
   })
+
+  out.push(...stories.referrals)
 
   for (const { patient: p, meds } of chosen) {
     for (const m of meds) {
       out.push({
         resourceType: 'MedicationRequest',
         id: m.id,
-        meta: meta(),
+        meta: testData(),
         status: m.status,
         intent: m.intent,
         medicationCodeableConcept: m.medicationCodeableConcept,
         subject: { reference: `Patient/${p.id}` },
         dosageInstruction: m.dosageInstruction,
-      })
+      } satisfies MedicationRequest)
     }
   }
+
+  out.push(...stories.appointments)
 
   chosen.forEach(({ patient: p }, i) => {
     const slot = slots[i]
@@ -199,14 +207,14 @@ export function buildDemoDay({ patients, practitioners }: SyntheaOutput, seed = 
     out.push({
       resourceType: 'Appointment',
       id: `appt-${String(i + 1).padStart(3, '0')}`,
-      meta: meta(),
-      status: 'booked',
+      meta: testData(),
+      status: statusAt(slot.start),
       appointmentType: { coding: [{ system: ROUTINE_SYSTEM, code: slot.routine, display: name }], text: name },
       start: at(slot.start),
       end: at(slot.start + minutes),
       minutesDuration: minutes,
       participant: [{ actor: { reference: `Patient/${p.id}` }, status: 'accepted' }, ...(doctor ? [{ actor: { reference: `Practitioner/${doctor.id}` }, status: 'accepted' }] : [])],
-    })
+    } satisfies Appointment)
   })
 
   return {

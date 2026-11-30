@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { initial, reducer, type Act, type WebState } from './store'
+import demoDay from '../../fixtures/demo-day/bundle.json'
+import { recordsFor } from '../data/mock'
+import type { Bundle } from '../fhir/types'
+import { DEMO_DAY } from '../seed/day'
+import { morningArrivals } from './morning'
+import { initial as start, reducer, type Act, type WebState } from './store'
+
+const arrivals = morningArrivals(recordsFor(demoDay as unknown as Bundle, DEMO_DAY))
+const initial = () => start(arrivals)
 
 const run = (s: WebState, ...acts: Act[]) => acts.reduce(reducer, s)
 const ticks = (s: WebState, n: number) => run(s, ...Array.from({ length: n }, () => ({ type: 'tick' }) as Act))

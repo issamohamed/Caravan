@@ -52,6 +52,21 @@ export function DeskBoard() {
     dispatch({ type: 'select', id: n.id })
   }
 
+  // a full day is wider than the screen, so keep the selected patient in view
+  const railRef = useRef<HTMLDivElement>(null)
+  const firstScroll = useRef(true)
+  const shown = list.map((a) => a.id).join(' ')
+  useEffect(() => {
+    const rail = railRef.current
+    const card = shown.split(' ').includes(selected.id) ? rail?.querySelector<HTMLElement>(`[data-id="${CSS.escape(selected.id)}"]`) : null
+    if (!rail || !card) return
+    const r = rail.getBoundingClientRect()
+    const c = card.getBoundingClientRect()
+    const smooth = !firstScroll.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    firstScroll.current = false
+    rail.scrollTo({ left: rail.scrollLeft + c.left - r.left - (r.width - c.width) / 2, behavior: smooth ? 'smooth' : 'auto' })
+  }, [selected.id, shown])
+
   const keyRef = useRef({ toggleStep, moveSel })
   keyRef.current = { toggleStep, moveSel }
   useEffect(() => {
@@ -106,7 +121,7 @@ export function DeskBoard() {
               Arrivals
             </h1>
             <p className="mt-1.5 text-sm text-fg-muted">
-              Desk 4 · {counts.checkedToday} of 42 checked in · <Kbd>j</Kbd> <Kbd>k</Kbd> to move between patients
+              Desk 4 · {counts.checkedToday} of {counts.arrivalsToday} checked in · <Kbd>j</Kbd> <Kbd>k</Kbd> to move between patients
             </p>
           </div>
           <Segmented
@@ -120,7 +135,7 @@ export function DeskBoard() {
             ]}
           />
         </div>
-        <div className="-mx-4 mt-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div ref={railRef} className="-mx-4 mt-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
           <ol className="flex w-max gap-3">
             <AnimatePresence initial={false}>
               {list.map((a, i) => {
@@ -141,6 +156,7 @@ export function DeskBoard() {
                       <button
                         onClick={() => dispatch({ type: 'select', id: a.id })}
                         aria-pressed={on}
+                        data-id={a.id}
                         className={cn(
                           'mt-1.5 flex min-h-[112px] w-[216px] flex-col gap-0.5 rounded-[22px] p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5',
                           on ? 'bg-ink text-white shadow-[0_20px_40px_-18px_rgb(35_31_32/0.8)] dark:bg-white dark:text-ink' : 'glass',
