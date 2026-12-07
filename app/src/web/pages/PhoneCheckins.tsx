@@ -124,7 +124,7 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
                       {p.state === 'checked' ? 'Open answers' : 'See answers so far'}
                     </Button>
                   )}
-                  {p.state === 'idle' && <p className="text-[13px] text-fg-subtle">Expect them at the counter.</p>}
+                  {p.state === 'idle' && <p className="text-[13px] text-fg-subtle">They can start on their phone or check in at the desk.</p>}
                 </div>
               </article>
             </motion.li>

@@ -215,6 +215,11 @@ export function DeskBoard() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {selected.status === 'at-desk' && <AtDeskTimer />}
+                  {selected.treatment && (
+                    <Chip tone="info" className="!py-1.5 !text-[13px]">
+                      Treatment {selected.treatment.n} of {selected.treatment.of}
+                    </Chip>
+                  )}
                   {selected.interpreter && (
                     <Chip tone="info" className="!py-1.5 !text-[13px]">
                       <Languages size={14} aria-hidden="true" /> {selected.interpreter}
@@ -225,6 +230,7 @@ export function DeskBoard() {
                     {selected.arrivedAt && ` · ${selected.arrivedAt}`}
                   </Chip>
                 </div>
+                {selected.stops && <StopsRow stops={selected.stops} />}
               </motion.div>
             </AnimatePresence>
           </Card>
@@ -583,5 +589,28 @@ function ScanModal({ open, onOpenChange, onSave }: { open: boolean; onOpenChange
         </AnimatePresence>
       </div>
     </Modal>
+  )
+}
+
+function StopsRow({ stops }: { stops: NonNullable<Arrival['stops']> }) {
+  return (
+    <div className="basis-full">
+      <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-subtle">One check-in covers today’s stops</p>
+      <ol className="relative mt-3 grid gap-2.5 sm:grid-cols-3">
+        <span aria-hidden="true" className="absolute left-6 right-6 top-1/2 hidden h-[3px] -translate-y-1/2 rounded-full bg-line-strong/30 sm:block" />
+        {stops.map((st, i) => (
+          <li key={st.time} className="relative flex items-center gap-3 rounded-[20px] bg-surface-solid px-4 py-3 ring-1 ring-line">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-strong font-mono text-[12px] font-semibold text-fg-muted ring-1 ring-line-strong">{i + 1}</span>
+            <span className="min-w-0">
+              <span className="block text-[14px] font-semibold leading-tight">{st.what}</span>
+              <span className="block truncate text-[12.5px] text-fg-muted">
+                <span className="font-mono">{st.time}</span> · {st.who ? `${st.who}, ` : ''}
+                {st.where}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }

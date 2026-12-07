@@ -1,6 +1,6 @@
 import { MR_TYPE, MRN_SYSTEM, NPI_SYSTEM, PRONOUNS_URL, ROUTINE_SYSTEM, testData } from '../fhir/caravan.ts'
-import type { Appointment, Coverage, HumanName, Patient, Practitioner, ServiceRequest } from '../fhir/types'
-import { at, hm, ROUTINES, type RoutineId } from './day.ts'
+import type { Address, Appointment, Coverage, HumanName, Location, MedicationRequest, Patient, Practitioner, ServiceRequest } from '../fhir/types'
+import { at, DEMO_DAY, hm, ROUTINES, type RoutineId } from './day.ts'
 
 // Hand-written patients, each showing a problem the desk runs into.
 // They share the demo day with the Synthea patients.
@@ -11,7 +11,17 @@ const DOCTORS: [id: string, given: string, family: string][] = [
   ['shah', 'Priya', 'Shah'],
   ['brandt', 'Lars', 'Brandt'],
   ['patel', 'Anita', 'Patel'],
+  ['lund', 'Naomi', 'Lund'],
 ]
+
+// Radiation Oncology is on the lower level of the same clinic
+const PLACES: [id: string, name: string][] = [
+  ['rad-lab', 'Lab, room L-12'],
+  ['rad-room-3', 'Treatment Room 3'],
+  ['rad-exam', 'Exam rooms, Lower Level'],
+]
+
+type Stop = { key: string; time: string; minutes: number; service: string; place: string; doctor?: string; treatment?: true }
 
 type Story = {
   id: string
@@ -23,6 +33,11 @@ type Story = {
   plan: { name: string; memberId: string; end?: string }
   language?: [code: string, display: string]
   pronouns?: string
+  address?: Address
+  // medical wording, then how the patient reads it
+  meds?: [name: string, sig: string, simple: string][]
+  // a course of treatments; the ones before today were given on weekdays from `started`
+  course?: { of: number; started: string }
   // no visit: a record on file that isn't booked today
   visit?: {
     time: string
@@ -36,6 +51,8 @@ type Story = {
     specialty?: string
     // stored masked, as the import left it
     note?: string
+    // a day of linked stops instead of one appointment
+    stops?: Stop[]
   }
 }
 
@@ -126,7 +143,55 @@ export const STORIES: Story[] = [
     plan: { name: 'Northstar Health Plan', memberId: 'MWN-876-511', end: '2024-12-31' },
     visit: { time: '11:30', routine: 'sameday', status: 'arrived', doctor: 'patel' },
   },
+  {
+    // the patient app's patient
+    id: 'wallace',
+    mrn: 'S-418207',
+    name: [official('Dorothy', 'Wallace')],
+    gender: 'female',
+    birthDate: '1948-06-12',
+    phone: '(507) 555-0187',
+    address: { line: ['418 Birchwood Lane', 'Apt 2'], city: 'Owatonna', state: 'MN', postalCode: '55060' },
+    plan: { name: 'Northstar Health Plan', memberId: 'NHP-221-4410', end: '2026-12-31' },
+    meds: [
+      ['Lisinopril 10 mg tablet', '1 tab PO daily (AM)', '1 pill every morning'],
+      ['Metformin 500 mg tablet', '1 tab PO BID with meals', '1 pill with breakfast and dinner'],
+      ['Atorvastatin 20 mg tablet', '1 tab PO QHS', '1 pill at bedtime'],
+    ],
+    visit: { time: '11:00', routine: 'return', status: 'booked', doctor: 'patel' },
+  },
+  {
+    // week 3 of 6: one check-in for the lab, the treatment and the weekly visit
+    id: 'bennett',
+    mrn: 'S-712954',
+    name: [official('Harold', 'Bennett')],
+    gender: 'male',
+    birthDate: '1955-02-09',
+    phone: '(507) 555-0193',
+    plan: { name: 'Medicare', memberId: 'HBM-954-712' },
+    course: { of: 28, started: '2026-10-13' },
+    visit: {
+      time: '10:50',
+      routine: 'treatment',
+      status: 'booked',
+      specialty: 'Radiation Oncology',
+      stops: [
+        { key: 'lab', time: '10:50', minutes: 10, service: 'Lab draw', place: 'rad-lab' },
+        { key: 'treatment', time: '11:20', minutes: 15, service: 'Radiation treatment', place: 'rad-room-3', treatment: true },
+        { key: 'visit', time: '11:50', minutes: 20, service: 'Weekly visit', place: 'rad-exam', doctor: 'lund' },
+      ],
+    },
+  },
 ]
+
+// weekdays from `from` up to, not including, `to`
+function weekdays(from: string, to: string) {
+  const out: string[] = []
+  for (let d = new Date(`${from}T12:00:00Z`); d.toISOString().slice(0, 10) < to; d.setUTCDate(d.getUTCDate() + 1)) {
+    if (d.getUTCDay() % 6 !== 0) out.push(d.toISOString().slice(0, 10))
+  }
+  return out
+}
 
 export function storyResources() {
   const practitioners: Practitioner[] = DOCTORS.map(([id, given, family], i) => ({
@@ -147,6 +212,7 @@ export function storyResources() {
     telecom: [{ system: 'phone', value: s.phone, use: 'mobile' }],
     gender: s.gender,
     birthDate: s.birthDate,
+    ...(s.address ? { address: [{ ...s.address, country: 'US' }] } : {}),
     communication: [{ language: { coding: [{ system: 'urn:ietf:bcp:47', code: s.language?.[0] ?? 'en-US', display: s.language?.[1] ?? 'English (United States)' }] }, preferred: true }],
   }))
 
@@ -178,8 +244,68 @@ export function storyResources() {
       : [],
   )
 
-  const appointments: Appointment[] = STORIES.flatMap(({ id, visit: v }) => {
+  const courses: ServiceRequest[] = STORIES.flatMap(({ id, course }) =>
+    course
+      ? [
+          {
+            resourceType: 'ServiceRequest',
+            id: `course-${id}`,
+            meta: testData(),
+            status: 'active',
+            intent: 'order',
+            code: { text: 'Radiation treatment course' },
+            subject: { reference: `Patient/${id}` },
+            quantityQuantity: { value: course.of, unit: 'treatments' },
+            occurrencePeriod: { start: course.started },
+          } satisfies ServiceRequest,
+        ]
+      : [],
+  )
+
+  const locations: Location[] = PLACES.map(([id, name]) => ({ resourceType: 'Location', id, meta: testData(), name, description: 'Radiation Oncology, Lower Level' }))
+
+  const medications: MedicationRequest[] = STORIES.flatMap(({ id, meds }) =>
+    (meds ?? []).map(([name, sig, simple], i) => ({
+      resourceType: 'MedicationRequest',
+      id: `med-${id}-${i + 1}`,
+      meta: testData(),
+      status: 'active',
+      intent: 'order',
+      medicationCodeableConcept: { text: name },
+      subject: { reference: `Patient/${id}` },
+      dosageInstruction: [{ text: sig, patientInstruction: simple }],
+    })),
+  )
+
+  const stopAppointment = (id: string, key: string, v: NonNullable<Story['visit']>, st: Stop, status: string, day = DEMO_DAY): Appointment => {
+    const start = hm(st.time)
+    return {
+      resourceType: 'Appointment',
+      id: `appt-${id}-${key}`,
+      meta: testData(),
+      status,
+      appointmentType: { coding: [{ system: ROUTINE_SYSTEM, code: v.routine, display: ROUTINES[v.routine].name }], text: ROUTINES[v.routine].name },
+      serviceType: [{ text: st.service }],
+      ...(v.specialty ? { specialty: [{ text: v.specialty }] } : {}),
+      ...(st.treatment ? { basedOn: [{ reference: `ServiceRequest/course-${id}` }] } : {}),
+      start: at(start, day),
+      end: at(start + st.minutes, day),
+      minutesDuration: st.minutes,
+      participant: [
+        { actor: { reference: `Patient/${id}` }, status: 'accepted' },
+        ...(st.doctor ? [{ actor: { reference: `Practitioner/${st.doctor}` }, status: 'accepted' }] : []),
+        { actor: { reference: `Location/${st.place}` }, status: 'accepted' },
+      ],
+    }
+  }
+
+  const appointments: Appointment[] = STORIES.flatMap(({ id, visit: v, course }): Appointment[] => {
     if (!v) return []
+    if (v.stops) {
+      const given = v.stops.find((st) => st.treatment)
+      const earlier = course && given ? weekdays(course.started, DEMO_DAY).map((day, i) => stopAppointment(id, `t${String(i + 1).padStart(2, '0')}`, v, given, 'fulfilled', day)) : []
+      return [...earlier, ...v.stops.map((st) => stopAppointment(id, st.key, v, st, v.status))]
+    }
     const { name, minutes } = ROUTINES[v.routine]
     const start = hm(v.time)
     const other = v.doctor ? { reference: `Practitioner/${v.doctor}` } : v.performer ? { display: v.performer } : null
@@ -201,5 +327,5 @@ export function storyResources() {
     ]
   })
 
-  return { practitioners, patients, coverages, referrals, appointments }
+  return { practitioners, locations, patients, coverages, referrals: [...referrals, ...courses], medications, appointments }
 }

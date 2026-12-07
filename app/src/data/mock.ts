@@ -5,11 +5,14 @@ import type { CaravanData, DayRecords } from './types'
 export function recordsFor(bundle: Bundle, date: string): DayRecords {
   const all = (bundle.entry ?? []).map((e) => e.resource)
   const of = <T>(type: string) => all.filter((r) => r.resourceType === type) as unknown as T[]
+  const appointments = of<DayRecords['appointments'][number]>('Appointment')
   return {
-    appointments: of<DayRecords['appointments'][number]>('Appointment').filter((a) => a.start?.startsWith(date)),
+    appointments: appointments.filter((a) => a.start?.startsWith(date)),
+    earlier: appointments.filter((a) => (a.start ?? '').slice(0, 10) < date),
     patients: of('Patient'),
     coverages: of('Coverage'),
     practitioners: of('Practitioner'),
+    locations: of('Location'),
     referrals: of('ServiceRequest'),
     medications: of('MedicationRequest'),
   }

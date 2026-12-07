@@ -8,9 +8,11 @@ export const ROUTINES = {
   new: { name: 'New patient', minutes: 40 },
   lab: { name: 'Lab only', minutes: 10 },
   sameday: { name: 'Same-day add-on', minutes: 20 },
+  // a day of linked stops; each stop sets its own length
+  treatment: { name: 'Treatment day', minutes: 15 },
 } as const
 export type RoutineId = keyof typeof ROUTINES
 
-// minutes after midnight -> FHIR instant on the demo day
-export const at = (minutes: number) => `${DEMO_DAY}T${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}:00${OFFSET}`
+// minutes after midnight -> FHIR instant, on the demo day unless another day is given
+export const at = (minutes: number, day = DEMO_DAY) => `${day}T${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}:00${OFFSET}`
 export const hm = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5))

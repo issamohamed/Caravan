@@ -103,44 +103,58 @@ describe.each([
     expect(refs.filter((r) => !ids.has(r))).toEqual([])
   })
 
-  it('books every patient once, on the demo day, inside clinic hours', () => {
-    const booked = appointments.map((a) => a.participant[0].actor?.reference)
-    expect(new Set(booked).size).toBe(booked.length)
+  const today = appointments.filter((a) => a.start?.startsWith(DEMO_DAY))
+  const routineOf = (a: Appointment) => a.appointmentType?.coding?.[0].code
+
+  it('books every patient once on the demo day, inside clinic hours, unless it’s a treatment day of linked stops', () => {
+    const byPatient = new Map<string | undefined, Appointment[]>()
+    for (const a of today) byPatient.set(a.participant[0].actor?.reference, [...(byPatient.get(a.participant[0].actor?.reference) ?? []), a])
+    for (const visits of byPatient.values()) expect(visits.length === 1 || visits.every((a) => routineOf(a) === 'treatment')).toBe(true)
     // the one record nobody booked: the duplicate the referral import made
-    expect(patients.filter((p) => !booked.includes(`Patient/${p.id}`)).map((p) => p.id)).toEqual(['warsame-referral'])
-    for (const a of appointments) {
-      expect(a.start?.slice(0, 10)).toBe(DEMO_DAY)
-      expect(minute(a.start) >= '07:30' && minute(a.end) <= '17:00').toBe(true)
-    }
+    expect(patients.filter((p) => !byPatient.has(`Patient/${p.id}`)).map((p) => p.id)).toEqual(['warsame-referral'])
+    for (const a of today) expect(minute(a.start) >= '07:30' && minute(a.end) <= '17:00').toBe(true)
   })
 
-  it('never double-books a provider', () => {
-    const byProvider = new Map<string | undefined, Appointment[]>()
-    for (const a of appointments.filter((visit) => visit.participant[1])) {
-      const key = a.participant[1].actor?.reference
-      byProvider.set(key, [...(byProvider.get(key) ?? []), a])
+  it('keeps earlier visits only for the treatments already given in a course', () => {
+    const earlier = appointments.filter((a) => !a.start?.startsWith(DEMO_DAY))
+    expect(earlier).toHaveLength(11)
+    for (const a of earlier) expect([a.status, (a.start ?? '') < DEMO_DAY, a.basedOn?.[0].reference]).toEqual(['fulfilled', true, 'ServiceRequest/course-bennett'])
+  })
+
+  it('never double-books a provider or a room', () => {
+    const byActor = new Map<string, Appointment[]>()
+    for (const a of today) {
+      for (const p of a.participant.slice(1)) if (p.actor?.reference) byActor.set(p.actor.reference, [...(byActor.get(p.actor.reference) ?? []), a])
     }
-    for (const visits of byProvider.values()) {
+    for (const visits of byActor.values()) {
       const sorted = visits.toSorted((a, b) => minute(a.start).localeCompare(minute(b.start)))
       sorted.slice(1).forEach((a, i) => expect(minute(a.start) >= minute(sorted[i].end)).toBe(true))
     }
   })
 
-  it('uses all four routines, and only lab visits have no doctor', () => {
-    expect(new Set(appointments.map((a) => a.appointmentType?.coding?.[0].code))).toEqual(new Set(Object.keys(ROUTINES)))
-    for (const a of appointments) expect(a.participant.some((p) => p.actor?.reference?.startsWith('Practitioner/'))).toBe(a.appointmentType?.coding?.[0].code !== 'lab')
+  it('uses every routine, and only lab work and treatment-room stops have no doctor', () => {
+    expect(new Set(today.map(routineOf))).toEqual(new Set(Object.keys(ROUTINES)))
+    for (const a of today) {
+      const withDoctor = routineOf(a) !== 'lab' && !(routineOf(a) === 'treatment' && a.serviceType?.[0].text !== 'Weekly visit')
+      expect(a.participant.some((p) => p.actor?.reference?.startsWith('Practitioner/'))).toBe(withDoctor)
+    }
   })
 
   it('has the hand-written stories where they stand at 10:41', () => {
     const status = Object.fromEntries(appointments.map((a) => [a.id, `${minute(a.start)} ${a.status}`]))
-    expect([status['appt-kerr'], status['appt-nguyen'], status['appt-warsame'], status['appt-delgado'], status['appt-lee'], status['appt-sukarni'], status['appt-webb']]).toEqual([
+    const stories = ['kerr', 'nguyen', 'warsame', 'delgado', 'bennett-lab', 'lee', 'wallace', 'sukarni', 'bennett-treatment', 'webb', 'bennett-visit']
+    expect(stories.map((id) => status[`appt-${id}`])).toEqual([
       '10:20 checked-in',
       '10:30 arrived',
       '10:40 arrived',
       '10:45 booked',
+      '10:50 booked',
+      '11:00 booked',
       '11:00 booked',
       '11:15 booked',
+      '11:20 booked',
       '11:30 arrived',
+      '11:50 booked',
     ])
   })
 
@@ -179,7 +193,7 @@ describe('buildDemoDay()', () => {
   })
 
   it('keeps only active medicines, without visit links or dates', () => {
-    const meds = ofType<MedicationRequest>(built, 'MedicationRequest')
+    const meds = ofType<MedicationRequest>(built, 'MedicationRequest').filter((m) => fromSample(m.subject.reference))
     expect(meds.length).toBe(sampleVisits(built).length)
     expect(meds.every((m) => m.status === 'active' && !('authoredOn' in m) && !('encounter' in m))).toBe(true)
   })

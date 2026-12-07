@@ -83,6 +83,8 @@ export function toArrival(v: Visit): Arrival {
     passed: v.passed,
     interpreter: p.interpreter,
     channel: p.channel ?? 'desk',
+    ...(v.stops ? { stops: v.stops } : {}),
+    ...(v.treatment ? { treatment: v.treatment } : {}),
   }
 }
 

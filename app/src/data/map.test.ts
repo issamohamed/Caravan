@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { MASK } from '../checks/masking'
 import { MRN_SYSTEM, PRONOUNS_URL, ROUTINE_SYSTEM, WORDING_URL } from '../fhir/caravan'
-import type { Appointment, Bundle, Patient } from '../fhir/types'
+import type { Appointment, Bundle, Patient, Reference, ServiceRequest } from '../fhir/types'
 import { ageOn, patientNames, providerName, toVisits } from './map'
 import { recordsFor } from './mock'
 import type { DayRecords } from './types'
@@ -28,7 +28,7 @@ const visit = (id: string, start: string, extra: Partial<Appointment> = {}): App
   ...extra,
 })
 
-const records = (r: Partial<DayRecords>): DayRecords => ({ appointments: [], patients: [], coverages: [], practitioners: [], referrals: [], medications: [], ...r })
+const records = (r: Partial<DayRecords>): DayRecords => ({ appointments: [], earlier: [], patients: [], coverages: [], practitioners: [], locations: [], referrals: [], medications: [], ...r })
 
 describe('patientNames()', () => {
   it('shows the preferred name and keeps the legal one when they differ', () => {
@@ -126,10 +126,60 @@ describe('toVisits()', () => {
   })
 })
 
+describe('toVisits() on a treatment day', () => {
+  const stop = (key: string, start: string, service: string, actors: Reference[], extra: Partial<Appointment> = {}) =>
+    visit('h', start, {
+      id: `appt-h-${key}`,
+      appointmentType: { coding: [{ system: ROUTINE_SYSTEM, code: 'treatment' }], text: 'Treatment day' },
+      serviceType: [{ text: service }],
+      specialty: [{ text: 'Radiation Oncology' }],
+      participant: [{ actor: { reference: 'Patient/h' }, status: 'accepted' }, ...actors.map((actor) => ({ actor, status: 'accepted' }))],
+      ...extra,
+    })
+  const onCourse = { basedOn: [{ reference: 'ServiceRequest/course-h' }] }
+  const earlier = (day: number, status = 'fulfilled') => ({ ...stop(`t${day}`, '11:20', 'Radiation treatment', [{ reference: 'Location/room-3' }], { ...onCourse, status }), start: `2026-10-${day}T11:20:00-05:00` })
+  const course: ServiceRequest = { resourceType: 'ServiceRequest', id: 'course-h', status: 'active', intent: 'order', subject: { reference: 'Patient/h' }, quantityQuantity: { value: 28, unit: 'treatments' } }
+  const [day] = toVisits(
+    records({
+      patients: [patient('h', { name: [{ use: 'official', family: 'Bennett', given: ['Harold'] }] })],
+      practitioners: [{ resourceType: 'Practitioner', id: 'lund', name: [{ prefix: ['Dr.'], given: ['Naomi'], family: 'Lund' }] }],
+      locations: [
+        { resourceType: 'Location', id: 'lab', name: 'Lab, room L-12' },
+        { resourceType: 'Location', id: 'room-3', name: 'Treatment Room 3' },
+        { resourceType: 'Location', id: 'exam', name: 'Exam rooms' },
+      ],
+      referrals: [course],
+      appointments: [
+        stop('visit', '11:50', 'Weekly visit', [{ reference: 'Practitioner/lund' }, { reference: 'Location/exam' }]),
+        stop('treatment', '11:20', 'Radiation treatment', [{ reference: 'Location/room-3' }], onCourse),
+        stop('lab', '10:50', 'Lab draw', [{ reference: 'Location/lab' }]),
+      ],
+      earlier: [earlier(26), earlier(27), earlier(23, 'cancelled')],
+    }),
+    DAY,
+  )
+
+  it('makes the day one visit that starts at the first stop', () => {
+    expect(day).toMatchObject({ id: 'h', time: '10:50', routine: 'treatment', visit: 'Treatment day · Radiation Oncology', provider: 'Dr. N. Lund' })
+  })
+
+  it('lists each stop with where it is and who sees the patient', () => {
+    expect(day.stops).toEqual([
+      { time: '10:50', what: 'Lab draw', where: 'Lab, room L-12' },
+      { time: '11:20', what: 'Radiation treatment', where: 'Treatment Room 3' },
+      { time: '11:50', what: 'Weekly visit', where: 'Exam rooms', who: 'Dr. N. Lund' },
+    ])
+  })
+
+  it('counts today’s treatment from the ones already given, not the cancelled one', () => {
+    expect(day.treatment).toEqual({ n: 3, of: 28 })
+  })
+})
+
 describe('recordsFor()', () => {
   it('returns only that day’s visits but every record on file', () => {
     const bundle: Bundle = { resourceType: 'Bundle', type: 'transaction', entry: [{ resource: patient('a') }, { resource: visit('a', '10:20') }] }
     expect(recordsFor(bundle, DAY).appointments).toHaveLength(1)
-    expect(recordsFor(bundle, '2026-10-29')).toMatchObject({ appointments: [], patients: [{ id: 'a' }] })
+    expect(recordsFor(bundle, '2026-10-29')).toMatchObject({ appointments: [], earlier: [{ id: 'appt-a' }], patients: [{ id: 'a' }] })
   })
 })

@@ -63,6 +63,18 @@ export const routines: Routine[] = [
       { id: 'provider', label: 'Provider approval', where: 'desk', required: true, avgSec: 95, skipRate: 0, check: 'Slot approved by provider' },
     ],
   },
+  {
+    // contact and insurance were checked at the first treatment, so they aren't asked again
+    id: 'treatment',
+    name: 'Treatment day',
+    runs: 96,
+    rules: { early: true, followUp: true, reasonOnSkip: false },
+    steps: [
+      { id: 'identity', label: 'Confirm identity', where: 'desk', required: true, avgSec: 14, skipRate: 0, check: 'Two identifiers' },
+      { id: 'stops', label: 'Today’s stops', where: 'before', required: true, avgSec: 5, skipRate: 0, check: 'Every stop booked for today' },
+      { id: 'weekly', label: 'Weekly questions', where: 'before', required: false, avgSec: 90, skipRate: 0.12, check: 'Answered on the phone' },
+    ],
+  },
 ]
 
 export type Check = { tone: 'held' | 'review' | 'note'; title: string; body: string; link?: { label: string; to: string } }
@@ -85,6 +97,8 @@ export type Arrival = {
   stepNotes?: Record<string, string>
   checks: Check[]
   passed: string[]
+  stops?: { time: string; what: string; where: string; who?: string }[]
+  treatment?: { n: number; of: number }
   interpreter?: string
   channel: 'phone' | 'desk'
 }
@@ -124,20 +138,13 @@ export const phoneCheckins: PhoneCheckin[] = [
   {
     id: 'wallace',
     name: 'Dorothy Wallace',
-    time: '9:30',
+    time: '11:00',
     provider: 'Dr. Patel',
-    state: 'checked',
-    q: 5,
+    state: 'idle',
+    q: 0,
     wording: 'simple',
-    note: 'For the nurse: review medicines from the bottles she brought.',
-    number: '214',
-    at: '9:21',
-    answers: [
-      { label: 'Phone and address', value: 'No changes' },
-      { label: 'Medicines', value: 'Knows some · brought pill bottles', flag: true },
-      { label: 'Reason for visit', value: 'Blood pressure check' },
-      { label: 'Insurance', value: 'Same card as before' },
-    ],
+    note: 'Visit at 11:00. Hasn’t started on her phone yet.',
+    answers: [],
   },
   {
     id: 'park',
@@ -368,7 +375,6 @@ const seed: Omit<AuditEntry, 'id'>[] = [
   { time: '10:12', type: 'check', what: 'Flagged a possible duplicate (row 3 ↔ S-204118)', who: 'System', reason: 'Match score 0.91', where: 'Checks' },
   { time: '09:58', type: 'qset', what: 'Edited the insurance question in “Return visit” (not published yet)', who: 'MR', reason: 'Patients found “payer” confusing', where: 'Web' },
   { time: '09:44', type: 'routine', what: 'Moved “Interpreter” to before arrival in “Return visit”', who: 'MR', reason: 'Booked at scheduling', where: 'Web' },
-  { time: '09:21', type: 'phone', what: 'Dorothy Wallace checked in by phone (#214)', who: 'Patient', reason: '—', where: 'Phone app' },
   { time: '09:20', type: 'phone', what: 'Answered a help request from Robert Kim', who: 'MR', reason: 'Walked over to help', where: 'Desk 2' },
   { time: '09:19', type: 'phone', what: 'Robert Kim asked for help on question 2', who: 'Patient', reason: '—', where: 'Phone app' },
   { time: '09:14', type: 'phone', what: 'James Park checked in by phone (#209), 1 medicine change', who: 'Patient', reason: '—', where: 'Phone app' },

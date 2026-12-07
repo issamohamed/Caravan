@@ -131,7 +131,7 @@ export function buildDemoDay({ patients, practitioners }: SyntheaOutput, seed = 
   const simple = new Set(shuffle([...chosen.keys()], rand).slice(0, SIMPLE_WORDING))
 
   const stories = storyResources()
-  const out: AnyResource[] = [...stories.practitioners]
+  const out: AnyResource[] = [...stories.practitioners, ...stories.locations]
   out.push(
     ...doctors.map(
       (d) =>
@@ -182,6 +182,7 @@ export function buildDemoDay({ patients, practitioners }: SyntheaOutput, seed = 
   })
 
   out.push(...stories.referrals)
+  out.push(...stories.medications)
 
   for (const { patient: p, meds } of chosen) {
     for (const m of meds) {

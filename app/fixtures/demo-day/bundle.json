@@ -185,6 +185,105 @@
     {
       "resource": {
         "resourceType": "Practitioner",
+        "id": "lund",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "9999000006"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lund",
+            "given": [
+              "Naomi"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/lund"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Location",
+        "id": "rad-lab",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "name": "Lab, room L-12",
+        "description": "Radiation Oncology, Lower Level"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/rad-lab"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Location",
+        "id": "rad-room-3",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "name": "Treatment Room 3",
+        "description": "Radiation Oncology, Lower Level"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/rad-room-3"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Location",
+        "id": "rad-exam",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "name": "Exam rooms, Lower Level",
+        "description": "Radiation Oncology, Lower Level"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/rad-exam"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Practitioner",
         "id": "e321e0ea-cf32-3fde-86ab-fe87b636aa54",
         "meta": {
           "security": [
@@ -833,6 +932,148 @@
       "request": {
         "method": "PUT",
         "url": "Patient/webb"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "wallace",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-418207"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Wallace",
+            "given": [
+              "Dorothy"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(507) 555-0187",
+            "use": "mobile"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1948-06-12",
+        "address": [
+          {
+            "line": [
+              "418 Birchwood Lane",
+              "Apt 2"
+            ],
+            "city": "Owatonna",
+            "state": "MN",
+            "postalCode": "55060",
+            "country": "US"
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US",
+                  "display": "English (United States)"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/wallace"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "bennett",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR"
+                }
+              ]
+            },
+            "system": "https://caravan.example/fhir/mrn",
+            "value": "S-712954"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Bennett",
+            "given": [
+              "Harold"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(507) 555-0193",
+            "use": "mobile"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1955-02-09",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US",
+                  "display": "English (United States)"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/bennett"
       }
     },
     {
@@ -4587,6 +4828,71 @@
     {
       "resource": {
         "resourceType": "Coverage",
+        "id": "coverage-wallace",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "NHP-221-4410",
+        "beneficiary": {
+          "reference": "Patient/wallace"
+        },
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-12-31"
+        },
+        "payor": [
+          {
+            "display": "Northstar Health Plan"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-wallace"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "coverage-bennett",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "subscriberId": "HBM-954-712",
+        "beneficiary": {
+          "reference": "Patient/bennett"
+        },
+        "period": {
+          "start": "2026-01-01"
+        },
+        "payor": [
+          {
+            "display": "Medicare"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Coverage/coverage-bennett"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
         "id": "coverage-8c5fa9a2-4100-1e1c-1287-7effbfe0c0d2",
         "meta": {
           "security": [
@@ -5999,6 +6305,139 @@
       "request": {
         "method": "PUT",
         "url": "ServiceRequest/referral-delgado"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "course-bennett",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "text": "Radiation treatment course"
+        },
+        "subject": {
+          "reference": "Patient/bennett"
+        },
+        "quantityQuantity": {
+          "value": 28,
+          "unit": "treatments"
+        },
+        "occurrencePeriod": {
+          "start": "2026-10-13"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ServiceRequest/course-bennett"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "med-wallace-1",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Lisinopril 10 mg tablet"
+        },
+        "subject": {
+          "reference": "Patient/wallace"
+        },
+        "dosageInstruction": [
+          {
+            "text": "1 tab PO daily (AM)",
+            "patientInstruction": "1 pill every morning"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/med-wallace-1"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "med-wallace-2",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Metformin 500 mg tablet"
+        },
+        "subject": {
+          "reference": "Patient/wallace"
+        },
+        "dosageInstruction": [
+          {
+            "text": "1 tab PO BID with meals",
+            "patientInstruction": "1 pill with breakfast and dinner"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/med-wallace-2"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "med-wallace-3",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Atorvastatin 20 mg tablet"
+        },
+        "subject": {
+          "reference": "Patient/wallace"
+        },
+        "dosageInstruction": [
+          {
+            "text": "1 tab PO QHS",
+            "patientInstruction": "1 pill at bedtime"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/med-wallace-3"
       }
     },
     {
@@ -10353,6 +10792,917 @@
       "request": {
         "method": "PUT",
         "url": "Appointment/appt-webb"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-wallace",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "booked",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "return",
+              "display": "Return visit"
+            }
+          ],
+          "text": "Return visit"
+        },
+        "start": "2026-10-28T11:00:00-05:00",
+        "end": "2026-10-28T11:20:00-05:00",
+        "minutesDuration": 20,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/wallace"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/patel"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-wallace"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t01",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-13T11:20:00-05:00",
+        "end": "2026-10-13T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t01"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t02",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-14T11:20:00-05:00",
+        "end": "2026-10-14T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t02"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t03",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-15T11:20:00-05:00",
+        "end": "2026-10-15T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t03"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t04",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-16T11:20:00-05:00",
+        "end": "2026-10-16T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t04"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t05",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-19T11:20:00-05:00",
+        "end": "2026-10-19T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t05"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t06",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-20T11:20:00-05:00",
+        "end": "2026-10-20T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t06"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t07",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-21T11:20:00-05:00",
+        "end": "2026-10-21T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t07"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t08",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-22T11:20:00-05:00",
+        "end": "2026-10-22T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t08"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t09",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-23T11:20:00-05:00",
+        "end": "2026-10-23T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t09"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t10",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-26T11:20:00-05:00",
+        "end": "2026-10-26T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-t11",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "fulfilled",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-27T11:20:00-05:00",
+        "end": "2026-10-27T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-t11"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-lab",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "booked",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Lab draw"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "start": "2026-10-28T10:50:00-05:00",
+        "end": "2026-10-28T11:00:00-05:00",
+        "minutesDuration": 10,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-lab"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-lab"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-treatment",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "booked",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Radiation treatment"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/course-bennett"
+          }
+        ],
+        "start": "2026-10-28T11:20:00-05:00",
+        "end": "2026-10-28T11:35:00-05:00",
+        "minutesDuration": 15,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-room-3"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-treatment"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-bennett-visit",
+        "meta": {
+          "security": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
+            }
+          ]
+        },
+        "status": "booked",
+        "appointmentType": {
+          "coding": [
+            {
+              "system": "https://caravan.example/fhir/CodeSystem/routine",
+              "code": "treatment",
+              "display": "Treatment day"
+            }
+          ],
+          "text": "Treatment day"
+        },
+        "serviceType": [
+          {
+            "text": "Weekly visit"
+          }
+        ],
+        "specialty": [
+          {
+            "text": "Radiation Oncology"
+          }
+        ],
+        "start": "2026-10-28T11:50:00-05:00",
+        "end": "2026-10-28T12:10:00-05:00",
+        "minutesDuration": 20,
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Practitioner/lund"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "Location/rad-exam"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-bennett-visit"
       }
     },
     {

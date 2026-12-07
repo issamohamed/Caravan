@@ -46,7 +46,8 @@ export type MedicationRequest = Base<'MedicationRequest'> & {
   intent: string
   medicationCodeableConcept?: CodeableConcept
   subject: Reference
-  dosageInstruction?: { text?: string; [key: string]: unknown }[]
+  // text is how staff write it, patientInstruction how the patient reads it
+  dosageInstruction?: { text?: string; patientInstruction?: string; [key: string]: unknown }[]
 }
 
 export type Appointment = Base<'Appointment'> & {
@@ -67,7 +68,11 @@ export type ServiceRequest = Base<'ServiceRequest'> & {
   code?: CodeableConcept
   subject: Reference
   note?: { text: string }[]
+  quantityQuantity?: { value: number; unit?: string }
+  occurrencePeriod?: Period
 }
+
+export type Location = Base<'Location'> & { name: string; description?: string }
 
 export type Claim = Base<'Claim'> & { billablePeriod?: Period; insurance?: { coverage: Reference }[] }
 
