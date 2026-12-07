@@ -41,12 +41,14 @@ export function BigButton({
   )
 }
 
-export function Progress({ n }: { n: number }) {
+export function Progress({ n, of = 5 }: { n: number; of?: number }) {
   return (
     <div>
-      <p className="text-[1.05rem] font-bold text-fg-muted">Question {n} of 5</p>
-      <div className="mt-2 grid grid-cols-5 gap-1.5" aria-hidden="true">
-        {[1, 2, 3, 4, 5].map((i) => (
+      <p className="text-[1.05rem] font-bold text-fg-muted">
+        Question {n} of {of}
+      </p>
+      <div className="mt-2 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${of}, minmax(0, 1fr))` }} aria-hidden="true">
+        {Array.from({ length: of }, (_, k) => k + 1).map((i) => (
           <span key={i} className="relative h-2 overflow-hidden rounded-full bg-white/70 [.hc_&]:bg-[#d9d2d4]">
             <motion.span className={cn('absolute inset-y-0 left-0 rounded-full', i < n ? 'bg-hot' : 'bg-teal')} initial={false} animate={{ width: i <= n ? '100%' : '0%' }} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }} />
           </span>
@@ -124,6 +126,58 @@ export function Choices({
                 </svg>
               </span>
             )}
+            <span className="font-bold leading-snug text-ink">{wording === 'simple' ? c.simple : c.medical}</span>
+          </label>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Check-all-that-apply, on native checkboxes. */
+export function MultiChoices({
+  labelledBy,
+  choices,
+  value,
+  onChange,
+  wording,
+  columns = 1,
+  only,
+}: {
+  labelledBy: string
+  choices: Choice[]
+  value: string[]
+  onChange: (ids: string[]) => void
+  wording: Wording
+  columns?: 1 | 2
+  only?: string
+}) {
+  const toggle = (id: string) => {
+    if (value.includes(id)) return onChange(value.filter((v) => v !== id))
+    // a "nothing" answer can't sit next to the others
+    if (id === only) return onChange([id])
+    onChange([...value.filter((v) => v !== only), id])
+  }
+  return (
+    <div role="group" aria-labelledby={labelledBy} data-tour="choices" className={cn('grid gap-3', columns === 2 && 'grid-cols-2')}>
+      {choices.map((c) => {
+        const on = value.includes(c.id)
+        return (
+          <label
+            key={c.id}
+            className={cn(
+              'relative flex cursor-pointer items-center gap-3 rounded-[1.4rem] border-2 px-4 transition-[background-color,border-color,box-shadow] duration-200',
+              columns === 2 ? 'min-h-[4.6rem] py-3 text-[1.08rem]' : 'min-h-[4.25rem] py-3 text-[1.18rem]',
+              on ? 'border-hot-700 bg-hot-100/90 shadow-[0_10px_22px_-14px_rgb(168_15_85/0.7)]' : 'glass-pill border-[#8c5560]/60 hover:border-hot-700/70 [.hc_&]:border-ink [.hc_&]:bg-white',
+              'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]',
+            )}
+          >
+            <input type="checkbox" checked={on} onChange={() => toggle(c.id)} className="sr-only" />
+            <span aria-hidden="true" className={cn('grid size-8 shrink-0 place-items-center rounded-[0.6rem] border-2 transition-colors', on ? 'border-hot-700 bg-hot-700 text-white' : 'border-[#8c5560] bg-white text-transparent')}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            </span>
             <span className="font-bold leading-snug text-ink">{wording === 'simple' ? c.simple : c.medical}</span>
           </label>
         )

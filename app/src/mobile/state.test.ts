@@ -147,3 +147,40 @@ describe('sending the check-in', () => {
     expect(s.events[0].resource).toBe('QuestionnaireResponse.status = completed')
   })
 })
+
+describe('a treatment day', () => {
+  it('checks in for the whole day, then asks only the four weekly questions', () => {
+    let s = run(preset('plan', at), next)
+    expect(s.events[0]).toMatchObject({ text: 'Patient tapped “I’m here for today”', resource: 'Appointment ×3 .status = arrived' })
+    expect(s.screen).toBe('pain')
+    s = run(s, answer({ pain: 7 }), next, answer({ painWhere: ['lower-back'] }), next, answer({ appetite: 'little' }), next, answer({ symptoms: ['tired'] }), next)
+    expect(s.screen).toBe('review')
+    expect([...s.history, s.screen]).toEqual(['plan', 'pain', 'where', 'appetite', 'symptoms', 'review'])
+    expect(s.events.find((e) => e.text.includes('pain 7'))?.resource).toBe('Observation · pain severity 0–10 (LOINC 72514-3)')
+  })
+
+  it('never shows contact or insurance on a treatment day', () => {
+    const seen = new Set<string>()
+    let s = preset('plan', at)
+    for (const act of [next, answer({ pain: 4 }), next, answer({ painWhere: ['chest'] }), next, answer({ appetite: 'no' }), next, answer({ symptoms: ['none'] }), next, { type: 'send', at } as Action]) {
+      s = reducer(s, act)
+      seen.add(s.screen)
+    }
+    expect([...seen]).not.toContain('contact')
+    expect([...seen]).not.toContain('insurance')
+    expect(s.screen).toBe('done')
+  })
+
+  it('skips where it hurts when there is no pain', () => {
+    expect(run(preset('pain', at), answer({ pain: 0 }), next).screen).toBe('appetite')
+  })
+
+  it('lets the desk move the day forward, one step at a time, and never back', () => {
+    let s = preset('day', at)
+    s = run(s, { type: 'dayStep', step: 1, at }, { type: 'dayStep', step: 2, at })
+    expect(s.dayStep).toBe(2)
+    expect(s.events[0]).toMatchObject({ text: 'The desk sent “Treatment Room 3 is ready”', resource: 'Communication → patient phone' })
+    expect(run(s, { type: 'dayStep', step: 1, at }).dayStep).toBe(2)
+    expect(run(preset('arrival', at), { type: 'dayStep', step: 1, at }).dayStep).toBe(0)
+  })
+})

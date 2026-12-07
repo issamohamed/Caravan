@@ -6,6 +6,7 @@ import { cn, useTicker } from '../shared/util'
 import { medSuggestions } from './content'
 import { useCheckin } from './ctx'
 import { Arrival, Brought, Contact, DeskInstead, Done, Insurance, MedList, Meds, NextLabel, Reason, Review } from './screens'
+import { Appetite, Pain, Plan, Symptoms, Where } from './screens-radonc'
 import { questionNumber, type Screen } from './state'
 import { BigButton, Sheet } from './ui'
 
@@ -20,6 +21,11 @@ const SCREEN_COMPONENTS: Record<Screen, () => ReactNode> = {
   review: Review,
   done: Done,
   desk: DeskInstead,
+  plan: Plan,
+  pain: Pain,
+  where: Where,
+  appetite: Appetite,
+  symptoms: Symptoms,
 }
 
 function HeaderButton({ children, onClick, pressed, label, tour }: { children: ReactNode; onClick: () => void; pressed?: boolean; label: string; tour?: string }) {
@@ -143,6 +149,11 @@ export function PhoneApp() {
             I’m at the clinic, start
           </BigButton>
         )}
+        {s.screen === 'plan' && (
+          <BigButton onClick={() => dispatch({ type: 'next', at: now() })} icon={<NextArrow />} tour="start">
+            I’m here for today
+          </BigButton>
+        )}
         {isQuestion && (
           <BigButton onClick={() => dispatch({ type: 'next', at: now() })}>
             <NextLabel editing={s.editingFromReview} />
@@ -157,7 +168,7 @@ export function PhoneApp() {
           <BigButton
             tone="dark"
             onClick={() => {
-              jump('arrival')
+              jump(s.visit === 'radonc' ? 'plan' : 'arrival')
               say('Demo restarted from the beginning.')
             }}
           >

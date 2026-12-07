@@ -1,8 +1,13 @@
 import { starterMeds, type Med, type MedStatus, type Wording } from './content'
+import { dayUpdates, harold, weekly } from './content-radonc'
 
-export const SCREENS = ['arrival', 'contact', 'meds', 'brought', 'medlist', 'reason', 'insurance', 'review', 'done', 'desk', 'help'] as const
+export const SCREENS = ['arrival', 'contact', 'meds', 'brought', 'medlist', 'reason', 'insurance', 'review', 'done', 'desk', 'help', 'plan', 'pain', 'where', 'appetite', 'symptoms', 'day'] as const
 export type Route = (typeof SCREENS)[number]
-export type Screen = Exclude<Route, 'help'>
+// 'help' and 'day' are starting points, not screens of their own
+export type Screen = Exclude<Route, 'help' | 'day'>
+// a primary care visit, or a radiation oncology treatment day
+export type VisitKind = 'primary' | 'radonc'
+export const TREATMENT_ROUTES: readonly Route[] = ['plan', 'pain', 'where', 'appetite', 'symptoms', 'day']
 
 export type Answers = {
   contact: 'same' | 'changed' | null
@@ -16,12 +21,18 @@ export type Answers = {
   reasonText: string
   insurance: 'same' | 'new' | 'none' | null
   cardPhoto: boolean
+  pain: number | null
+  painWhere: string[]
+  painOther: string
+  appetite: 'yes' | 'little' | 'no' | null
+  symptoms: string[]
 }
 
 export type HelpMode = 'off' | 'open' | 'min'
 export type DeskEvent = { id: number; at: string; kind: 'fhir' | 'help' | 'info'; text: string; resource?: string }
 
 export type State = {
+  visit: VisitKind
   screen: Screen
   history: Screen[]
   wording: Wording
@@ -33,6 +44,8 @@ export type State = {
   sentAt: string | null
   nudge: number
   events: DeskEvent[]
+  // how far the desk has moved a treatment day along (an index into dayUpdates)
+  dayStep: number
 }
 
 export const emptyAnswers = (): Answers => ({
@@ -47,18 +60,28 @@ export const emptyAnswers = (): Answers => ({
   reasonText: '',
   insurance: null,
   cardPhoto: false,
+  pain: null,
+  painWhere: [],
+  painOther: '',
+  appetite: null,
+  symptoms: [],
 })
 
 let eventId = 1
 const ev = (at: string, kind: DeskEvent['kind'], text: string, resource?: string): DeskEvent => ({ id: eventId++, at, kind, text, resource })
 
 export function questionNumber(s: Screen): number | null {
-  return ({ contact: 1, meds: 2, brought: 3, medlist: 3, reason: 4, insurance: 5 } as Partial<Record<Screen, number>>)[s] ?? null
+  return ({ contact: 1, meds: 2, brought: 3, medlist: 3, reason: 4, insurance: 5, pain: 1, where: 2, appetite: 3, symptoms: 4 } as Partial<Record<Screen, number>>)[s] ?? null
 }
+
+export const questionTotal = (v: VisitKind) => (v === 'radonc' ? 4 : 5)
 
 /* ---------- Presets: each per-screen file opens with believable answers already in place ---------- */
 export function preset(route: Route, at: string): State {
+  if (TREATMENT_ROUTES.includes(route)) return treatmentPreset(route, at)
   const base: State = {
+    visit: 'primary',
+    dayStep: 0,
     screen: 'arrival',
     history: [],
     wording: 'simple',
@@ -117,8 +140,54 @@ export function preset(route: Route, at: string): State {
     }
     case 'desk':
       return { ...base, screen: 'desk', history: ['arrival'] }
+    default:
+      return treatmentPreset(route, at)
   }
 }
+
+function treatmentPreset(route: Route, at: string): State {
+  const base: State = {
+    visit: 'radonc',
+    dayStep: 0,
+    screen: 'plan',
+    history: [],
+    wording: 'simple',
+    wordingBy: 'default',
+    answers: emptyAnswers(),
+    editingFromReview: false,
+    help: 'off',
+    helpStartedAt: null,
+    sentAt: null,
+    nudge: 0,
+    events: [ev(at, 'info', `Treatment day found · 3 stops from 10:50 · treatment ${harold.treatment.n} of ${harold.treatment.of}`, 'Appointment ×3 · Radiation Oncology')],
+  }
+  const a = base.answers
+  const order: Screen[] = ['plan', 'pain', 'where', 'appetite', 'symptoms']
+  if (route === 'plan') return base
+  base.events.unshift(ev(at, 'fhir', 'Patient tapped “I’m here for today”', 'Appointment ×3 .status = arrived'))
+  const fill: Partial<Answers> = {}
+  if (route !== 'pain') fill.pain = 7
+  if (route !== 'pain' && route !== 'where') fill.painWhere = ['lower-back']
+  if (route === 'symptoms' || route === 'day') fill.appetite = 'little'
+  if (route === 'day') fill.symptoms = ['tired']
+  Object.assign(a, fill)
+  if (route === 'day') {
+    base.events.unshift(ev(at, 'fhir', 'Weekly questions sent to the desk', 'QuestionnaireResponse.status = completed'))
+    return { ...base, screen: 'done', sentAt: at }
+  }
+  const i = order.indexOf(route as Screen)
+  return { ...base, screen: route as Screen, history: order.slice(0, i) }
+}
+
+const DAY_LOG = [
+  null,
+  { text: 'The desk marked the lab draw done', resource: 'Appointment (lab) .status = fulfilled' },
+  { text: 'The desk sent “Treatment Room 3 is ready”', resource: 'Communication → patient phone' },
+  { text: `Treatment ${harold.treatment.n} of ${harold.treatment.of} given`, resource: 'Appointment (treatment) .status = fulfilled' },
+  { text: 'Called in for the weekly visit', resource: 'Communication → patient phone' },
+]
+
+const choiceText = (list: { id: string; simple: string }[], ids: string[]) => ids.map((id) => list.find((c) => c.id === id)?.simple.toLowerCase() ?? id).join(', ')
 
 /* ---------- Reducer ---------- */
 export type Action =
@@ -133,10 +202,12 @@ export type Action =
   | { type: 'send'; at: string }
   | { type: 'load'; state: State }
   | { type: 'log'; event: Omit<DeskEvent, 'id'> }
+  // the desk moves a treatment day along: lab done, room ready, treatment done, called in
+  | { type: 'dayStep'; step: number; at: string }
 
 const push = (s: State, to: Screen): State => ({ ...s, history: [...s.history, s.screen], screen: to, nudge: 0 })
 
-function nextScreen(s: State): { to: Screen | null; patch?: Partial<State>; log?: string } {
+function nextScreen(s: State): { to: Screen | null; patch?: Partial<State>; log?: string; resource?: string } {
   const a = s.answers
   const fromReview = (to: Screen) => (s.editingFromReview ? 'review' : to)
   switch (s.screen) {
@@ -166,6 +237,20 @@ function nextScreen(s: State): { to: Screen | null; patch?: Partial<State>; log?
     case 'insurance':
       if (!a.insurance) return { to: null }
       return { to: 'review', log: 'Answered question 5 · insurance' }
+    case 'plan':
+      return { to: 'pain', log: 'Patient tapped “I’m here for today”', resource: 'Appointment ×3 .status = arrived' }
+    case 'pain':
+      if (a.pain === null) return { to: null }
+      return { to: a.pain === 0 ? fromReview('appetite') : 'where', log: `Answered question 1 · pain ${a.pain} of 10`, resource: 'Observation · pain severity 0–10 (LOINC 72514-3)' }
+    case 'where':
+      if (!a.painWhere.length) return { to: null }
+      return { to: fromReview('appetite'), log: `Answered question 2 · ${choiceText(weekly.where.choices, a.painWhere)}` }
+    case 'appetite':
+      if (!a.appetite) return { to: null }
+      return { to: fromReview('symptoms'), log: `Answered question 3 · ${weekly.appetite.choices.find((c) => c.id === a.appetite)?.simple.toLowerCase()}` }
+    case 'symptoms':
+      if (!a.symptoms.length) return { to: null }
+      return { to: 'review', log: `Answered question 4 · ${choiceText(weekly.symptoms.choices, a.symptoms)}` }
     default:
       return { to: null }
   }
@@ -201,7 +286,7 @@ export function reducer(s: State, act: Action): State {
       if (!r.to) return { ...s, nudge: s.nudge + 1 }
       const after = { ...push({ ...s, ...r.patch }, r.to), editingFromReview: r.to === 'review' ? false : s.editingFromReview }
       if (r.to === 'review') after.history = after.history.filter((h) => h !== 'review')
-      const resource = s.screen === 'arrival' ? 'Appointment.status = arrived' : `QuestionnaireResponse item ${questionNumber(s.screen) ?? ''}`.trim()
+      const resource = r.resource ?? (s.screen === 'arrival' ? 'Appointment.status = arrived' : `QuestionnaireResponse item ${questionNumber(s.screen) ?? ''}`.trim())
       return r.log ? { ...after, events: [ev(act.at, 'fhir', r.log, resource), ...after.events] } : after
     }
     case 'editFromReview':
@@ -225,11 +310,16 @@ export function reducer(s: State, act: Action): State {
       }
     case 'log':
       return { ...s, events: [{ ...act.event, id: eventId++ }, ...s.events] }
+    case 'dayStep': {
+      const log = DAY_LOG[act.step]
+      if (s.visit !== 'radonc' || act.step <= s.dayStep || act.step >= dayUpdates.length || !log) return s
+      return { ...s, dayStep: act.step, events: [ev(act.at, 'fhir', log.text, log.resource), ...s.events] }
+    }
   }
 }
 
 export function labelFor(s: Screen) {
   const n = questionNumber(s)
   if (n) return `question ${n}`
-  return ({ arrival: 'the welcome screen', review: 'the review screen', done: 'the done screen', desk: 'the desk screen' } as Record<string, string>)[s] ?? s
+  return ({ arrival: 'the welcome screen', plan: 'today’s plan', review: 'the review screen', done: 'the done screen', desk: 'the desk screen' } as Record<string, string>)[s] ?? s
 }

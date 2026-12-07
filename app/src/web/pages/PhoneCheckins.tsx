@@ -6,8 +6,9 @@ import { cn } from '../../shared/util'
 import type { PhoneCheckin } from '../data'
 import { useStore } from '../store'
 import { Button, Card, Chip, Dot, H2, PageHeader, Segmented, SidePanel } from '../ui'
+import { DayControl, PreRooming, StopChips } from './TreatmentDay'
 
-type F = 'all' | 'help' | 'checked' | 'progress'
+type F = 'all' | 'help' | 'checked' | 'progress' | 'radonc'
 
 export function PhoneCheckins({ focus }: { focus?: string }) {
   const { s, dispatch, log } = useStore()
@@ -18,7 +19,9 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
   }, [focus]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const order: Record<PhoneCheckin['state'], number> = { help: 0, going: 1, progress: 2, checked: 3, idle: 4 }
-  const list = [...s.phone].filter((p) => (filter === 'all' ? true : filter === 'help' ? p.state === 'help' || p.state === 'going' : p.state === filter)).sort((a, b) => order[a.state] - order[b.state])
+  const list = [...s.phone]
+    .filter((p) => (filter === 'all' ? true : filter === 'radonc' ? p.visit === 'radonc' : filter === 'help' ? p.state === 'help' || p.state === 'going' : p.state === filter))
+    .sort((a, b) => order[a.state] - order[b.state])
   const count = (st: PhoneCheckin['state'][]) => s.phone.filter((p) => st.includes(p.state)).length
   const current = s.phone.find((p) => p.id === open)
 
@@ -55,6 +58,7 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
             { id: 'help', label: 'Needs help', count: count(['help', 'going']) },
             { id: 'progress', label: 'In progress', count: count(['progress']) },
             { id: 'checked', label: 'Checked in', count: count(['checked']) },
+            { id: 'radonc', label: 'Treatment days', count: s.phone.filter((p) => p.visit === 'radonc').length },
           ]}
         />
         <p className="text-[13px] text-fg-muted">{s.live ? 'Updating live. New check-ins appear on their own.' : 'Live updates paused.'}</p>
@@ -64,7 +68,7 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
         <AnimatePresence initial={false}>
           {list.map((p) => (
             <motion.li key={p.id} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ type: 'spring', stiffness: 400, damping: 34 }}>
-              <article className={cn('glass flex h-full flex-col gap-3 rounded-[26px] p-5', p.state === 'help' && '!border-2 !border-hot', p.state === 'going' && '!border-2 !border-teal')}>
+              <article data-sync={p.id} data-stage-id={`phone-${p.id}`} className={cn('glass flex h-full flex-col gap-3 rounded-[26px] p-5', p.state === 'help' && '!border-2 !border-hot', p.state === 'going' && '!border-2 !border-teal')}>
                 <div className="flex items-center justify-between gap-2">
                   {p.state === 'help' && (
                     <Chip tone="accent" className="animate-pulse-ring">
@@ -73,7 +77,11 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
                   )}
                   {p.state === 'going' && <Chip tone="done">Staff on the way</Chip>}
                   {p.state === 'checked' && <Chip tone="done">Checked in · {p.at}</Chip>}
-                  {p.state === 'progress' && <Chip tone="note">In progress · question {p.q} of 5</Chip>}
+                  {p.state === 'progress' && (
+                    <Chip tone="note">
+                      In progress · question {p.q} of {p.of ?? 5}
+                    </Chip>
+                  )}
                   {p.state === 'idle' && <Chip tone="neutral">Not started</Chip>}
                   {p.number && <span className="font-mono text-[12px] text-fg-subtle">#{p.number}</span>}
                 </div>
@@ -83,10 +91,30 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
                     {p.time} · {p.provider}
                   </p>
                 </div>
+                {p.visit === 'radonc' && (
+                  <div className="flex flex-col gap-2">
+                    {p.treatment && (
+                      <p className="text-[13px] font-semibold text-teal-fg">
+                        Treatment {p.treatment.n} of {p.treatment.of} · Radiation Oncology
+                      </p>
+                    )}
+                    <StopChips p={p} />
+                  </div>
+                )}
                 <p className={cn('text-sm', p.note.includes('change') || p.note.includes('nurse') ? 'rounded-2xl bg-review-bg px-3 py-2 text-review-fg' : 'text-fg-muted')}>{p.note}</p>
+                {!!p.flags?.length && p.visit === 'radonc' && (
+                  <ul className="flex flex-col gap-1.5" data-sync={`${p.id}-flags`}>
+                    {p.flags.map((f) => (
+                      <li key={f.text} className={cn('rounded-2xl px-3 py-2 text-[13px]', f.tone === 'review' ? 'bg-review-bg text-review-fg' : 'bg-note-bg text-note-fg')}>
+                        <span className="font-medium">{f.text.split('. ')[0]}.</span>
+                        {f.rule && <span className="mt-0.5 block font-mono text-[11px] opacity-80">Rule: {f.rule}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {(p.state === 'progress' || p.state === 'help' || p.state === 'going') && (
-                  <div className="grid grid-cols-5 gap-1" aria-label={`Question ${p.q} of 5`} role="img">
-                    {[1, 2, 3, 4, 5].map((i) => (
+                  <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${p.of ?? 5}, minmax(0, 1fr))` }} aria-label={`Question ${p.q} of ${p.of ?? 5}`} role="img" data-sync={`${p.id}-progress`}>
+                    {Array.from({ length: p.of ?? 5 }, (_, k) => k + 1).map((i) => (
                       <span key={i} className="h-1.5 overflow-hidden rounded-full bg-surface-sunk ring-1 ring-inset ring-line">
                         <motion.span className={cn('block h-full rounded-full', i < p.q ? 'bg-hot' : i === p.q ? 'bg-teal dark:bg-teal-300' : '')} initial={false} animate={{ width: i <= p.q ? '100%' : '0%' }} />
                       </span>
@@ -119,9 +147,10 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
                       Mark helped
                     </Button>
                   )}
+                  {p.visit === 'radonc' && <DayControl p={p} />}
                   {(p.state === 'checked' || p.state === 'progress') && (
-                    <Button size="sm" onClick={() => setOpen(p.id)} className="flex-1">
-                      {p.state === 'checked' ? 'Open answers' : 'See answers so far'}
+                    <Button size="sm" onClick={() => setOpen(p.id)} className="flex-1" data-stage-id={`open-${p.id}`}>
+                      {p.visit === 'radonc' ? 'Pre-rooming' : p.state === 'checked' ? 'Open answers' : 'See answers so far'}
                     </Button>
                   )}
                   {p.state === 'idle' && <p className="text-[13px] text-fg-subtle">They can start on their phone or check in at the desk.</p>}
@@ -161,13 +190,24 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
         footer={
           <>
             <Button onClick={() => setOpen(null)}>Close</Button>
-            <Button variant="dark" onClick={() => toast.success('Sent to the nurse’s worklist. (demo)')}>
+            <Button
+              variant="dark"
+              data-stage-id="send-to-nurse"
+              onClick={() => {
+                if (!current) return
+                const tasks = current.flags?.length ?? 0
+                log('phone', `Sent ${current.name}’s ${current.visit === 'radonc' ? 'pre-rooming answers' : 'answers'} to the nurse`, tasks ? `${tasks} flag${tasks > 1 ? 's' : ''} by the clinic’s rules` : 'Nurse review', 'Phone check-ins')
+                toast.success(tasks ? `Sent to the nurse’s worklist as ${tasks} task${tasks > 1 ? 's' : ''}.` : 'Sent to the nurse’s worklist.')
+                window.dispatchEvent(new CustomEvent('caravan:nurse', { detail: current.id }))
+              }}
+            >
               Send to nurse
             </Button>
           </>
         }
       >
-        {current && (
+        {current?.visit === 'radonc' && <PreRooming p={current} />}
+        {current && current.visit !== 'radonc' && (
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap gap-1.5">
               <Chip tone="info">

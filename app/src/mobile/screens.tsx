@@ -4,16 +4,18 @@ import { useEffect, useState } from 'react'
 import { cn } from '../shared/util'
 import { patient, questions, type Wording } from './content'
 import { useCheckin } from './ctx'
-import { questionNumber, type Screen } from './state'
+import { harold } from './content-radonc'
+import { treatmentRows, YourDay } from './screens-radonc'
+import { questionNumber, questionTotal, type Screen } from './state'
 import { Callout, Choices, Progress, Seg, WordingToggle } from './ui'
 
 /* ---------- shared question frame ---------- */
-function QuestionFrame({ screen, title, sub, children, lead }: { screen: Screen; title: string; sub?: string; children: React.ReactNode; lead?: React.ReactNode }) {
+export function QuestionFrame({ screen, title, sub, children, lead }: { screen: Screen; title: string; sub?: string; children: React.ReactNode; lead?: React.ReactNode }) {
   const { s, dispatch, now } = useCheckin()
   const n = questionNumber(screen) ?? 1
   return (
     <div className="flex flex-col gap-4">
-      <Progress n={n} />
+      <Progress n={n} of={questionTotal(s.visit)} />
       <WordingToggle value={s.wording} onChange={(w) => dispatch({ type: 'wording', wording: w, at: now() })} />
       <div>
         {lead}
@@ -28,7 +30,7 @@ function QuestionFrame({ screen, title, sub, children, lead }: { screen: Screen;
   )
 }
 
-function Nudge() {
+export function Nudge() {
   const { s } = useCheckin()
   return (
     <AnimatePresence>
@@ -369,16 +371,19 @@ export function Review() {
     return questions.brought.choices.find((c) => c.id === a.brought)?.simple ?? 'Not answered'
   }
   const reason = a.reason === 'other' ? a.reasonText || 'Something else' : (questions.reason.choices.find((c) => c.id === a.reason)?.[w] ?? 'Not answered')
-  const rows: { label: string; value: string; screen: Screen }[] = [
-    { label: 'Phone and address', value: a.contact === 'changed' ? 'Something changed' : a.contact === 'same' ? 'No changes' : 'Not answered', screen: 'contact' },
-    { label: 'Medicines', value: medsSummary(), screen: 'meds' },
-    { label: 'Reason for visit', value: reason, screen: 'reason' },
-    {
-      label: 'Insurance card',
-      value: a.insurance === 'new' ? (a.cardPhoto ? 'New card · photo added' : 'New card') : a.insurance === 'none' ? 'No insurance now' : a.insurance === 'same' ? 'Same card as before' : 'Not answered',
-      screen: 'insurance',
-    },
-  ]
+  const radonc = s.visit === 'radonc'
+  const rows: { label: string; value: string; screen: Screen }[] = radonc
+    ? treatmentRows(s)
+    : [
+        { label: 'Phone and address', value: a.contact === 'changed' ? 'Something changed' : a.contact === 'same' ? 'No changes' : 'Not answered', screen: 'contact' },
+        { label: 'Medicines', value: medsSummary(), screen: 'meds' },
+        { label: 'Reason for visit', value: reason, screen: 'reason' },
+        {
+          label: 'Insurance card',
+          value: a.insurance === 'new' ? (a.cardPhoto ? 'New card · photo added' : 'New card') : a.insurance === 'none' ? 'No insurance now' : a.insurance === 'same' ? 'Same card as before' : 'Not answered',
+          screen: 'insurance',
+        },
+      ]
   return (
     <div className="flex flex-col gap-4">
       <div>
@@ -409,7 +414,7 @@ export function Review() {
         Wording used: <strong className="text-ink">{w === 'simple' ? 'Simple words' : 'Medical terms'}</strong>
       </p>
       <Callout tone="pink" icon={<Lock size={21} strokeWidth={2.4} />}>
-        Only your care team at Family Medicine sees these answers.
+        Only your care team at {radonc ? 'Radiation Oncology' : 'Family Medicine'} sees these answers.
       </Callout>
     </div>
   )
@@ -418,6 +423,7 @@ export function Review() {
 /* ---------- Done ---------- */
 export function Done() {
   const { s } = useCheckin()
+  if (s.visit === 'radonc') return <YourDay />
   return (
     <div className="flex flex-col items-stretch gap-5 pt-3 text-center">
       <motion.span
@@ -464,7 +470,11 @@ export function Done() {
 
 /* ---------- Desk instead ---------- */
 export function DeskInstead() {
-  const { dispatch, now } = useCheckin()
+  const { s, dispatch, now } = useCheckin()
+  const who =
+    s.visit === 'radonc'
+      ? { full: harold.full, when: `10:50 AM · ${harold.place}`, code: harold.checkinNo, floor: harold.floor }
+      : { full: patient.full, when: `${patient.visitTime} · ${patient.provider}`, code: patient.checkinNo, floor: '2nd floor' }
   return (
     <div className="flex flex-col gap-5 pt-2">
       <div>
@@ -475,16 +485,14 @@ export function DeskInstead() {
       </div>
       <section aria-label="Show this at the desk" className="rounded-[1.8rem] bg-teal-deep p-6 text-white shadow-[0_24px_44px_-22px_rgb(6_41_44/0.9)]">
         <p className="text-[1.05rem] font-bold text-teal-300">Front desk check-in</p>
-        <p className="mt-2 text-[1.8rem] font-bold leading-tight">{patient.full}</p>
-        <p className="mt-1 text-[1.15rem] text-white/80">
-          {patient.visitTime} · {patient.provider}
-        </p>
+        <p className="mt-2 text-[1.8rem] font-bold leading-tight">{who.full}</p>
+        <p className="mt-1 text-[1.15rem] text-white/80">{who.when}</p>
         <div className="mt-5 flex items-end justify-between border-t border-white/20 pt-4">
           <div>
             <p className="text-[1rem] text-white/70">Desk code</p>
-            <p className="font-mono text-[2.4rem] font-medium leading-none tracking-[0.1em]">D-{patient.checkinNo}</p>
+            <p className="font-mono text-[2.4rem] font-medium leading-none tracking-[0.1em]">D-{who.code}</p>
           </div>
-          <span className="rounded-full bg-white/15 px-3 py-1.5 text-[0.95rem] font-bold">2nd floor</span>
+          <span className="rounded-full bg-white/15 px-3 py-1.5 text-[0.95rem] font-bold">{who.floor}</span>
         </div>
       </section>
       <Callout tone="teal">We let the desk know you’re on your way. Take your time.</Callout>

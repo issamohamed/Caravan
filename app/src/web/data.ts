@@ -116,6 +116,15 @@ export type PhoneCheckin = {
   number?: string
   at?: string
   answers: { label: string; value: string; flag?: boolean }[]
+  // how many questions this visit has; 5 unless it's a treatment day
+  of?: number
+  visit?: 'radonc'
+  stops?: { time: string; what: string; where: string }[]
+  treatment?: { n: number; of: number }
+  // how far the desk has moved a treatment day along
+  dayStep?: number
+  // flags from the clinic's rules, with the rule that raised each one
+  flags?: { text: string; tone: 'review' | 'note'; rule?: string }[]
 }
 
 export const phoneCheckins: PhoneCheckin[] = [
@@ -177,6 +186,26 @@ export const phoneCheckins: PhoneCheckin[] = [
     answers: [
       { label: 'Phone and address', value: 'No changes' },
       { label: 'Medicines', value: 'Not really · simple words' },
+    ],
+  },
+  {
+    id: 'bennett',
+    name: 'Harold Bennett',
+    time: '10:50',
+    provider: 'Dr. Lund',
+    state: 'idle',
+    q: 0,
+    of: 4,
+    wording: 'simple',
+    note: 'Treatment day: lab, treatment and his weekly visit. Not started yet.',
+    answers: [],
+    visit: 'radonc',
+    treatment: { n: 12, of: 28 },
+    dayStep: 0,
+    stops: [
+      { time: '10:50', what: 'Lab', where: 'Lab, room L-12' },
+      { time: '11:20', what: 'Treatment', where: 'Treatment Room 3' },
+      { time: '11:50', what: 'Weekly visit', where: 'Exam rooms' },
     ],
   },
   {

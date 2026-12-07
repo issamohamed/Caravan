@@ -1,17 +1,21 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import { Activity, ArrowLeft, Smartphone } from 'lucide-react'
+import { Activity, ArrowLeft, Check, Smartphone } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useReducer, useState } from 'react'
 import { Logo } from '../shared/Logo'
 import { TourFloating, TourHighlight, TourPanel, useTour } from '../shared/Tour'
 import { patientTour } from '../shared/tours'
 import { cn, fmtTime, galleryHref, makeDemoClock, startRoute } from '../shared/util'
-import { patient, questions } from './content'
+import { deskSteps } from './content-radonc'
 import { CheckinCtx, type Sheets } from './ctx'
 import { PhoneApp } from './PhoneApp'
-import { preset, questionNumber, reducer, SCREENS, type Route, type State } from './state'
+import { preset, reducer, SCREENS, TREATMENT_ROUTES, type Route, type State, type VisitKind } from './state'
+import { summarize } from './summary'
 
-const clock = makeDemoClock(9, 18, 40)
-const now = () => fmtTime(clock(), true)
+// each visit runs on its own demo clock: Dorothy before her 9:30, Harold before his 10:50 lab
+const clocks: Record<VisitKind, () => Date> = { primary: makeDemoClock(9, 18, 40), radonc: makeDemoClock(10, 44, 0) }
+const visitOf = (r: Route): VisitKind => (TREATMENT_ROUTES.includes(r) ? 'radonc' : 'primary')
+let currentVisit: VisitKind = 'primary'
+const now = () => fmtTime(clocks[currentVisit](), true)
 
 const JUMPS: { route: Route; label: string; group: string }[] = [
   { route: 'arrival', label: 'Arrival', group: 'Start' },
@@ -25,11 +29,21 @@ const JUMPS: { route: Route; label: string; group: string }[] = [
   { route: 'review', label: 'Check answers', group: 'Finish' },
   { route: 'done', label: 'Checked in', group: 'Finish' },
   { route: 'help', label: 'Help requested', group: 'Finish' },
+  { route: 'plan', label: 'Today’s plan', group: 'Treatment day' },
+  { route: 'pain', label: '1 · Pain today', group: 'Treatment day' },
+  { route: 'where', label: '2 · Where it hurts', group: 'Treatment day' },
+  { route: 'appetite', label: '3 · Eating', group: 'Treatment day' },
+  { route: 'symptoms', label: '4 · Anything new', group: 'Treatment day' },
+  { route: 'day', label: 'Your day', group: 'Treatment day' },
 ]
+const GROUPS = ['Start', 'Questions', 'Finish', 'Treatment day']
 
 export function App() {
   const initialRoute = useMemo(() => startRoute(SCREENS, 'arrival'), [])
-  const [s, dispatch] = useReducer(reducer, undefined, () => preset(initialRoute, now()))
+  const [s, dispatch] = useReducer(reducer, undefined, () => {
+    currentVisit = visitOf(initialRoute)
+    return preset(initialRoute, now())
+  })
   const [sheet, setSheet] = useState<Sheets>('none')
   const [scale, setScale] = useState<0 | 1 | 2>(0)
   const [contrast, setContrast] = useState(false)
@@ -45,6 +59,7 @@ export function App() {
   const say = useCallback((msg: string) => window.dispatchEvent(new CustomEvent('caravan:say', { detail: msg })), [])
   const jump = useCallback((r: string) => {
     const route = r as Route
+    currentVisit = visitOf(route)
     dispatch({ type: 'load', state: preset(route, now()) })
     setSheet('none')
     setActiveJump(route)
@@ -89,7 +104,7 @@ export function App() {
                 <h2 id="jump-h" className="px-2 font-display text-[1rem] font-semibold">
                   Jump to a screen
                 </h2>
-                {['Start', 'Questions', 'Finish'].map((g) => (
+                {GROUPS.map((g) => (
                   <div key={g} className="mt-3">
                     <p className="px-2 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-teal-300">{g}</p>
                     <ul className="mt-1 flex flex-col gap-0.5">
@@ -126,7 +141,7 @@ export function App() {
               <PhoneApp />
             </div>
 
-            <DeskMirror s={s} wideOnly={tour.active && !tour.collapsed} />
+            <DeskMirror s={s} dispatch={dispatch} wideOnly={tour.active && !tour.collapsed} />
           </div>
         </div>
         <TourHighlight tour={tour} />
@@ -136,31 +151,18 @@ export function App() {
   )
 }
 
-function DeskMirror({ s, wideOnly }: { s: State; wideOnly?: boolean }) {
-  const n = questionNumber(s.screen)
-  const a = s.answers
-  const status =
-    s.help !== 'off'
-      ? { label: 'Needs help', cls: 'bg-hot text-white' }
-      : s.screen === 'done'
-        ? { label: `Checked in · #${patient.checkinNo}`, cls: 'bg-teal-300 text-teal-950' }
-        : s.screen === 'desk'
-          ? { label: 'Coming to the desk', cls: 'bg-amber-soft text-amber-ink' }
-          : n
-            ? { label: `In progress · question ${n} of 5`, cls: 'bg-white/15 text-white' }
-            : s.screen === 'review'
-              ? { label: 'Checking answers', cls: 'bg-white/15 text-white' }
-              : { label: 'Visit today · not started', cls: 'bg-white/10 text-white/80' }
-  const flags: string[] = []
-  const changed = a.medList.filter((m) => (a.medStatus[m.id] ?? 'taking') !== 'taking')
-  if (s.wording === 'medical' && a.meds === 'yes' && changed.length) flags.push(`Medicine change: ${changed.map((m) => `${m.name} ${a.medStatus[m.id]}`).join(', ')}`)
-  if (a.brought === 'yes') flags.push('Brought pill bottles: nurse to review')
-  if (a.contact === 'changed') flags.push('Contact info needs an update')
-  if (a.insurance === 'new') flags.push(a.cardPhoto ? 'New insurance card · photo attached' : 'New insurance card · scan at desk')
-  if (a.insurance === 'none') flags.push('No insurance: talk about payment options')
-  if (a.reason) flags.push(`Reason: ${a.reason === 'other' ? a.reasonText || 'Something else' : questions.reason.choices.find((c) => c.id === a.reason)?.medical}`)
-  const progress = s.screen === 'done' ? 5 : s.screen === 'review' ? 5 : n ? n - 1 : 0
-
+function DeskMirror({ s, dispatch, wideOnly }: { s: State; dispatch: (a: Parameters<typeof reducer>[1]) => void; wideOnly?: boolean }) {
+  const sum = summarize(s)
+  const status = {
+    help: 'bg-hot text-white',
+    checked: 'bg-teal-300 text-teal-950',
+    desk: 'bg-amber-soft text-amber-ink',
+    progress: 'bg-white/15 text-white',
+    review: 'bg-white/15 text-white',
+    idle: 'bg-white/10 text-white/80',
+  }[sum.status]
+  const flags = sum.flags
+  const progress = sum.done
   return (
     <aside aria-label="What the front desk sees" className={cn('hidden w-[350px] shrink-0 flex-col gap-4 pt-2 font-sans', wideOnly ? 'xl:flex' : 'lg:flex')}>
       <section className="glass-dark rounded-[24px] p-5">
@@ -172,16 +174,14 @@ function DeskMirror({ s, wideOnly }: { s: State; wideOnly?: boolean }) {
         </div>
         <motion.div layout className={cn('mt-4 rounded-[20px] bg-white/[0.07] p-4 ring-1', s.help !== 'off' ? 'ring-2 ring-hot' : 'ring-white/10')}>
           <AnimatePresence mode="wait" initial={false}>
-            <motion.span key={status.label} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className={cn('inline-flex rounded-full px-2.5 py-1 text-[0.74rem] font-semibold', status.cls)}>
-              {status.label}
+            <motion.span key={sum.statusLabel} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className={cn('inline-flex rounded-full px-2.5 py-1 text-[0.74rem] font-semibold', status)}>
+              {sum.statusLabel}
             </motion.span>
           </AnimatePresence>
-          <p className="mt-2.5 font-display text-[1.25rem] font-semibold leading-tight">{patient.full}</p>
-          <p className="text-[0.84rem] text-white/65">
-            {patient.visitTime} · {patient.provider}
-          </p>
-          <div className="mt-3 grid grid-cols-5 gap-1" aria-hidden="true">
-            {[1, 2, 3, 4, 5].map((i) => (
+          <p className="mt-2.5 font-display text-[1.25rem] font-semibold leading-tight">{sum.name}</p>
+          <p className="text-[0.84rem] text-white/65">{sum.when}</p>
+          <div className="mt-3 grid gap-1" style={{ gridTemplateColumns: `repeat(${sum.of}, minmax(0, 1fr))` }} aria-hidden="true">
+            {Array.from({ length: sum.of }, (_, k) => k + 1).map((i) => (
               <span key={i} className="h-1.5 overflow-hidden rounded-full bg-white/15">
                 <motion.span className="block h-full rounded-full bg-teal-300" initial={false} animate={{ width: i <= progress ? '100%' : '0%' }} />
               </span>
@@ -195,9 +195,12 @@ function DeskMirror({ s, wideOnly }: { s: State; wideOnly?: boolean }) {
             <ul className="mt-3 flex flex-col gap-1.5 border-t border-white/10 pt-3 text-[0.82rem] text-white/85">
               <AnimatePresence initial={false}>
                 {flags.map((f) => (
-                  <motion.li key={f} layout initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex gap-2">
-                    <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-teal-300" />
-                    {f}
+                  <motion.li key={f.text} layout initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex gap-2">
+                    <span aria-hidden="true" className={cn('mt-1.5 size-1.5 shrink-0 rounded-full', f.tone === 'review' ? 'bg-amber-soft' : 'bg-teal-300')} />
+                    <span>
+                      {f.text}
+                      {f.rule && <span className="mt-0.5 block font-mono text-[0.7rem] text-white/55">Rule: {f.rule}</span>}
+                    </span>
                   </motion.li>
                 ))}
               </AnimatePresence>
@@ -206,6 +209,30 @@ function DeskMirror({ s, wideOnly }: { s: State; wideOnly?: boolean }) {
           {s.help !== 'off' && (
             <div className="mt-3 flex gap-2">
               <span className="flex-1 rounded-full bg-hot py-2 text-center text-[0.8rem] font-semibold">Maria is going</span>
+            </div>
+          )}
+          {sum.visit === 'radonc' && sum.status === 'checked' && (
+            <div className="mt-3 border-t border-white/10 pt-3">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-teal-300">Try the desk’s side</p>
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                {deskSteps.map((label, i) => (
+                  <button
+                    key={label}
+                    disabled={s.dayStep !== i}
+                    onClick={() => dispatch({ type: 'dayStep', step: i + 1, at: now() })}
+                    aria-label={s.dayStep > i ? `${label}, done` : label}
+                    className={cn(
+                      'min-h-9 rounded-full px-3 text-[0.8rem] font-semibold transition-colors',
+                      s.dayStep > i ? 'bg-teal-300/20 text-teal-300' : s.dayStep === i ? 'bg-white text-ink hover:bg-hot-100' : 'bg-white/5 text-white/40',
+                    )}
+                  >
+                    <span className="inline-flex items-center gap-1">
+                      {s.dayStep > i && <Check size={13} strokeWidth={3} aria-hidden="true" />}
+                      {label}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </motion.div>

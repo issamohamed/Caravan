@@ -1,7 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react'
 import { toast } from 'sonner'
+import { preset } from '../mobile/state'
+import { summarize } from '../mobile/summary'
 import { DEMO_NOW } from '../seed/day'
 import { fmtClock24, makeDemoClock } from '../shared/util'
+import { fromSummary } from './phoneSync'
 import {
   auditSeed,
   fieldMap as seedFieldMap,
@@ -129,6 +132,24 @@ function runTick(s0: WebState): WebState {
     }
     s = addAudit(s, { type: 'phone', what: 'Grace Holm started checking in by phone', who: 'Patient', reason: '—', where: 'Phone app' })
     s.liveEvent = { id: liveId++, text: 'Grace Holm started checking in on her phone.', kind: 'started', phoneId: 'holm' }
+  }
+  // Harold's treatment-day check-in, replayed from the phone's own answers
+  const harold = (route: 'pain' | 'where' | 'symptoms' | 'day') => {
+    const prev = s.phone.find((p) => p.id === 'bennett')
+    if (!prev || prev.state === 'checked') return
+    s = { ...s, phone: s.phone.map((p) => (p.id === 'bennett' ? fromSummary(summarize(preset(route, '')), nowHM(), p) : p)) }
+  }
+  if (t === 2) {
+    harold('pain')
+    s = addAudit(s, { type: 'phone', what: 'Harold Bennett started his treatment-day check-in by phone', who: 'Patient', reason: '—', where: 'Phone app' })
+    s.liveEvent = { id: liveId++, text: 'Harold Bennett started checking in for his treatment day.', kind: 'started', phoneId: 'bennett' }
+  }
+  if (t === 3) harold('where')
+  if (t === 5) harold('symptoms')
+  if (t === 6 && s.phone.find((p) => p.id === 'bennett')?.state !== 'checked') {
+    harold('day')
+    s = addAudit(s, { type: 'phone', what: 'Harold Bennett checked in for his treatment day: lab, treatment and weekly visit', who: 'Patient', reason: '—', where: 'Phone app' })
+    s.liveEvent = { id: liveId++, text: 'Harold Bennett checked in for the day. His answers are ready for rooming.', kind: 'checked', phoneId: 'bennett' }
   }
   const holm = s.phone.find((p) => p.id === 'holm')
   if (holm && holm.state === 'progress' && t === 5) upd('holm', { q: 2, answers: [{ label: 'Phone and address', value: 'Something changed', flag: true }] })
