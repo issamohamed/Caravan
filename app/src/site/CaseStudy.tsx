@@ -58,10 +58,10 @@ const PRINCIPLES: [string, string][] = [
 
 const STAGES: { n: number; name: string; what: string; status: 'Done' | 'Now' | 'Next' | 'Later' }[] = [
   { n: 0, name: 'Interactive demo', what: 'Both apps, working in the browser on made-up data.', status: 'Done' },
-  { n: 1, name: 'Gallery and foundations', what: 'This site, a guided tour, unit tests, accessibility checks and CI.', status: 'Now' },
-  { n: 2, name: 'Synthetic FHIR data', what: 'Generated patients on a local FHIR server, and the checks as tested, pure functions.', status: 'Next' },
-  { n: 3, name: 'Public sandboxes', what: 'Standard SMART on FHIR sign-in against public developer sandboxes with synthetic patients.', status: 'Later' },
-  { n: 4, name: 'Live desk', what: 'A small API, so a phone check-in shows up on the desk board within a second.', status: 'Later' },
+  { n: 1, name: 'Gallery and foundations', what: 'This site, guided tours, unit tests, accessibility checks and CI.', status: 'Done' },
+  { n: 2, name: 'Synthetic FHIR data', what: 'Generated patients as FHIR data, and the checks as tested, pure functions. The desk board already runs on them.', status: 'Now' },
+  { n: 3, name: 'Public sandboxes', what: 'Standard SMART on FHIR sign-in against public developer sandboxes with synthetic patients.', status: 'Next' },
+  { n: 4, name: 'Live desk', what: 'Both sides at once already runs in the browser. Then a small API carries the same messages between real devices.', status: 'Later' },
   { n: 5, name: 'Measured results', what: 'Real event data, SQL views and a usability study with older adults. Every sample figure is replaced.', status: 'Later' },
 ]
 
@@ -149,6 +149,45 @@ export function CaseStudy() {
               <Shot src={img('clinic', 'desk')} app="clinic" caption="Working app" />
             </BeforeAfter>
           </div>
+        </Section>
+
+        <Section id="both-h" title="Both sides at once" intro="The patient app and the clinic app on one page, talking to each other.">
+          <figure className="m-0 mt-6">
+            <img
+              src={`${ROOT}shots/stage.jpg`}
+              alt="Screenshot: Harold’s pain answer travels from his phone to the desk, where a flag for the nurse lights up on his card."
+              loading="lazy"
+              decoding="async"
+              width={1440}
+              height={900}
+              className="w-full rounded-[24px] shadow-[0_30px_60px_-30px_rgb(11_79_84/0.7)] ring-1 ring-white/70"
+            />
+            <figcaption className="mt-2.5 text-[14px] text-fg-muted">Harold’s pain answer reaches the desk. Each pulse names the FHIR resource it stands for.</figcaption>
+          </figure>
+          <ul className="mt-6 grid gap-3 md:grid-cols-3">
+            {[
+              ['Phone to desk', 'Each answer updates the patient’s card on the desk as it’s given. A help request says who needs a hand, and on which question.'],
+              ['Desk to phone', '“I’m going” tells the patient who is coming, by name. “Lab done” and “Room 3 ready” move Harold’s phone along, so nobody walks back to the counter to ask.'],
+              ['One set of messages', 'The two apps share a small, typed set of messages. Today the page passes them between the apps. In Stage 4 the same messages go through an API. Every write is simulated, and a log lists each one.'],
+            ].map(([t, d]) => (
+              <li key={t} className="glass rounded-[22px] p-5">
+                <span className="block font-display text-[17px] font-semibold">{t}</span>
+                <span className="mt-1 block text-[15px] leading-relaxed text-fg-muted">{d}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 flex flex-wrap items-center gap-2 text-[14px]">
+            <span className="text-fg-muted">Watch a story:</span>
+            {[
+              ['harold', 'Harold’s treatment day'],
+              ['dorothy', 'Dorothy checking in'],
+              ['jordan', 'Jordan, a nurse'],
+            ].map(([id, label]) => (
+              <a key={id} href={`${ROOT}stage/?persona=${id}`} className="inline-flex min-h-10 items-center gap-1 rounded-full bg-white/70 px-3.5 font-medium text-accent-fg hover:bg-white">
+                {label} <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            ))}
+          </p>
         </Section>
 
         <Section id="principles-h" title="The rules the build keeps" intro="The project’s ground rules. Unit tests cover some of them, such as rule 1; the rest are design rules for every screen.">
@@ -242,7 +281,10 @@ export function CaseStudy() {
           </h2>
           <p className="mt-2 max-w-[60ch] text-[16px] leading-relaxed text-white/85">Both apps run right here in the browser, on sample data. Nothing you do is saved.</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <a href={`${ROOT}patient/?tour#arrival`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-hot px-6 text-[15px] font-semibold text-white hover:bg-hot-600">
+            <a href={`${ROOT}stage/`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-hot px-6 text-[15px] font-semibold text-white hover:bg-hot-600">
+              See both sides at once
+            </a>
+            <a href={`${ROOT}patient/?tour#arrival`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-teal-deep hover:bg-mist">
               Take the patient tour
             </a>
             <a href={`${ROOT}clinic/?tour#/home`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-teal-deep hover:bg-mist">

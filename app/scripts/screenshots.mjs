@@ -26,6 +26,23 @@ async function shoot(context, url, path, opts = {}) {
   console.log(`  ${path}`)
 }
 
+// Harold's pain answer on its way to the desk: the story is paused on the step where the
+// desk's flag lights up, and the shot waits until the pulse has landed. Real time, full motion.
+async function shootStage(browser) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'no-preference', colorScheme: 'light' })
+  const page = await context.newPage()
+  await page.goto(`${BASE}stage/?persona=harold&chapter=answers`, { waitUntil: 'networkidle' })
+  const caption = page.locator('footer [aria-live] p').first()
+  await caption.filter({ hasText: 'Pain comes first' }).waitFor({ timeout: 30_000 })
+  await page.getByRole('button', { name: 'Carry on with the story' }).click()
+  await caption.filter({ hasText: 'Next sends it' }).waitFor({ timeout: 15_000 })
+  await page.locator('main svg > g').first().waitFor()
+  await page.waitForTimeout(Number(process.env.STAGE_WAIT ?? 600))
+  await page.screenshot({ path: `${OUT}/stage.jpg`, type: 'jpeg', quality: 84 })
+  await context.close()
+  console.log(`  ${OUT}/stage.jpg`)
+}
+
 try {
   console.log('Patient screens')
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: 'light' })
@@ -35,6 +52,9 @@ try {
   const desk = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: 'light' })
   for (const sc of SCREENS.clinic) await shoot(desk, `${BASE}clinic/#/${sc.id}`, `${OUT}/clinic-${sc.id}.jpg`, { heading: sc.heading })
   await shoot(desk, `${BASE}design/static-mockups/01-glass-combined/01-desk-board.html`, `${OUT}/mockup-desk-board.jpg`)
+
+  console.log('Both sides at once')
+  await shootStage(browser)
 
   console.log('Gallery, for the README')
   cpSync(OUT, 'dist/shots', { recursive: true })

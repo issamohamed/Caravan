@@ -1,4 +1,4 @@
-import { ArrowRight, Compass } from 'lucide-react'
+import { ArrowRight, Columns2, Compass, Play } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../shared/util'
 import { patientTour, clinicTour } from '../shared/tours'
@@ -45,6 +45,9 @@ export function Gallery() {
             Caravan is a concept check-in system built from a front desk’s point of view: an age-friendly phone check-in for patients, and a web app for the desk that flags problems and lets people decide.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
+            <a href="stage/" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-white shadow-solid hover:bg-ink/85">
+              <Columns2 size={18} aria-hidden="true" /> See both sides at once
+            </a>
             <a href={patientTourPath} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-hot px-6 text-[15px] font-semibold text-white shadow-solid hover:bg-hot-600">
               <Compass size={18} aria-hidden="true" /> Take the patient tour
             </a>
@@ -63,6 +66,8 @@ export function Gallery() {
             ))}
           </ul>
         </div>
+
+        <BothSides />
 
         <Section
           id="screens-h"
@@ -134,6 +139,58 @@ export function Gallery() {
 
       <SiteFooter root="" />
     </div>
+  )
+}
+
+const STORIES = [
+  { id: 'harold', title: 'Harold’s treatment day', desc: 'One check-in covers his lab, his treatment and his weekly visit. His phone moves on as the desk marks each stop done.' },
+  { id: 'dorothy', title: 'Dorothy checking in on her own', desc: 'Largest text, her own answers, and a help request that brings a person from the desk to her.' },
+  { id: 'jordan', title: 'Jordan following the flags', desc: 'The nurse’s side: Harold’s flags, his answers to confirm in the room, the review queue and the audit log.' },
+]
+
+function BothSides() {
+  return (
+    <section aria-labelledby="stage-h" className="mt-12 overflow-hidden rounded-[30px] bg-teal-deep text-white shadow-[0_40px_80px_-44px_rgb(11_79_84/0.9)]">
+      <div className="grid items-center lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="flex flex-col p-7 sm:p-9">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-hot-200">The patient and the desk, together</p>
+          <h2 id="stage-h" className="mt-2 font-display text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.01em]">
+            Both sides at once
+          </h2>
+          <p className="mt-3 text-[16.5px] leading-relaxed text-white/85">
+            The patient app and the clinic app on one page, talking to each other. Every answer, help request and reply travels across, and shows the FHIR resource it stands for.
+          </p>
+          <ol aria-label="Guided stories" className="mt-6 flex flex-col gap-2">
+            {STORIES.map((st) => (
+              <li key={st.id}>
+                <a href={`stage/?persona=${st.id}`} className="group flex items-center gap-4 rounded-[20px] bg-white/8 p-3.5 pr-4 ring-1 ring-white/12 transition-colors hover:bg-white/14">
+                  <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-hot text-white shadow-[0_10px_22px_-10px_rgb(211_21_107/0.9)]">
+                    <Play size={17} fill="currentColor" className="translate-x-px" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-[16.5px] font-semibold leading-snug">{st.title}</span>
+                    <span className="block text-[14px] leading-snug text-white/80">{st.desc}</span>
+                  </span>
+                  <ArrowRight size={17} aria-hidden="true" className="shrink-0 text-hot-200 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-[14px] leading-relaxed text-white/80">Each story plays by itself and stops the moment you tap either app. Then it’s yours to try.</p>
+        </div>
+        <figure className="m-0 px-5 pb-6 sm:px-9 sm:pb-9 lg:py-9 lg:pl-0">
+          <img
+            src="shots/stage.jpg"
+            alt="Screenshot: Harold’s pain answer travels from his phone to the desk, where a flag for the nurse lights up on his card."
+            width={1440}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-[20px] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.75)] ring-1 ring-white/15"
+          />
+        </figure>
+      </div>
+    </section>
   )
 }
 

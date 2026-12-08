@@ -41,6 +41,16 @@ test.describe('gallery', () => {
     await expect(page.getByRole('heading', { name: 'Your medication list' })).toBeVisible()
   })
 
+  test('links to both sides at once, with a story for each person', async ({ page }) => {
+    await page.goto('/')
+    const stories = page.getByRole('list', { name: 'Guided stories' }).getByRole('link')
+    await expect(stories).toHaveCount(3)
+    await stories.filter({ hasText: 'Dorothy' }).click()
+    await expect(page).toHaveURL(/\/stage\/\?persona=dorothy$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Both sides at once' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Play Dorothy checking in on her own' })).toBeVisible({ timeout: 15_000 })
+  })
+
   test('the apps link back to the gallery', async ({ page }) => {
     await page.goto('/clinic/#/home')
     await page.getByRole('link', { name: 'All screens' }).click()

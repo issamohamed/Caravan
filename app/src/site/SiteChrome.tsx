@@ -10,6 +10,7 @@ export function SiteHeader({ root, current }: { root: string; current: Page }) {
   const links: { href: string; label: string; page?: Page }[] = [
     { href: home, label: 'Gallery', page: 'gallery' },
     { href: `${root}case-study/`, label: 'Case study', page: 'case-study' },
+    { href: `${root}stage/`, label: 'Both sides at once' },
     { href: `${root}patient/`, label: 'Patient app' },
     { href: `${root}clinic/`, label: 'Clinic app' },
   ]
