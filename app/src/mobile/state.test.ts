@@ -151,7 +151,7 @@ describe('sending the check-in', () => {
 describe('a treatment day', () => {
   it('checks in for the whole day, then asks only the four weekly questions', () => {
     let s = run(preset('plan', at), next)
-    expect(s.events[0]).toMatchObject({ text: 'Patient tapped “I’m here for today”', resource: 'Appointment ×3 .status = arrived' })
+    expect(s.events[0]).toMatchObject({ text: 'Patient tapped “I’m here for today”', resource: 'Appointment.status = arrived · lab, treatment, visit' })
     expect(s.screen).toBe('pain')
     s = run(s, answer({ pain: 7 }), next, answer({ painWhere: ['lower-back'] }), next, answer({ appetite: 'little' }), next, answer({ symptoms: ['tired'] }), next)
     expect(s.screen).toBe('review')
@@ -182,5 +182,28 @@ describe('a treatment day', () => {
     expect(s.events[0]).toMatchObject({ text: 'The desk sent “Treatment Room 3 is ready”', resource: 'Communication → patient phone' })
     expect(run(s, { type: 'dayStep', step: 1, at }).dayStep).toBe(2)
     expect(run(preset('arrival', at), { type: 'dayStep', step: 1, at }).dayStep).toBe(0)
+  })
+})
+
+describe('replies from the desk', () => {
+  it('shows who is coming, then closes help on the same question with every answer kept', () => {
+    const asked = run(preset('reason', at), answer({ reason: 'checkup' }), { type: 'help', mode: 'open', at })
+    const going = run(asked, { type: 'deskGoing', by: 'Dana', at })
+    expect(going).toMatchObject({ helper: 'Dana', help: 'open' })
+    expect(going.events[0]).toMatchObject({ text: 'Dana is walking over', desk: true })
+    const helped = run(going, { type: 'deskHelped', by: 'Dana', at })
+    expect(helped).toMatchObject({ help: 'off', helper: null, screen: 'reason' })
+    expect(helped.answers).toEqual(asked.answers)
+  })
+
+  it('ignores “I’m going” once the patient no longer needs help', () => {
+    const s = run(preset('reason', at), { type: 'help', mode: 'open', at }, { type: 'helpCancel', at }, { type: 'deskGoing', by: 'Dana', at })
+    expect(s.helper).toBeNull()
+  })
+
+  it('notes that the nurse has the answers, once', () => {
+    const s = run(preset('done', at), { type: 'deskNurse', at }, { type: 'deskNurse', at })
+    expect(s.nurse).toBe(true)
+    expect(s.events.filter((e) => e.resource === 'Task → nurse worklist')).toHaveLength(1)
   })
 })

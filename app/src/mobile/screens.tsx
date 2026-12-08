@@ -421,6 +421,28 @@ export function Review() {
 }
 
 /* ---------- Done ---------- */
+/** Shown once the desk sends the answers on to the nurse. */
+export function NurseHas({ what }: { what: string }) {
+  const { s } = useCheckin()
+  return (
+    <div aria-live="polite">
+      <AnimatePresence>
+        {s.nurse && (
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            data-sync="nurse-has"
+            className="flex items-start gap-2 rounded-[1.3rem] bg-mist px-4 py-3 text-left text-[1.1rem] font-bold leading-snug text-teal-700 [.hc_&]:border-2 [.hc_&]:border-ink"
+          >
+            <Check size={22} strokeWidth={3} aria-hidden="true" className="mt-0.5 shrink-0" />
+            <span>The nurse has {what}.</span>
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 export function Done() {
   const { s } = useCheckin()
   if (s.visit === 'radonc') return <YourDay />
@@ -454,6 +476,7 @@ export function Done() {
           Sent to the Family Medicine front desk at {s.sentAt ? s.sentAt.replace(/:\d{2}(?=\s?[AP]M)/, '') : 'just now'}. Your visit is at {patient.visitTime} with Dr. Patel.
         </span>
       </p>
+      <NurseHas what="your medicine list" />
       <div className="grid grid-cols-2 gap-3 text-left">
         <div className="rounded-[1.3rem] bg-white/70 p-4 [.hc_&]:border-2 [.hc_&]:border-ink">
           <p className="text-[1rem] font-bold">Restroom</p>

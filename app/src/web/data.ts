@@ -127,6 +127,9 @@ export type PhoneCheckin = {
   flags?: { text: string; tone: 'review' | 'note'; rule?: string }[]
 }
 
+// who is signed in at this desk; the patient's phone shows the first name when they tap “I’m going”
+export const DESK_USER = { initials: 'DS', first: 'Dana', desk: 'Desk 4' }
+
 export const phoneCheckins: PhoneCheckin[] = [
   {
     id: 'kim',

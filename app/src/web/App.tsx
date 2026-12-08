@@ -1,6 +1,7 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Toaster } from 'sonner'
+import { embedded } from '../shared/bridge'
 import { TourFloating, TourHighlight, useTour } from '../shared/Tour'
 import { clinicTour } from '../shared/tours'
 import { startRoute } from '../shared/util'
@@ -79,6 +80,7 @@ function Frame({ route, focus, theme, setTheme }: { route: RouteId; focus?: stri
   const openShortcuts = useCallback(() => setShortcuts(true), [])
   useGlobalKeys(openPalette, openShortcuts)
   const tour = useTour('Clinic tour', clinicTour)
+  const onStage = useMemo(() => embedded(), [])
 
   const pages: Record<RouteId, ReactNode> = {
     home: <Home openPalette={openPalette} />,
@@ -101,8 +103,12 @@ function Frame({ route, focus, theme, setTheme }: { route: RouteId; focus?: stri
           </motion.div>
         </AnimatePresence>
       </Shell>
-      <TourHighlight tour={tour} />
-      <TourFloating tour={tour} />
+      {!onStage && (
+        <>
+          <TourHighlight tour={tour} />
+          <TourFloating tour={tour} />
+        </>
+      )}
       <CommandPalette open={palette} setOpen={setPalette} theme={theme} setTheme={setTheme} openShortcuts={openShortcuts} />
       <ShortcutsDialog open={shortcuts} setOpen={setShortcuts} />
       <Toaster

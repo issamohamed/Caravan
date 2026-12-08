@@ -1,0 +1,5 @@
+@import '../styles/base.css';
+
+.stage-ground {
+  background: radial-gradient(700px 520px at 8% -10%, rgb(211 21 107 / 0.24), transparent 70%), radial-gradient(900px 700px at 96% 110%, rgb(18 143 152 / 0.7), transparent 70%), #0b4f54;
+}

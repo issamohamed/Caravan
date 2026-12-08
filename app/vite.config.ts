@@ -62,6 +62,7 @@ export default defineConfig(({ mode }) => {
           patient: join(here, 'patient/index.html'),
           clinic: join(here, 'clinic/index.html'),
           caseStudy: join(here, 'case-study/index.html'),
+          stage: join(here, 'stage/index.html'),
         },
       },
     },

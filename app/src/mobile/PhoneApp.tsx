@@ -46,7 +46,7 @@ function HeaderButton({ children, onClick, pressed, label, tour }: { children: R
 }
 
 export function PhoneApp() {
-  const { s, dispatch, now, sheet, setSheet, scale, setScale, contrast, setContrast, calm, setCalm, phoneEl, say, jump } = useCheckin()
+  const { s, dispatch, now, sheet, setSheet, scale, setScale, contrast, setContrast, calm, setCalm, phoneEl, say, jump, live } = useCheckin()
   const mainRef = useRef<HTMLElement>(null)
   const firstRender = useRef(true)
   const [speaking, setSpeaking] = useState(false)
@@ -129,7 +129,7 @@ export function PhoneApp() {
             className="mx-4 mb-1 flex items-center gap-3 overflow-hidden rounded-full bg-teal-700 px-4 py-2.5 text-left text-[1.05rem] font-bold text-white"
           >
             <span aria-hidden="true" className="size-2.5 shrink-0 animate-live-dot rounded-full bg-hot-200" />
-            <span className="flex-1">Help is coming · Maria is walking over</span>
+            <span className="flex-1">{helpLine(s.helper, live)}</span>
             <span className="text-[0.95rem] underline underline-offset-4">View</span>
           </motion.button>
         )}
@@ -143,7 +143,7 @@ export function PhoneApp() {
         </AnimatePresence>
       </main>
 
-      <footer className="flex flex-col gap-2.5 border-t-2 border-white/70 bg-white/55 px-4 pb-5 pt-3 backdrop-blur-xl [.hc_&]:border-ink [.hc_&]:bg-white">
+      <footer data-sync="phone-actions" className="flex flex-col gap-2.5 border-t-2 border-white/70 bg-white/55 px-4 pb-5 pt-3 backdrop-blur-xl [.hc_&]:border-ink [.hc_&]:bg-white">
         {s.screen === 'arrival' && (
           <BigButton onClick={() => dispatch({ type: 'next', at: now() })} icon={<NextArrow />} tour="start">
             I’m at the clinic, start
@@ -259,15 +259,25 @@ function SwitchRow({ label, hint, on, onChange }: { label: string; hint: string;
   )
 }
 
+// On its own the demo plays the desk's side with a timer and a sample name. On /stage/ the real desk answers.
+const helpLine = (helper: string | null, live: boolean) => (helper ? `Help is coming · ${helper} is walking over` : live ? 'Help is coming · the desk has your request' : 'Help is coming · Maria is walking over')
+
 function HelpSheet() {
-  const { s, dispatch, now, phoneEl } = useCheckin()
+  const { s, dispatch, now, phoneEl, live } = useCheckin()
   useTicker(500)
   const elapsed = s.helpStartedAt ? (Date.now() - s.helpStartedAt) / 1000 : 0
-  const stages = [
-    { at: 0, text: 'Your request reached the front desk' },
-    { at: 2.5, text: 'Maria saw it' },
-    { at: 5, text: 'Maria is walking over · about 2 minutes' },
-  ]
+  const who = s.helper ?? (live ? null : 'Maria')
+  const stages = live
+    ? [
+        { done: true, text: 'Your request reached the front desk' },
+        { done: !!who, text: who ? `${who} saw it` : 'Someone at the desk sees it' },
+        { done: !!who, text: who ? `${who} is walking over` : 'They walk over to you' },
+      ]
+    : [
+        { done: elapsed >= 0, text: 'Your request reached the front desk' },
+        { done: elapsed >= 2.5, text: 'Maria saw it' },
+        { done: elapsed >= 5, text: 'Maria is walking over · about 2 minutes' },
+      ]
   return (
     <Sheet open={s.help === 'open'} onOpenChange={(o) => !o && dispatch({ type: 'help', mode: 'min', at: now() })} title="Help is on the way." description="Stay where you are. Your answers are saved." container={phoneEl}>
       <div className="flex flex-col gap-4">
@@ -275,11 +285,11 @@ function HelpSheet() {
           <span aria-hidden="true" className="grid size-16 shrink-0 animate-pulse-ring place-items-center rounded-full bg-teal text-white">
             <HandHelping size={32} strokeWidth={2} />
           </span>
-          <p className="text-[1.15rem] font-bold leading-snug text-teal-700">Maria from the front desk is coming to you now.</p>
+          <p className="text-[1.15rem] font-bold leading-snug text-teal-700">{who ? `${who} from the front desk is coming to you now.` : 'The front desk can see your request now.'}</p>
         </div>
         <ol className="flex flex-col gap-2.5" aria-live="polite">
           {stages.map((st) => {
-            const done = elapsed >= st.at
+            const done = st.done
             return (
               <li key={st.text} className={cn('flex items-center gap-3 text-[1.1rem]', done ? 'text-ink' : 'text-fg-muted')}>
                 <span aria-hidden="true" className={cn('grid size-7 shrink-0 place-items-center rounded-full border-2', done ? 'border-teal bg-teal text-white' : 'border-[#8c5560] bg-white')}>

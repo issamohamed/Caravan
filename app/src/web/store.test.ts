@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import demoDay from '../../fixtures/demo-day/bundle.json'
 import { recordsFor } from '../data/mock'
 import type { Bundle } from '../fhir/types'
+import { preset, reducer as phoneReducer, type Action } from '../mobile/state'
+import { summarize } from '../mobile/summary'
 import { DEMO_DAY } from '../seed/day'
 import { morningArrivals } from './morning'
 import { initial as start, reducer, type Act, type WebState } from './store'
@@ -123,5 +125,41 @@ describe('the scripted live morning', () => {
   it('pausing flips the flag the timer reads', () => {
     const s = run(initial(), { type: 'live', on: false })
     expect(s.live).toBe(false)
+  })
+})
+
+describe('on /stage/, with the real patient app', () => {
+  const staged = () => start(arrivals, { stage: true })
+  const phone = (route: Parameters<typeof preset>[0], ...acts: Action[]) => summarize(acts.reduce(phoneReducer, preset(route, '10:41')))
+
+  it('starts with the scripted morning off, and keeps it off Harold’s card when turned on', () => {
+    const s = staged()
+    expect(s).toMatchObject({ live: false, stage: true })
+    const after = ticks(run(s, { type: 'live', on: true }), 7)
+    expect(after.phone.find((p) => p.id === 'bennett')?.state).toBe('idle')
+  })
+
+  it('updates the card from each phone message, and announces only the moments that matter', () => {
+    let s = run(staged(), { type: 'stagePhone', summary: phone('pain') })
+    const card = () => s.phone.find((p) => p.id === 'bennett')!
+    expect(card()).toMatchObject({ state: 'progress', q: 1, of: 4 })
+    expect(s.liveEvent).toMatchObject({ kind: 'started', phoneId: 'bennett' })
+
+    const before = s.audit.length
+    s = run(s, { type: 'stagePhone', summary: phone('where', { type: 'answer', patch: { pain: 7 } }) })
+    expect(s.audit.length).toBe(before)
+
+    s = run(s, { type: 'stagePhone', summary: phone('day', { type: 'answer', patch: { pain: 7 } }) })
+    expect(card().state).toBe('checked')
+    expect(s.liveEvent).toMatchObject({ kind: 'checked' })
+    expect(s.audit[0].what).toBe('Harold Bennett checked in for the treatment day by phone')
+  })
+
+  it('raises a help request once, and keeps “staff on the way” while the phone still shows help', () => {
+    let s = run(staged(), { type: 'stagePhone', summary: phone('help') })
+    expect(s.phone.find((p) => p.id === 'wallace')?.state).toBe('help')
+    expect(s.liveEvent?.kind).toBe('help')
+    s = run(s, { type: 'phone', id: 'wallace', patch: { state: 'going' } }, { type: 'stagePhone', summary: phone('help') })
+    expect(s.phone.find((p) => p.id === 'wallace')?.state).toBe('going')
   })
 })

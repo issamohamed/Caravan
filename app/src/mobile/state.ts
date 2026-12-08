@@ -29,7 +29,8 @@ export type Answers = {
 }
 
 export type HelpMode = 'off' | 'open' | 'min'
-export type DeskEvent = { id: number; at: string; kind: 'fhir' | 'help' | 'info'; text: string; resource?: string }
+// desk: the event came from the desk's side, so the phone doesn't send it back
+export type DeskEvent = { id: number; at: string; kind: 'fhir' | 'help' | 'info'; text: string; resource?: string; desk?: boolean }
 
 export type State = {
   visit: VisitKind
@@ -41,6 +42,10 @@ export type State = {
   editingFromReview: boolean
   help: HelpMode
   helpStartedAt: number | null
+  // who tapped “I’m going” at the desk, when the desk is really on the other end
+  helper: string | null
+  // the desk sent the answers on to the nurse
+  nurse: boolean
   sentAt: string | null
   nudge: number
   events: DeskEvent[]
@@ -69,6 +74,7 @@ export const emptyAnswers = (): Answers => ({
 
 let eventId = 1
 const ev = (at: string, kind: DeskEvent['kind'], text: string, resource?: string): DeskEvent => ({ id: eventId++, at, kind, text, resource })
+const fromDesk = (at: string, text: string, resource: string): DeskEvent => ({ ...ev(at, 'info', text, resource), desk: true })
 
 export function questionNumber(s: Screen): number | null {
   return ({ contact: 1, meds: 2, brought: 3, medlist: 3, reason: 4, insurance: 5, pain: 1, where: 2, appetite: 3, symptoms: 4 } as Partial<Record<Screen, number>>)[s] ?? null
@@ -90,9 +96,11 @@ export function preset(route: Route, at: string): State {
     editingFromReview: false,
     help: 'off',
     helpStartedAt: null,
+    helper: null,
+    nurse: false,
     sentAt: null,
     nudge: 0,
-    events: [ev(at, 'info', 'Visit found for today · 9:30 AM with Dr. Patel', 'Appointment/apt-0930')],
+    events: [ev(at, 'info', 'Visit found for today · 11:00 AM with Dr. Patel', 'Appointment/appt-wallace')],
   }
   const a = base.answers
   const arrived = () => base.events.unshift(ev(at, 'fhir', 'Patient tapped “I’m at the clinic”', 'Appointment.status = arrived'))
@@ -157,6 +165,8 @@ function treatmentPreset(route: Route, at: string): State {
     editingFromReview: false,
     help: 'off',
     helpStartedAt: null,
+    helper: null,
+    nurse: false,
     sentAt: null,
     nudge: 0,
     events: [ev(at, 'info', `Treatment day found · 3 stops from 10:50 · treatment ${harold.treatment.n} of ${harold.treatment.of}`, 'Appointment ×3 · Radiation Oncology')],
@@ -164,7 +174,7 @@ function treatmentPreset(route: Route, at: string): State {
   const a = base.answers
   const order: Screen[] = ['plan', 'pain', 'where', 'appetite', 'symptoms']
   if (route === 'plan') return base
-  base.events.unshift(ev(at, 'fhir', 'Patient tapped “I’m here for today”', 'Appointment ×3 .status = arrived'))
+  base.events.unshift(ev(at, 'fhir', 'Patient tapped “I’m here for today”', 'Appointment.status = arrived · lab, treatment, visit'))
   const fill: Partial<Answers> = {}
   if (route !== 'pain') fill.pain = 7
   if (route !== 'pain' && route !== 'where') fill.painWhere = ['lower-back']
@@ -179,7 +189,7 @@ function treatmentPreset(route: Route, at: string): State {
   return { ...base, screen: route as Screen, history: order.slice(0, i) }
 }
 
-const DAY_LOG = [
+export const DAY_LOG = [
   null,
   { text: 'The desk marked the lab draw done', resource: 'Appointment (lab) .status = fulfilled' },
   { text: 'The desk sent “Treatment Room 3 is ready”', resource: 'Communication → patient phone' },
@@ -204,6 +214,10 @@ export type Action =
   | { type: 'log'; event: Omit<DeskEvent, 'id'> }
   // the desk moves a treatment day along: lab done, room ready, treatment done, called in
   | { type: 'dayStep'; step: number; at: string }
+  // replies from the desk
+  | { type: 'deskGoing'; by: string; at: string }
+  | { type: 'deskHelped'; by: string; at: string }
+  | { type: 'deskNurse'; at: string }
 
 const push = (s: State, to: Screen): State => ({ ...s, history: [...s.history, s.screen], screen: to, nudge: 0 })
 
@@ -238,7 +252,7 @@ function nextScreen(s: State): { to: Screen | null; patch?: Partial<State>; log?
       if (!a.insurance) return { to: null }
       return { to: 'review', log: 'Answered question 5 · insurance' }
     case 'plan':
-      return { to: 'pain', log: 'Patient tapped “I’m here for today”', resource: 'Appointment ×3 .status = arrived' }
+      return { to: 'pain', log: 'Patient tapped “I’m here for today”', resource: 'Appointment.status = arrived · lab, treatment, visit' }
     case 'pain':
       if (a.pain === null) return { to: null }
       return { to: a.pain === 0 ? fromReview('appetite') : 'where', log: `Answered question 1 · pain ${a.pain} of 10`, resource: 'Observation · pain severity 0–10 (LOINC 72514-3)' }
@@ -298,7 +312,7 @@ export function reducer(s: State, act: Action): State {
       return { ...s, help: act.mode }
     }
     case 'helpCancel':
-      return { ...s, help: 'off', helpStartedAt: null, events: [ev(act.at, 'help', 'Patient cancelled the help request', 'Communication.status = revoked'), ...s.events] }
+      return { ...s, help: 'off', helpStartedAt: null, helper: null, events: [ev(act.at, 'help', 'Patient cancelled the help request', 'Communication.status = revoked'), ...s.events] }
     case 'send':
       return {
         ...s,
@@ -306,6 +320,7 @@ export function reducer(s: State, act: Action): State {
         history: [],
         sentAt: act.at,
         help: 'off',
+        helper: null,
         events: [ev(act.at, 'fhir', 'Check-in sent to the front desk', 'QuestionnaireResponse.status = completed'), ...s.events],
       }
     case 'log':
@@ -313,8 +328,16 @@ export function reducer(s: State, act: Action): State {
     case 'dayStep': {
       const log = DAY_LOG[act.step]
       if (s.visit !== 'radonc' || act.step <= s.dayStep || act.step >= dayUpdates.length || !log) return s
-      return { ...s, dayStep: act.step, events: [ev(act.at, 'fhir', log.text, log.resource), ...s.events] }
+      return { ...s, dayStep: act.step, events: [{ ...ev(act.at, 'fhir', log.text, log.resource), desk: true }, ...s.events] }
     }
+    case 'deskGoing':
+      if (s.help === 'off') return s
+      return { ...s, helper: act.by, events: [fromDesk(act.at, `${act.by} is walking over`, 'Communication.status = in-progress'), ...s.events] }
+    case 'deskHelped':
+      if (s.help === 'off') return s
+      return { ...s, help: 'off', helpStartedAt: null, helper: null, events: [fromDesk(act.at, `${act.by} helped at the patient’s side`, 'Communication.status = completed'), ...s.events] }
+    case 'deskNurse':
+      return s.nurse ? s : { ...s, nurse: true, events: [fromDesk(act.at, 'The desk sent the answers to the nurse', 'Task → nurse worklist'), ...s.events] }
   }
 }
 

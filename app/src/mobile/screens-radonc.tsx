@@ -3,7 +3,7 @@ import { Check, ClipboardCheck, Lock } from 'lucide-react'
 import { cn } from '../shared/util'
 import { dayUpdates, harold, painWords, stops, stopTime, weekly } from './content-radonc'
 import { useCheckin } from './ctx'
-import { QuestionFrame } from './screens'
+import { NurseHas, QuestionFrame } from './screens'
 import { Callout, Choices, MultiChoices } from './ui'
 
 /* ---------- the course so far: one dot per treatment ---------- */
@@ -77,10 +77,7 @@ function StopList({ states, detail }: { states?: StopState[]; detail?: boolean }
       {stops.map((st, i) => {
         const state = states?.[i] ?? 'later'
         return (
-          <li
-            key={st.time}
-            className={cn('glass relative flex gap-3.5 rounded-[1.4rem] p-4 [.hc_&]:border-2 [.hc_&]:border-ink', (state === 'now' || state === 'ready') && 'ring-[3px] ring-hot [.hc_&]:ring-ink', state === 'done' && 'opacity-80')}
-          >
+          <li key={st.time} className={cn('glass relative flex gap-3.5 rounded-[1.4rem] p-4 [.hc_&]:border-2 [.hc_&]:border-ink', (state === 'now' || state === 'ready') && 'ring-[3px] ring-hot [.hc_&]:ring-ink')}>
             <span
               aria-hidden="true"
               className={cn(
@@ -300,6 +297,7 @@ export function YourDay() {
       <Callout tone="pink" icon={<Lock size={21} strokeWidth={2.4} />}>
         Your answers went to your care team in Radiation Oncology. A nurse looks at them before your visit.
       </Callout>
+      <NurseHas what="your answers for today" />
     </div>
   )
 }

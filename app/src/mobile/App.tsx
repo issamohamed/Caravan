@@ -1,6 +1,8 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Activity, ArrowLeft, Check, Smartphone } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useReducer, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { DEMO_NOW } from '../seed/day'
+import { embedded, listen, send } from '../shared/bridge'
 import { Logo } from '../shared/Logo'
 import { TourFloating, TourHighlight, TourPanel, useTour } from '../shared/Tour'
 import { patientTour } from '../shared/tours'
@@ -8,14 +10,12 @@ import { cn, fmtTime, galleryHref, makeDemoClock, startRoute } from '../shared/u
 import { deskSteps } from './content-radonc'
 import { CheckinCtx, type Sheets } from './ctx'
 import { PhoneApp } from './PhoneApp'
-import { preset, reducer, SCREENS, TREATMENT_ROUTES, type Route, type State, type VisitKind } from './state'
+import { preset, reducer, SCREENS, type Route, type State } from './state'
 import { summarize } from './summary'
 
-// each visit runs on its own demo clock: Dorothy before her 9:30, Harold before his 10:50 lab
-const clocks: Record<VisitKind, () => Date> = { primary: makeDemoClock(9, 18, 40), radonc: makeDemoClock(10, 44, 0) }
-const visitOf = (r: Route): VisitKind => (TREATMENT_ROUTES.includes(r) ? 'radonc' : 'primary')
-let currentVisit: VisitKind = 'primary'
-const now = () => fmtTime(clocks[currentVisit](), true)
+// the phone runs on the clinic's demo morning, so both sides of /stage/ show the same time
+const clock = makeDemoClock(DEMO_NOW.hours, DEMO_NOW.minutes, 0)
+const now = () => fmtTime(clock(), true)
 
 const JUMPS: { route: Route; label: string; group: string }[] = [
   { route: 'arrival', label: 'Arrival', group: 'Start' },
@@ -40,10 +40,8 @@ const GROUPS = ['Start', 'Questions', 'Finish', 'Treatment day']
 
 export function App() {
   const initialRoute = useMemo(() => startRoute(SCREENS, 'arrival'), [])
-  const [s, dispatch] = useReducer(reducer, undefined, () => {
-    currentVisit = visitOf(initialRoute)
-    return preset(initialRoute, now())
-  })
+  const [s, dispatch] = useReducer(reducer, undefined, () => preset(initialRoute, now()))
+  const live = useMemo(() => embedded(), [])
   const [sheet, setSheet] = useState<Sheets>('none')
   const [scale, setScale] = useState<0 | 1 | 2>(0)
   const [contrast, setContrast] = useState(false)
@@ -59,7 +57,6 @@ export function App() {
   const say = useCallback((msg: string) => window.dispatchEvent(new CustomEvent('caravan:say', { detail: msg })), [])
   const jump = useCallback((r: string) => {
     const route = r as Route
-    currentVisit = visitOf(route)
     dispatch({ type: 'load', state: preset(route, now()) })
     setSheet('none')
     setActiveJump(route)
@@ -70,7 +67,20 @@ export function App() {
     }
   }, [])
 
-  const ctx = { s, dispatch, now, sheet, setSheet, scale, setScale, contrast, setContrast, calm, setCalm, say, jump, phoneEl }
+  const ctx = { s, dispatch, now, sheet, setSheet, scale, setScale, contrast, setContrast, calm, setCalm, say, jump, phoneEl, live }
+  useStageLink(live, s, dispatch, () => jump(initialRoute))
+
+  if (live) {
+    return (
+      <MotionConfig reducedMotion={calm ? 'always' : 'user'}>
+        <CheckinCtx.Provider value={ctx}>
+          <div ref={setPhoneEl} data-calm={calm || undefined} className="relative h-dvh w-full overflow-hidden">
+            <PhoneApp />
+          </div>
+        </CheckinCtx.Provider>
+      </MotionConfig>
+    )
+  }
 
   return (
     <MotionConfig reducedMotion={calm ? 'always' : 'user'}>
@@ -149,6 +159,45 @@ export function App() {
       </CheckinCtx.Provider>
     </MotionConfig>
   )
+}
+
+/** On /stage/: tell the desk about each new event on the phone, and act on the desk's replies. */
+function useStageLink(live: boolean, s: State, dispatch: (a: Parameters<typeof reducer>[1]) => void, reset: () => void) {
+  const sent = useRef<number | null>(null)
+  const resetRef = useRef(reset)
+  resetRef.current = reset
+
+  useEffect(() => {
+    if (!live) return
+    send('patient', { type: 'ready' }, now())
+    return listen(({ msg }) => {
+      const at = now()
+      if (msg.type === 'reset') {
+        sent.current = null
+        resetRef.current()
+      } else if (msg.type === 'going') dispatch({ type: 'deskGoing', by: msg.by, at })
+      else if (msg.type === 'helped') dispatch({ type: 'deskHelped', by: msg.by, at })
+      else if (msg.type === 'nurse') dispatch({ type: 'deskNurse', at })
+      else if (msg.type === 'dayStep') dispatch({ type: 'dayStep', step: msg.step, at })
+    })
+  }, [live, dispatch])
+
+  useEffect(() => {
+    if (!live) return
+    const top = s.events[0]?.id ?? 0
+    // the first summary goes out as is, so the desk starts in step with the phone
+    if (sent.current === null) {
+      sent.current = top
+      send('patient', { type: 'phone', summary: summarize(s) }, now())
+      return
+    }
+    const fresh = s.events.filter((e) => e.id > (sent.current ?? 0) && !e.desk)
+    if (top > sent.current && fresh.length === 0) sent.current = top
+    if (!fresh.length) return
+    sent.current = top
+    const e = fresh[0]
+    send('patient', { type: 'phone', summary: summarize(s), event: { text: e.text, resource: e.resource, kind: e.kind } }, now())
+  }, [live, s])
 }
 
 function DeskMirror({ s, dispatch, wideOnly }: { s: State; dispatch: (a: Parameters<typeof reducer>[1]) => void; wideOnly?: boolean }) {

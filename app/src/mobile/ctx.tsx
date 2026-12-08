@@ -18,6 +18,8 @@ export type Ctx = {
   say: (msg: string) => void
   jump: (route: string) => void
   phoneEl: HTMLElement | null
+  // running inside /stage/, with the real desk on the other end
+  live: boolean
 }
 
 export const CheckinCtx = createContext<Ctx | null>(null)

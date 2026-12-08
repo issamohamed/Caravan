@@ -3,7 +3,7 @@ export type Wording = 'simple' | 'medical'
 export const patient = {
   first: 'Dorothy',
   full: 'Dorothy Wallace',
-  visitTime: '9:30 AM',
+  visitTime: '11:00 AM',
   provider: 'Dr. Anita Patel',
   place: 'Family Medicine, 2nd floor',
   phone: '(507) 555-0187',

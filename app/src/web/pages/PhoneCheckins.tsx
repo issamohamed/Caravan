@@ -3,7 +3,7 @@ import { HandHelping, Phone, Smartphone, Type } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { cn } from '../../shared/util'
-import type { PhoneCheckin } from '../data'
+import { DESK_USER, type PhoneCheckin } from '../data'
 import { useStore } from '../store'
 import { Button, Card, Chip, Dot, H2, PageHeader, Segmented, SidePanel } from '../ui'
 import { DayControl, PreRooming, StopChips } from './TreatmentDay'
@@ -11,12 +11,18 @@ import { DayControl, PreRooming, StopChips } from './TreatmentDay'
 type F = 'all' | 'help' | 'checked' | 'progress' | 'radonc'
 
 export function PhoneCheckins({ focus }: { focus?: string }) {
-  const { s, dispatch, log } = useStore()
+  const { s, dispatch, log, reply } = useStore()
   const [filter, setFilter] = useState<F>('all')
   const [open, setOpen] = useState<string | null>(null)
   useEffect(() => {
     if (focus && s.phone.some((p) => p.id === focus)) setOpen(focus)
   }, [focus]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!s.spot) return
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.querySelector('[data-spot]')?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' })
+  }, [s.spot])
 
   const order: Record<PhoneCheckin['state'], number> = { help: 0, going: 1, progress: 2, checked: 3, idle: 4 }
   const list = [...s.phone]
@@ -26,13 +32,15 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
   const current = s.phone.find((p) => p.id === open)
 
   const going = (p: PhoneCheckin) => {
-    dispatch({ type: 'phone', id: p.id, patch: { state: 'going', note: 'DS is walking over.' } })
+    dispatch({ type: 'phone', id: p.id, patch: { state: 'going', note: `${DESK_USER.first} is walking over.` } })
     log('phone', `Answered a help request from ${p.name}`, 'Walked over to help')
+    reply({ type: 'going', id: p.id, by: DESK_USER.first })
     toast.success(`Thanks. ${p.name} can see that you’re on your way.`)
   }
   const helped = (p: PhoneCheckin) => {
     dispatch({ type: 'phone', id: p.id, patch: { state: 'progress', note: `Helped at the desk. Back on question ${p.q}.` } })
     log('phone', `Finished helping ${p.name}`, 'Patient continued on phone')
+    reply({ type: 'helped', id: p.id, by: DESK_USER.first })
   }
 
   return (
@@ -68,7 +76,17 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
         <AnimatePresence initial={false}>
           {list.map((p) => (
             <motion.li key={p.id} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ type: 'spring', stiffness: 400, damping: 34 }}>
-              <article data-sync={p.id} data-stage-id={`phone-${p.id}`} className={cn('glass flex h-full flex-col gap-3 rounded-[26px] p-5', p.state === 'help' && '!border-2 !border-hot', p.state === 'going' && '!border-2 !border-teal')}>
+              <article
+                data-sync={p.id}
+                data-stage-id={`phone-${p.id}`}
+                data-spot={s.spot === p.id || undefined}
+                className={cn(
+                  'glass flex h-full flex-col gap-3 rounded-[26px] p-5 transition-shadow duration-700',
+                  p.state === 'help' && '!border-2 !border-hot',
+                  p.state === 'going' && '!border-2 !border-teal',
+                  s.spot === p.id && 'ring-4 ring-hot/35',
+                )}
+              >
                 <div className="flex items-center justify-between gap-2">
                   {p.state === 'help' && (
                     <Chip tone="accent" className="animate-pulse-ring">
@@ -107,7 +125,7 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
                     {p.flags.map((f) => (
                       <li key={f.text} className={cn('rounded-2xl px-3 py-2 text-[13px]', f.tone === 'review' ? 'bg-review-bg text-review-fg' : 'bg-note-bg text-note-fg')}>
                         <span className="font-medium">{f.text.split('. ')[0]}.</span>
-                        {f.rule && <span className="mt-0.5 block font-mono text-[11px] opacity-80">Rule: {f.rule}</span>}
+                        {f.rule && <span className="mt-0.5 block font-mono text-[11px]">Rule: {f.rule}</span>}
                       </li>
                     ))}
                   </ul>
@@ -198,7 +216,7 @@ export function PhoneCheckins({ focus }: { focus?: string }) {
                 const tasks = current.flags?.length ?? 0
                 log('phone', `Sent ${current.name}’s ${current.visit === 'radonc' ? 'pre-rooming answers' : 'answers'} to the nurse`, tasks ? `${tasks} flag${tasks > 1 ? 's' : ''} by the clinic’s rules` : 'Nurse review', 'Phone check-ins')
                 toast.success(tasks ? `Sent to the nurse’s worklist as ${tasks} task${tasks > 1 ? 's' : ''}.` : 'Sent to the nurse’s worklist.')
-                window.dispatchEvent(new CustomEvent('caravan:nurse', { detail: current.id }))
+                reply({ type: 'nurse', id: current.id })
               }}
             >
               Send to nurse

@@ -29,7 +29,7 @@ export function StopChips({ p }: { p: PhoneCheckin }) {
             >
               {done && <Check size={12} strokeWidth={3} aria-hidden="true" />}
               <span className="truncate">{st.what}</span>
-              <span className={cn('font-mono text-[11px]', now ? 'text-white/80' : 'opacity-70')}>{st.time}</span>
+              <span className={cn('font-mono text-[11px]', now && 'text-white')}>{st.time}</span>
               <span className="sr-only">{done ? ', done' : now ? (step === 2 ? ', room ready' : ', next') : ''}</span>
             </span>
           </li>
@@ -41,7 +41,7 @@ export function StopChips({ p }: { p: PhoneCheckin }) {
 
 /** The one button that moves the day along. */
 export function DayControl({ p, onStep }: { p: PhoneCheckin; onStep?: (step: number) => void }) {
-  const { dispatch, log } = useStore()
+  const { dispatch, log, reply } = useStore()
   const step = p.dayStep ?? 0
   if (p.state !== 'checked' || step >= deskSteps.length) return null
   const label = deskSteps[step]
@@ -53,6 +53,7 @@ export function DayControl({ p, onStep }: { p: PhoneCheckin; onStep?: (step: num
       data-stage-id={`day-step-${step + 1}`}
       onClick={() => {
         dispatch({ type: 'phone', id: p.id, patch: { dayStep: step + 1 } })
+        reply({ type: 'dayStep', id: p.id, step: step + 1, label })
         log('phone', `${label} for ${p.name}`, 'Moved the treatment day along', step === 0 ? 'Lab' : step === 1 || step === 2 ? 'Treatment Room 3' : 'Exam rooms')
         onStep?.(step + 1)
       }}

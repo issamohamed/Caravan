@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { preset } from '../mobile/state'
-import { summarize } from '../mobile/summary'
+import { summarize, type Summary } from '../mobile/summary'
+import { embedded, listen, send, type BridgeMsg, type PhoneId } from '../shared/bridge'
 import { DEMO_NOW } from '../seed/day'
 import { fmtClock24, makeDemoClock } from '../shared/util'
 import { fromSummary } from './phoneSync'
@@ -13,6 +14,7 @@ import {
   questionSets as seedSets,
   queue as seedQueue,
   routines as seedRoutines,
+  DESK_USER,
   type Arrival,
   type AuditEntry,
   type AuditType,
@@ -54,9 +56,13 @@ export type WebState = {
   tick: number
   lastSync: number
   liveEvent: LiveEvent | null
+  // on /stage/: the real patient app drives these phone cards, so the scripted morning leaves them alone
+  stage: boolean
+  // a card to draw the eye to, once
+  spot: string | null
 }
 
-export const initial = (arrivals: Arrival[]): WebState => ({
+export const initial = (arrivals: Arrival[], opts: { stage?: boolean } = {}): WebState => ({
   arrivals: structuredClone(arrivals),
   selected: 'warsame',
   phone: structuredClone(seedPhone),
@@ -77,10 +83,12 @@ export const initial = (arrivals: Arrival[]): WebState => ({
   qsets: structuredClone(seedSets),
   routines: structuredClone(seedRoutines),
   audit: structuredClone(auditSeed),
-  live: true,
+  live: !opts.stage,
   tick: 0,
   lastSync: Date.now(),
   liveEvent: null,
+  stage: !!opts.stage,
+  spot: null,
 })
 
 export type Act =
@@ -100,6 +108,8 @@ export type Act =
   | { type: 'live'; on: boolean }
   | { type: 'tick' }
   | { type: 'sync' }
+  | { type: 'stagePhone'; summary: Summary; event?: string }
+  | { type: 'spot'; id: string | null }
 
 let auditId = 2000
 let liveId = 1
@@ -136,17 +146,17 @@ function runTick(s0: WebState): WebState {
   // Harold's treatment-day check-in, replayed from the phone's own answers
   const harold = (route: 'pain' | 'where' | 'symptoms' | 'day') => {
     const prev = s.phone.find((p) => p.id === 'bennett')
-    if (!prev || prev.state === 'checked') return
+    if (!prev || prev.state === 'checked' || s.stage) return
     s = { ...s, phone: s.phone.map((p) => (p.id === 'bennett' ? fromSummary(summarize(preset(route, '')), nowHM(), p) : p)) }
   }
-  if (t === 2) {
+  if (t === 2 && !s.stage) {
     harold('pain')
     s = addAudit(s, { type: 'phone', what: 'Harold Bennett started his treatment-day check-in by phone', who: 'Patient', reason: '—', where: 'Phone app' })
     s.liveEvent = { id: liveId++, text: 'Harold Bennett started checking in for his treatment day.', kind: 'started', phoneId: 'bennett' }
   }
   if (t === 3) harold('where')
   if (t === 5) harold('symptoms')
-  if (t === 6 && s.phone.find((p) => p.id === 'bennett')?.state !== 'checked') {
+  if (t === 6 && !s.stage && s.phone.find((p) => p.id === 'bennett')?.state !== 'checked') {
     harold('day')
     s = addAudit(s, { type: 'phone', what: 'Harold Bennett checked in for his treatment day: lab, treatment and weekly visit', who: 'Patient', reason: '—', where: 'Phone app' })
     s.liveEvent = { id: liveId++, text: 'Harold Bennett checked in for the day. His answers are ready for rooming.', kind: 'checked', phoneId: 'bennett' }
@@ -205,7 +215,36 @@ export function reducer(s: WebState, a: Act): WebState {
       return runTick(s)
     case 'sync':
       return { ...s, lastSync: Date.now() }
+    case 'stagePhone':
+      return fromPhone(s, a.summary)
+    case 'spot':
+      return { ...s, spot: a.id }
   }
+}
+
+/** A message from the real patient app on /stage/: update the card, and log and announce the moments that matter. */
+function fromPhone(s0: WebState, sum: Summary): WebState {
+  const prev = s0.phone.find((p) => p.id === sum.id)
+  if (!prev) return s0
+  const next = fromSummary(sum, nowHM(), prev)
+  let s: WebState = { ...s0, lastSync: Date.now(), phone: s0.phone.map((p) => (p.id === sum.id ? next : p)) }
+  const first = sum.name.split(' ')[0]
+  const say = (what: string, text: string, kind: LiveEvent['kind']) => {
+    s = addAudit(s, { type: 'phone', what, who: 'Patient', reason: '—', where: 'Phone app' })
+    s.liveEvent = { id: liveId++, text, kind, phoneId: sum.id }
+  }
+  const was = prev.state
+  if (next.state === 'help' && was !== 'help' && was !== 'going') say(`${sum.name} asked for help on ${sum.q ? `question ${sum.q}` : 'the phone'}`, `${sum.name} is asking for help${sum.q ? ` on question ${sum.q}` : ''}.`, 'help')
+  else if (next.state === 'checked' && was !== 'checked')
+    say(
+      sum.visit === 'radonc' ? `${sum.name} checked in for the treatment day by phone` : `${sum.name} checked in by phone (#${sum.checkinNo})`,
+      sum.visit === 'radonc' ? `${sum.name} checked in for the day. The answers are ready for rooming.` : `${sum.name} just checked in by phone (#${sum.checkinNo}).`,
+      'checked',
+    )
+  else if (sum.status === 'desk' && prev.note !== next.note) say(`${sum.name} chose to check in at the desk`, `${first} is coming to the desk to check in.`, 'started')
+  else if (was === 'idle' && next.state === 'progress') say(`${sum.name} started checking in by phone`, `${sum.name} started checking in on the phone.`, 'started')
+  else if ((was === 'help' || was === 'going') && next.state === 'progress') s = addAudit(s, { type: 'phone', what: `${sum.name} cancelled the help request`, who: 'Patient', reason: '—', where: 'Phone app' })
+  return s
 }
 
 type StoreCtx = {
@@ -215,14 +254,63 @@ type StoreCtx = {
   undoable: (message: string, acts: Act[], opts?: { description?: string }) => void
   log: (type: AuditType, what: string, reason?: string, where?: string) => void
   go: (route: string, focus?: string) => void
+  reply: (msg: DeskReply) => void
 }
+
+// a desk reply for any phone card; only the ones a real phone is behind get sent
+type DeskReply = { [K in Extract<BridgeMsg, { id: PhoneId }>['type']]: Omit<Extract<BridgeMsg, { type: K }>, 'id'> & { id: string } }[Extract<BridgeMsg, { id: PhoneId }>['type']]
 
 const Ctx = createContext<StoreCtx | null>(null)
 
 export function StoreProvider({ children, go, arrivals }: { children: ReactNode; go: (route: string, focus?: string) => void; arrivals: Arrival[] }) {
-  const [s, dispatch] = useReducer(reducer, arrivals, initial)
+  const onStage = useMemo(() => embedded(), [])
+  const [s, dispatch] = useReducer(reducer, arrivals, (a) => initial(a, { stage: onStage }))
   const ref = useRef(s)
   ref.current = s
+
+  /** Send a desk reply to the patient's phone, when the phone is really on the other end. */
+  const reply = useCallback(
+    (msg: DeskReply) => {
+      if (onStage && (msg.id === 'wallace' || msg.id === 'bennett')) send('clinic', msg as BridgeMsg, nowHM())
+    },
+    [onStage],
+  )
+
+  useEffect(() => {
+    if (!onStage) return
+    // the visitor is using the clinic if they clicked or typed in it in the last few seconds
+    let touched = 0
+    const mark = () => (touched = Date.now())
+    window.addEventListener('pointerdown', mark, true)
+    window.addEventListener('keydown', mark, true)
+    let seen = false
+    let spotTimer = 0
+    send('clinic', { type: 'ready' }, nowHM())
+    const stop = listen(({ msg }) => {
+      if (msg.type === 'reset') {
+        seen = false
+        dispatch({ type: 'replace', state: initial(arrivals, { stage: true }) })
+        go('phone')
+      } else if (msg.type === 'phone') {
+        dispatch({ type: 'stagePhone', summary: msg.summary })
+        // the phone's opening summary isn't news; its first real event is
+        if (!msg.event) return
+        const idle = Date.now() - touched > 8000
+        if (!seen && idle) go('phone')
+        seen = true
+        if (!idle) return
+        dispatch({ type: 'spot', id: msg.summary.id })
+        window.clearTimeout(spotTimer)
+        spotTimer = window.setTimeout(() => dispatch({ type: 'spot', id: null }), 2400)
+      }
+    })
+    return () => {
+      stop()
+      window.clearTimeout(spotTimer)
+      window.removeEventListener('pointerdown', mark, true)
+      window.removeEventListener('keydown', mark, true)
+    }
+  }, [onStage, arrivals, go])
 
   useEffect(() => {
     if (!s.live) return
@@ -241,13 +329,14 @@ export function StoreProvider({ children, go, arrivals }: { children: ReactNode;
         action: {
           label: 'I’m going',
           onClick: () => {
-            dispatch({ type: 'phone', id: pid, patch: { state: 'going', note: 'DS is walking over.' } })
-            dispatch({ type: 'audit', entry: { type: 'phone', what: `Answered a help request from ${ref.current.phone.find((p) => p.id === pid)?.name}`, who: 'DS', reason: 'Walked over to help', where: 'Desk 4' } })
+            dispatch({ type: 'phone', id: pid, patch: { state: 'going', note: `${DESK_USER.first} is walking over.` } })
+            dispatch({ type: 'audit', entry: { type: 'phone', what: `Answered a help request from ${ref.current.phone.find((p) => p.id === pid)?.name}`, who: DESK_USER.initials, reason: 'Walked over to help', where: DESK_USER.desk } })
+            reply({ type: 'going', id: pid, by: DESK_USER.first })
           },
         },
       })
     } else toast(e.text, { duration: 4500 })
-  }, [s.liveEvent])
+  }, [s.liveEvent, reply])
 
   const undoable = useCallback((message: string, acts: Act[], opts?: { description?: string }) => {
     const before = ref.current
@@ -267,7 +356,7 @@ export function StoreProvider({ children, go, arrivals }: { children: ReactNode;
 
   const log = useCallback((type: AuditType, what: string, reason = '—', where = 'Desk 4') => dispatch({ type: 'audit', entry: { type, what, who: 'DS', reason, where } }), [])
 
-  const value = useMemo(() => ({ s, dispatch, undoable, log, go }), [s, undoable, log, go])
+  const value = useMemo(() => ({ s, dispatch, undoable, log, go, reply }), [s, undoable, log, go, reply])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 
