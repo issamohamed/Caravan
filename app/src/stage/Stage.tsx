@@ -1,18 +1,14 @@
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft, ArrowRight, ListTree, RotateCcw, X } from 'lucide-react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
-import { accept, describe, envelope, type BridgeMsg, type Envelope, type Side } from '../shared/bridge'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
+import { accept, describe, envelope, type Envelope, type Side } from '../shared/bridge'
 import { Logo } from '../shared/Logo'
 import { cn } from '../shared/util'
 import { Beams, type Beam, type Rect } from './Beams'
+import { chapterStart, STORIES, type IO, type StoryId } from './stories'
+import { Spotlight, StoryBar, useStoryPlayer } from './Storyteller'
 
 const ROOT = '../'
-
-export const PERSONAS = {
-  harold: { short: 'Harold', label: 'Harold · treatment day', route: 'plan' },
-  dorothy: { short: 'Dorothy', label: 'Dorothy · return visit', route: 'arrival' },
-} as const
-export type PersonaId = keyof typeof PERSONAS
 
 export type LogEntry = { id: number; at: string; from: Side; text: string; resource: string }
 
@@ -102,13 +98,15 @@ function useWide() {
   return wide
 }
 
-const startPersona = (): PersonaId => {
-  const p = new URLSearchParams(window.location.search).get('persona')
-  return p === 'dorothy' ? 'dorothy' : 'harold'
+const params = new URLSearchParams(window.location.search)
+const startStory = (): StoryId => {
+  const p = params.get('persona')
+  return p === 'dorothy' || p === 'jordan' ? p : 'harold'
 }
 
 export function Stage() {
-  const [persona, setPersona] = useState<PersonaId>(startPersona)
+  const [storyId, setStoryId] = useState<StoryId>(startStory)
+  const story = STORIES[storyId]
   const [nonce, setNonce] = useState(0)
   const [log, setLog] = useState<LogEntry[]>([])
   const [beams, setBeams] = useState<Beam[]>([])
@@ -117,6 +115,7 @@ export function Stage() {
   const [unread, setUnread] = useState<Record<Side, number>>({ patient: 0, clinic: 0 })
   const [logOpen, setLogOpen] = useState(false)
   const [spoken, setSpoken] = useState('')
+  const [spot, setSpot] = useState<Rect | null>(null)
   const wide = useWide()
   const reduce = useReducedMotion()
 
@@ -126,11 +125,13 @@ export function Stage() {
   const [main, size] = useSize<HTMLDivElement>()
   const lastPhone = useRef<Envelope | null>(null)
   const seq = useRef(1)
-  const live = useRef({ wide, tab, reduce })
-  live.current = { wide, tab, reduce }
+  // while a story catches up to a chapter, the messages fly by too fast to draw
+  const quiet = useRef(false)
+  const deepLink = useRef(params.get('chapter'))
+  const live = useRef({ wide, tab, reduce, narrating: false })
 
   const beam = useCallback((env: Envelope, text: string, resource: string) => {
-    if (!live.current.wide) return
+    if (!live.current.wide || quiet.current) return
     const [src, dst] = anchors(env)
     const [from, to] = env.from === 'patient' ? [patient.current, clinic.current] : [clinic.current, patient.current]
     const box0 = overlay.current?.getBoundingClientRect()
@@ -171,7 +172,8 @@ export function Stage() {
       const { text, resource } = describe(env)
       const entry: LogEntry = { id: seq.current++, at: hm(env.at), from: env.from as Side, text, resource }
       setLog((l) => [entry, ...l].slice(0, 80))
-      setSpoken(`${env.from === 'patient' ? 'Phone to desk' : 'Desk to phone'}: ${text}.`)
+      // a story narrates in its own words; otherwise say what just went across
+      if (!live.current.narrating) setSpoken(`${env.from === 'patient' ? 'Phone to desk' : 'Desk to phone'}: ${text}.`)
       const receiver: Side = env.from === 'patient' ? 'clinic' : 'patient'
       if (!live.current.wide && live.current.tab !== receiver) setUnread((u) => ({ ...u, [receiver]: u[receiver] + 1 }))
       beam(env, text, resource)
@@ -180,51 +182,144 @@ export function Stage() {
     return () => window.removeEventListener('message', on)
   }, [beam])
 
-  const broadcast = (msg: BridgeMsg) => {
-    const env = envelope('stage', msg, '')
+  const resetApps = useCallback(async () => {
+    lastPhone.current = null
+    const env = envelope('stage', { type: 'reset' }, '')
     for (const f of [patient.current, clinic.current]) f?.contentWindow?.postMessage(env, window.location.origin)
-  }
-
-  const clear = () => {
     setLog([])
     setBeams([])
     setUnread({ patient: 0, clinic: 0 })
+    await new Promise((r) => window.setTimeout(r, 650))
+  }, [])
+  const setQuiet = useCallback((q: boolean) => {
+    quiet.current = q
+  }, [])
+
+  // what a story uses to work both apps: real elements, real clicks
+  const io = useMemo<IO>(() => {
+    const doc = (side: Side) => {
+      try {
+        return (side === 'patient' ? patient.current : clinic.current)?.contentDocument ?? null
+      } catch {
+        return null
+      }
+    }
+    return {
+      has: (side, sel) => !!doc(side)?.querySelector(sel),
+      wait: (ms) => new Promise((r) => window.setTimeout(r, quiet.current ? Math.min(ms, 240) : ms)),
+      click: async (side, sel, text) => {
+        for (let t = 0; t < 60; t++) {
+          const el = [...(doc(side)?.querySelectorAll<HTMLElement>(sel) ?? [])].find((e) => !text || e.textContent?.includes(text))
+          if (el && !(el as HTMLButtonElement).disabled) {
+            el.click()
+            return true
+          }
+          await new Promise((r) => window.setTimeout(r, 50))
+        }
+        return false
+      },
+    }
+  }, [])
+
+  const player = useStoryPlayer(story, io, resetApps, setQuiet)
+  live.current = { wide, tab, reduce, narrating: player.playing || player.busy }
+  const takeOver = useRef(player.takeOver)
+  takeOver.current = player.takeOver
+
+  // a real click or key press inside either app pauses the story
+  const watch = (frame: HTMLIFrameElement | null) => {
+    const w = frame?.contentWindow
+    if (!w) return
+    const on = (e: Event) => e.isTrusted && takeOver.current()
+    w.addEventListener('pointerdown', on, true)
+    w.addEventListener('keydown', on, true)
   }
 
+  const both = ready.patient && ready.clinic
+  useEffect(() => {
+    if (!both || !deepLink.current) return
+    const chapter = deepLink.current
+    deepLink.current = null
+    void player.seek(chapter, false)
+  }, [both, player])
+
+  const pick = useCallback((s: Side) => {
+    setTab(s)
+    setUnread((u) => ({ ...u, [s]: 0 }))
+  }, [])
+
+  // the spotlight follows what the story points at, and the other side steps back
+  const focus = player.started && !player.busy && !player.driving ? player.step?.focus : undefined
+  useEffect(() => {
+    if (!focus) {
+      setSpot(null)
+      return
+    }
+    if (!live.current.wide && player.playing) pick(focus.side)
+    const tick = () => {
+      const box = overlay.current?.getBoundingClientRect()
+      const m = box && measure(focus.side === 'patient' ? patient.current : clinic.current, [focus.sel], box)
+      const next = m && m.found ? { x: Math.round(m.x), y: Math.round(m.y), w: Math.round(m.w), h: Math.round(m.h) } : null
+      setSpot((cur) => (cur && next && cur.x === next.x && cur.y === next.y && cur.w === next.w && cur.h === next.h ? cur : next))
+    }
+    tick()
+    const id = window.setInterval(tick, 250)
+    return () => window.clearInterval(id)
+  }, [focus?.side, focus?.sel, player.playing, pick]) // eslint-disable-line react-hooks/exhaustive-deps
+  const dim: Side | null = focus && spot ? (focus.side === 'patient' ? 'clinic' : 'patient') : null
+
+  // Space plays and pauses, the arrows move between chapters, Esc stops and closes the log
+  useEffect(() => {
+    const on = (e: globalThis.KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (t.closest('input, textarea, select, [role="tab"], [contenteditable="true"]')) return
+      const at = Math.max(0, player.chapterIndex)
+      if (e.key === ' ' && !t.closest('button, a')) {
+        e.preventDefault()
+        if (player.playing) player.pause()
+        else player.play()
+      } else if (e.key === 'ArrowRight' && player.started && at + 1 < story.chapters.length) void player.seek(story.chapters[at + 1].id, player.playing)
+      else if (e.key === 'ArrowLeft' && player.started) void player.seek(story.chapters[Math.max(0, at - (player.index === chapterStart(story, story.chapters[at].id) ? 1 : 0))].id, player.playing)
+      else if (e.key === 'Escape') {
+        player.pause()
+        setLogOpen(false)
+      }
+    }
+    window.addEventListener('keydown', on)
+    return () => window.removeEventListener('keydown', on)
+  }, [player, story])
+
   const reset = () => {
-    lastPhone.current = null
-    broadcast({ type: 'reset' })
-    clear()
+    player.stop()
+    void resetApps()
     setSpoken('Both apps are back at the start.')
   }
 
-  const choose = (p: PersonaId) => {
-    if (p === persona) return
+  const choose = (id: StoryId) => {
+    if (id === storyId) return
+    const next = STORIES[id]
     lastPhone.current = null
-    setPersona(p)
+    setStoryId(id)
     setNonce((n) => n + 1)
-    setReady((r) => ({ ...r, patient: false }))
-    clinic.current?.contentWindow?.postMessage(envelope('stage', { type: 'reset' }, ''), window.location.origin)
-    clear()
+    setReady((r) => ({ patient: false, clinic: (next.clinicAs ?? null) === (story.clinicAs ?? null) ? r.clinic : false }))
+    if ((next.clinicAs ?? null) === (story.clinicAs ?? null)) clinic.current?.contentWindow?.postMessage(envelope('stage', { type: 'reset' }, ''), window.location.origin)
+    setLog([])
+    setBeams([])
+    setUnread({ patient: 0, clinic: 0 })
     try {
-      history.replaceState(null, '', `?persona=${p}`)
+      history.replaceState(null, '', `?persona=${id}`)
     } catch {
       /* fine without it */
     }
-    setSpoken(`Now showing ${PERSONAS[p].label}.`)
-  }
-
-  const pick = (s: Side) => {
-    setTab(s)
-    setUnread((u) => ({ ...u, [s]: 0 }))
+    setSpoken(`Now showing ${next.title}.`)
   }
 
   // the phone at full size when there's room, never larger
   const labelH = 34
   const phoneScale = size.h ? Math.min(1, (size.h - labelH - 26) / 844) : 0.85
-  const patientSrc = `${ROOT}patient/?embed=stage&p=${persona}-${nonce}#${PERSONAS[persona].route}`
-  const clinicSrc = `${ROOT}clinic/?embed=stage#/home`
-  const both = ready.patient && ready.clinic
+  const patientSrc = `${ROOT}patient/?embed=stage&p=${story.id}-${nonce}#${story.route}`
+  const clinicSrc = `${ROOT}clinic/?embed=stage${story.clinicAs ? `&as=${story.clinicAs}` : ''}#/home`
+  const dimmed = '[filter:brightness(0.5)_saturate(0.75)]'
 
   return (
     <MotionConfig reducedMotion="user">
@@ -237,19 +332,19 @@ export function Stage() {
             <span aria-hidden="true" className="h-7 w-px bg-white/20" />
             <div className="min-w-0">
               <h1 className="font-display text-[1.15rem] font-semibold leading-tight">Both sides at once</h1>
-              <p className="hidden text-[0.8rem] text-white/65 xl:block">The real patient app and the real clinic app, sending each other messages.</p>
+              <p className="hidden text-[0.8rem] text-white/65 2xl:block">The real patient app and the real clinic app, sending each other messages.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <div role="group" aria-label="Whose morning" className="glass-dark flex rounded-full p-1">
-              {(Object.keys(PERSONAS) as PersonaId[]).map((p) => (
+            <div role="group" aria-label="Whose story" className="glass-dark flex rounded-full p-1">
+              {(Object.keys(STORIES) as StoryId[]).map((id) => (
                 <button
-                  key={p}
-                  aria-pressed={persona === p}
-                  onClick={() => choose(p)}
-                  className={cn('min-h-10 rounded-full px-4 text-[0.86rem] font-medium transition-colors', persona === p ? 'bg-white text-ink' : 'text-white/85 hover:bg-white/10')}
+                  key={id}
+                  aria-pressed={storyId === id}
+                  onClick={() => choose(id)}
+                  className={cn('min-h-10 rounded-full px-3.5 text-[0.84rem] font-medium transition-colors', storyId === id ? 'bg-white text-ink' : 'text-white/85 hover:bg-white/10')}
                 >
-                  {PERSONAS[p].label}
+                  {STORIES[id].label}
                 </button>
               ))}
             </div>
@@ -297,7 +392,7 @@ export function Stage() {
             id="panel-patient"
             role={wide ? undefined : 'tabpanel'}
             aria-labelledby={wide ? 'side-patient' : 'tab-patient'}
-            className={cn('flex min-h-0 shrink-0 flex-col items-center', !wide && tab !== 'patient' && 'hidden', !wide && 'flex-1')}
+            className={cn('flex min-h-0 shrink-0 flex-col items-center transition-[filter] duration-500', !wide && tab !== 'patient' && 'hidden', !wide && 'flex-1', dim === 'patient' && dimmed)}
           >
             <SideLabel id="side-patient" tone="patient">
               Patient · on their own phone
@@ -307,46 +402,45 @@ export function Stage() {
                 className="origin-top-left overflow-hidden rounded-[48px] shadow-[0_0_0_10px_#141112,0_0_0_11px_rgb(255_255_255/0.18),0_40px_80px_-30px_rgb(0_0_0/0.75)]"
                 style={{ width: 390, height: 844, transform: `scale(${phoneScale})` }}
               >
-                <iframe key={nonce} ref={patient} src={patientSrc} title={`Patient app: ${PERSONAS[persona].label}`} className="size-full border-0 bg-blush" />
+                <iframe key={nonce} ref={patient} src={patientSrc} onLoad={() => watch(patient.current)} title={`Patient app: ${story.title}`} className="size-full border-0 bg-blush" />
               </div>
             </div>
           </section>
 
-          <section id="panel-clinic" role={wide ? undefined : 'tabpanel'} aria-labelledby={wide ? 'side-clinic' : 'tab-clinic'} className={cn('flex min-h-0 min-w-0 flex-1 flex-col', !wide && tab !== 'clinic' && 'hidden')}>
+          <section
+            id="panel-clinic"
+            role={wide ? undefined : 'tabpanel'}
+            aria-labelledby={wide ? 'side-clinic' : 'tab-clinic'}
+            className={cn('flex min-h-0 min-w-0 flex-1 flex-col transition-[filter] duration-500', !wide && tab !== 'clinic' && 'hidden', dim === 'clinic' && dimmed)}
+          >
             <SideLabel id="side-clinic" tone="clinic">
-              Front desk · Caravan for clinics
+              {story.clinicAs === 'nurse' ? 'Nurse · Caravan for clinics' : 'Front desk · Caravan for clinics'}
             </SideLabel>
-            <ClinicFrame frame={clinic} src={clinicSrc} wide={wide} />
+            <ClinicFrame key={story.clinicAs ?? 'desk'} frame={clinic} src={clinicSrc} wide={wide} label={story.clinicAs === 'nurse' ? 'clinic · Nurse station' : 'clinic · Desk 4'} onLoad={() => watch(clinic.current)} />
           </section>
 
           <div ref={overlay} className="pointer-events-none absolute inset-0">
+            <Spotlight rect={spot} note={focus && spot ? player.step?.note : undefined} bounds={size} />
             <Beams beams={beams} />
           </div>
         </main>
 
-        <footer className="relative flex min-h-14 items-center justify-between gap-4 border-t border-white/10 bg-teal-deep/60 px-6 py-2">
-          <div className="flex min-w-0 items-center gap-3 text-[0.86rem]" aria-hidden="true">
-            <AnimatePresence mode="wait" initial={false}>
-              {log[0] ? (
-                <motion.p key={log[0].id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="flex min-w-0 items-center gap-2.5">
-                  <Direction from={log[0].from} />
-                  <span className="truncate">{log[0].text}</span>
-                  <span className="hidden truncate font-mono text-[0.75rem] text-white/60 md:inline">{log[0].resource}</span>
-                </motion.p>
-              ) : (
-                <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2 text-white/75">
-                  <span className={cn('size-2 rounded-full', both ? 'animate-live-dot bg-teal-300' : 'bg-white/40')} />
-                  {both ? 'Both apps are connected. Answer on the phone, or act on the desk.' : 'Connecting the two apps…'}
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </div>
+        <footer className="relative flex items-center gap-4 border-t border-white/10 bg-[#06292c]/75 px-6 py-2.5">
+          {both ? (
+            <StoryBar player={player} />
+          ) : (
+            <p className="flex flex-1 items-center gap-2 text-[0.9rem] text-white/75">
+              <span aria-hidden="true" className="size-2 rounded-full bg-white/40" /> Connecting the two apps…
+            </p>
+          )}
           <p className="sr-only" aria-live="polite">
             {spoken}
           </p>
           <button onClick={() => setLogOpen((o) => !o)} aria-expanded={logOpen} aria-controls="sync-log" className="flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white/10 px-4 text-[0.86rem] font-medium hover:bg-white/15">
             <ListTree size={15} aria-hidden="true" /> Sync log
-            <span className="rounded-full bg-white/15 px-2 font-mono text-[0.75rem]">{log.length}</span>
+            <motion.span key={log.length} initial={{ scale: log.length ? 1.25 : 1 }} animate={{ scale: 1 }} className="rounded-full bg-white/15 px-2 font-mono text-[0.75rem]">
+              {log.length}
+            </motion.span>
           </button>
           <AnimatePresence>{logOpen && <SyncLog log={log} close={() => setLogOpen(false)} />}</AnimatePresence>
         </footer>
@@ -373,7 +467,7 @@ function Direction({ from }: { from: Side }) {
 }
 
 // the clinic is built for a desktop screen: give it one, scaled to the space
-function ClinicFrame({ frame, src, wide }: { frame: RefObject<HTMLIFrameElement | null>; src: string; wide: boolean }) {
+function ClinicFrame({ frame, src, wide, label, onLoad }: { frame: RefObject<HTMLIFrameElement | null>; src: string; wide: boolean; label: string; onLoad: () => void }) {
   const [box, size] = useSize<HTMLDivElement>()
   const logicalW = wide ? Math.max(1240, size.w) : Math.max(1024, size.w)
   const scale = size.w ? size.w / logicalW : 1
@@ -384,10 +478,10 @@ function ClinicFrame({ frame, src, wide }: { frame: RefObject<HTMLIFrameElement 
         <span className="size-2.5 rounded-full bg-white/20" />
         <span className="size-2.5 rounded-full bg-white/20" />
         <span className="size-2.5 rounded-full bg-white/20" />
-        <span className="ml-3 font-mono">clinic · Desk 4</span>
+        <span className="ml-3 font-mono">{label}</span>
       </div>
       <div className="origin-top-left" style={{ width: logicalW, height: Math.max(0, (size.h - bar) / scale), transform: `scale(${scale})` }}>
-        <iframe ref={frame} src={src} title="Clinic app: the front desk" className="size-full border-0" />
+        <iframe ref={frame} src={src} onLoad={onLoad} title="Clinic app: the front desk" className="size-full border-0" />
       </div>
     </div>
   )

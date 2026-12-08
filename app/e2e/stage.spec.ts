@@ -13,7 +13,8 @@ const logCount = (page: Page) => page.getByRole('button', { name: /Sync log/ })
 async function open(page: Page, persona: 'harold' | 'dorothy') {
   await page.goto(`/stage/?persona=${persona}`)
   await expect(page.getByRole('heading', { level: 1, name: 'Both sides at once' })).toBeVisible()
-  await expect(page.getByText('Both apps are connected')).toBeVisible()
+  // the story's Play button shows once both apps are connected
+  await expect(page.getByRole('button', { name: /^Play / })).toBeVisible()
 }
 
 test.describe('both sides at once', () => {
@@ -86,8 +87,30 @@ test.describe('both sides at once', () => {
     await expect(desk(page).locator('[data-sync="wallace"]')).toContainText('question 1 of 5')
     await page.getByRole('button', { name: 'Reset' }).click()
     await expect(phone(page).locator('#phone-main')).toHaveAttribute('data-screen', 'arrival')
-    await expect(desk(page).locator('[data-sync="wallace"]')).toContainText('Not started')
+    await expect(desk(page).getByRole('heading', { level: 1, name: 'Good morning.' })).toBeVisible()
     await expect(logCount(page)).toContainText('0')
+    await next(phone(page))
+    await expect(desk(page).locator('[data-sync="wallace"]')).toContainText('question 1 of 5')
+  })
+
+  test('a story opens at a chapter from a link, plays through both apps, and a click in either app takes over', async ({ page }) => {
+    const errors = watchErrors(page)
+    await page.goto('/stage/?persona=harold&chapter=desk')
+    const caption = page.locator('footer [aria-live] p').first()
+    await expect(caption).toHaveText('At the desk, Dana sees one card for his whole day.', { timeout: 30_000 })
+    await expect(page.getByRole('button', { name: 'Chapter 3 of 4: The desk' })).toHaveAttribute('aria-current', 'step')
+    await expect(phone(page).getByRole('heading', { name: 'You’re checked in for today.' })).toBeVisible()
+    await expect(desk(page).locator('[data-sync="bennett"]')).toContainText('Checked in for the day')
+
+    await page.getByRole('button', { name: '2×' }).click()
+    await page.getByRole('button', { name: 'Carry on with the story' }).click()
+    await expect(caption).toContainText('His blood is drawn.')
+    await expect(phone(page).locator('[data-sync="day-now"]')).toContainText('Lab done. Have a seat.')
+
+    await phone(page).getByRole('button', { name: 'Text size and display' }).click()
+    await expect(caption).toHaveText('You’re driving now. Press Play to carry on from here.')
+    await expect(page.getByRole('button', { name: 'Carry on with the story' })).toBeVisible()
+    expect(errors).toEqual([])
   })
 })
 

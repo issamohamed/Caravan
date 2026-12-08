@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { Logo } from '../shared/Logo'
 import { cn, downloadText, galleryHref, toCsv } from '../shared/util'
+import { DESK_USER } from './data'
 import { useCounts, useStore } from './store'
 import { Kbd, Modal } from './ui'
 
@@ -86,8 +87,8 @@ export function Shell({ route, children, theme, setTheme, openPalette, openShort
             <button onClick={openShortcuts} className="hidden size-10 place-items-center rounded-full text-white/85 hover:bg-white/10 sm:grid" aria-label="Keyboard shortcuts">
               <Keyboard size={18} />
             </button>
-            <span className="grid size-10 place-items-center rounded-full bg-chrome-2 text-[13px] font-semibold ring-1 ring-white/25" role="img" aria-label="Signed in as DS at Desk 4">
-              DS
+            <span className="grid size-10 place-items-center rounded-full bg-chrome-2 text-[13px] font-semibold ring-1 ring-white/25" role="img" aria-label={`Signed in as ${DESK_USER.initials} at ${DESK_USER.desk}`}>
+              {DESK_USER.initials}
             </span>
           </div>
         </header>

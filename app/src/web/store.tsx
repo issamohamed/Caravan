@@ -290,7 +290,8 @@ export function StoreProvider({ children, go, arrivals }: { children: ReactNode;
       if (msg.type === 'reset') {
         seen = false
         dispatch({ type: 'replace', state: initial(arrivals, { stage: true }) })
-        go('phone')
+        // back to the start: Home, with every panel closed
+        go('home')
       } else if (msg.type === 'phone') {
         dispatch({ type: 'stagePhone', summary: msg.summary })
         // the phone's opening summary isn't news; its first real event is
@@ -354,7 +355,7 @@ export function StoreProvider({ children, go, arrivals }: { children: ReactNode;
     })
   }, [])
 
-  const log = useCallback((type: AuditType, what: string, reason = '—', where = 'Desk 4') => dispatch({ type: 'audit', entry: { type, what, who: 'DS', reason, where } }), [])
+  const log = useCallback((type: AuditType, what: string, reason = '—', where = DESK_USER.desk) => dispatch({ type: 'audit', entry: { type, what, who: DESK_USER.initials, reason, where } }), [])
 
   const value = useMemo(() => ({ s, dispatch, undoable, log, go, reply }), [s, undoable, log, go, reply])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
