@@ -1,8 +1,15 @@
-import { ArrowRight, Columns2, Compass, Play } from 'lucide-react'
+import { ArrowRight, Compass, Play } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../shared/util'
 import { patientTour, clinicTour } from '../shared/tours'
-import { SampleTag, Section, SiteFooter, SiteHeader } from './SiteChrome'
+import { motion } from 'motion/react'
+import { Bridge } from './film/Bridge'
+import { DeskZoom } from './film/DeskZoom'
+import { EASE, useStill } from './film/kit'
+import { Opening } from './film/Opening'
+import { PhoneStory } from './film/PhoneStory'
+import { Rules } from './film/Rules'
+import { Section, SiteFooter, SiteHeader } from './SiteChrome'
 import { clinicTourPath, patientTourPath, SCREENS, screenPath, SHOT_SIZE, shotPath, type AppKind, type ScreenInfo } from './screens'
 
 type Filter = 'all' | AppKind
@@ -31,110 +38,90 @@ export function Gallery() {
   const shown = FILTERS.find((f) => f.id === filter)!
 
   return (
-    <div className="ground-glow min-h-dvh font-sans text-ink">
+    <div className="ground-glow min-h-dvh overflow-x-clip font-sans text-ink">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink focus:shadow-solid">
         Skip to content
       </a>
       <SiteHeader root="" current="gallery" />
 
-      <main id="main" className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="pb-4 pt-12 sm:pt-16">
-          <SampleTag />
-          <h1 className="mt-5 font-logo text-[clamp(2.9rem,7.5vw,5.4rem)] font-normal leading-[0.98] tracking-[-0.015em]">The passenger seat of care.</h1>
-          <p className="mt-5 max-w-[640px] text-[18px] leading-relaxed text-fg-muted">
-            Caravan is a concept check-in system built from a front desk’s point of view: an age-friendly phone check-in for patients, and a web app for the desk that flags problems and lets people decide.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="stage/" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-semibold text-white shadow-solid hover:bg-ink/85">
-              <Columns2 size={18} aria-hidden="true" /> See both sides at once
-            </a>
-            <a href={patientTourPath} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-hot px-6 text-[15px] font-semibold text-white shadow-solid hover:bg-hot-600">
-              <Compass size={18} aria-hidden="true" /> Take the patient tour
-            </a>
-            <a href={clinicTourPath} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-teal-deep px-6 text-[15px] font-semibold text-white shadow-solid hover:bg-teal-700">
-              <Compass size={18} aria-hidden="true" /> Take the clinic tour
-            </a>
-            <a href="case-study/" className="glass-pill inline-flex min-h-12 items-center gap-2 rounded-full border border-line-strong/70 px-6 text-[15px] font-medium text-ink hover:bg-white/80">
-              Read the case study <ArrowRight size={17} aria-hidden="true" />
-            </a>
-          </div>
-          <ul className="mt-7 flex flex-wrap gap-2 text-[14px]" aria-label="How to use this gallery">
-            {['Every screen is the real, working app', 'Buttons, keys and forms all work', 'Wording follows answers, never age'].map((t) => (
-              <li key={t} className="glass-pill rounded-full px-4 py-2">
-                {t}
-              </li>
-            ))}
-          </ul>
+      <main id="main">
+        <Opening />
+        <PhoneStory />
+        <DeskZoom />
+        <div className="bg-teal-deep text-white">
+          <Bridge />
+          <BothSides />
         </div>
+        <Rules />
 
-        <BothSides />
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <Section
+            id="screens-h"
+            title="Every screen"
+            intro="Each card opens the working app on that screen, with believable answers already filled in. Go back and forth as much as you like: nothing is saved and no real patient is involved."
+          >
+            <fieldset className="mt-6">
+              <legend className="sr-only">Show</legend>
+              <div className="glass-pill inline-flex max-w-full flex-wrap gap-1 rounded-full p-1">
+                {FILTERS.map((f) => {
+                  const on = filter === f.id
+                  return (
+                    <label
+                      key={f.id}
+                      className={cn(
+                        'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]',
+                        on ? 'bg-ink text-white shadow-solid' : 'text-fg-muted hover:text-ink',
+                      )}
+                    >
+                      <input type="radio" name="filter" value={f.id} checked={on} onChange={() => choose(f.id)} className="sr-only" />
+                      {f.label}
+                      <span className="tabular opacity-75">{f.count}</span>
+                    </label>
+                  )
+                })}
+              </div>
+            </fieldset>
+            <p className="sr-only" aria-live="polite">
+              Showing {shown.count} {filter === 'all' ? 'screens' : `${filter} screens`}.
+            </p>
 
-        <Section
-          id="screens-h"
-          title="Every screen"
-          intro="Each card opens the working app on that screen, with believable answers already filled in. Go back and forth as much as you like: nothing is saved and no real patient is involved."
-        >
-          <fieldset className="mt-6">
-            <legend className="sr-only">Show</legend>
-            <div className="glass-pill inline-flex max-w-full flex-wrap gap-1 rounded-full p-1">
-              {FILTERS.map((f) => {
-                const on = filter === f.id
-                return (
-                  <label
-                    key={f.id}
-                    className={cn(
-                      'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]',
-                      on ? 'bg-ink text-white shadow-solid' : 'text-fg-muted hover:text-ink',
-                    )}
-                  >
-                    <input type="radio" name="filter" value={f.id} checked={on} onChange={() => choose(f.id)} className="sr-only" />
-                    {f.label}
-                    <span className="tabular opacity-75">{f.count}</span>
-                  </label>
-                )
-              })}
+            {filter !== 'clinic' && (
+              <ScreenGroup app="patient" title="For patients · phone" intro="One job: checking in on arrival. Wording follows the patient’s answers, never their age." gridClass="grid-cols-[repeat(auto-fill,minmax(178px,1fr))]" />
+            )}
+            {filter !== 'patient' && <ScreenGroup app="clinic" title="For clinics · web" intro="The desk’s side: every change has a reason, an audit entry and an Undo." gridClass="grid-cols-[repeat(auto-fill,minmax(290px,1fr))]" />}
+          </Section>
+
+          <Section id="tours-h" title="Guided tours" intro="Not sure where to start? A tour points at what to try, one step at a time. It waits for you; nothing moves on by itself.">
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <TourCard title="Patient tour" href={patientTourPath} steps={patientTour.map((s) => s.title)} tone="hot" />
+              <TourCard title="Clinic tour" href={clinicTourPath} steps={clinicTour.map((s) => s.title)} tone="teal" />
             </div>
-          </fieldset>
-          <p className="sr-only" aria-live="polite">
-            Showing {shown.count} {filter === 'all' ? 'screens' : `${filter} screens`}.
-          </p>
+          </Section>
 
-          {filter !== 'clinic' && (
-            <ScreenGroup app="patient" title="For patients · phone" intro="One job: checking in on arrival. Wording follows the patient’s answers, never their age." gridClass="grid-cols-[repeat(auto-fill,minmax(178px,1fr))]" />
-          )}
-          {filter !== 'patient' && <ScreenGroup app="clinic" title="For clinics · web" intro="The desk’s side: every change has a reason, an audit entry and an Undo." gridClass="grid-cols-[repeat(auto-fill,minmax(290px,1fr))]" />}
-        </Section>
-
-        <Section id="tours-h" title="Guided tours" intro="Not sure where to start? A tour points at what to try, one step at a time. It waits for you; nothing moves on by itself.">
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <TourCard title="Patient tour" href={patientTourPath} steps={patientTour.map((s) => s.title)} tone="hot" />
-            <TourCard title="Clinic tour" href={clinicTourPath} steps={clinicTour.map((s) => s.title)} tone="teal" />
-          </div>
-        </Section>
-
-        <section aria-labelledby="history-h" className="mt-16 rounded-[30px] bg-teal-deep p-7 text-white sm:p-9">
-          <h2 id="history-h" className="font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold">
-            Design history
-          </h2>
-          <p className="mt-2 max-w-[68ch] text-[16px] leading-relaxed text-white/85">How Caravan got here, from the first static mockups to the working apps. These pages are kept as they were.</p>
-          <ul className="mt-4 flex flex-col gap-1.5 text-[15.5px]">
-            <li>
-              <a className="inline-flex min-h-11 items-center font-medium text-hot-200 underline underline-offset-4" href="design/brand.html">
-                Brand: logo, color and type
-              </a>
-            </li>
-            <li>
-              <a className="inline-flex min-h-11 items-center font-medium text-hot-200 underline underline-offset-4" href="design/static-mockups/01-glass-combined/01-desk-board.html">
-                Static mockups, round 1 (combined set)
-              </a>
-            </li>
-            <li>
-              <a className="inline-flex min-h-11 items-center font-medium text-hot-200 underline underline-offset-4" href="design/static-mockups/02-mobile-web-split/web-01-home.html">
-                Static mockups, round 2 (mobile and web split)
-              </a>
-            </li>
-          </ul>
-        </section>
+          <section aria-labelledby="history-h" className="mt-16 rounded-[30px] bg-teal-deep p-7 text-white sm:p-9">
+            <h2 id="history-h" className="font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold">
+              Design history
+            </h2>
+            <p className="mt-2 max-w-[68ch] text-[16px] leading-relaxed text-white/85">How Caravan got here, from the first static mockups to the working apps. These pages are kept as they were.</p>
+            <ul className="mt-4 flex flex-col gap-1.5 text-[15.5px]">
+              <li>
+                <a className="inline-flex min-h-11 items-center font-medium text-hot-200 underline underline-offset-4" href="design/brand.html">
+                  Brand: logo, color and type
+                </a>
+              </li>
+              <li>
+                <a className="inline-flex min-h-11 items-center font-medium text-hot-200 underline underline-offset-4" href="design/static-mockups/01-glass-combined/01-desk-board.html">
+                  Static mockups, round 1 (combined set)
+                </a>
+              </li>
+              <li>
+                <a className="inline-flex min-h-11 items-center font-medium text-hot-200 underline underline-offset-4" href="design/static-mockups/02-mobile-web-split/web-01-home.html">
+                  Static mockups, round 2 (mobile and web split)
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
       </main>
 
       <SiteFooter root="" />
@@ -150,12 +137,12 @@ const STORIES = [
 
 function BothSides() {
   return (
-    <section aria-labelledby="stage-h" className="mt-12 overflow-hidden rounded-[30px] bg-teal-deep text-white shadow-[0_40px_80px_-44px_rgb(11_79_84/0.9)]">
-      <div className="grid items-center lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col p-7 sm:p-9">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-hot-200">The patient and the desk, together</p>
-          <h2 id="stage-h" className="mt-2 font-display text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.01em]">
-            Both sides at once
+    <section aria-labelledby="stage-h" className="mx-auto max-w-[1240px] px-5 pb-20 pt-6 sm:px-8 sm:pb-28">
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+        <div className="flex flex-col">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-hot-200">Guided stories</p>
+          <h2 id="stage-h" className="mt-2 font-display text-[clamp(1.7rem,3.4vw,2.6rem)] font-semibold leading-tight tracking-[-0.01em]">
+            Watch a whole check-in play out
           </h2>
           <p className="mt-3 text-[16.5px] leading-relaxed text-white/85">
             The patient app and the clinic app on one page, talking to each other. Every answer, help request and reply travels across, and shows the FHIR resource it stands for.
@@ -178,7 +165,7 @@ function BothSides() {
           </ol>
           <p className="mt-4 text-[14px] leading-relaxed text-white/80">Each story plays by itself and stops the moment you tap either app. Then it’s yours to try.</p>
         </div>
-        <figure className="m-0 px-5 pb-6 sm:px-9 sm:pb-9 lg:py-9 lg:pl-0">
+        <figure className="m-0">
           <img
             src="shots/stage.jpg"
             alt="Screenshot: Harold’s pain answer travels from his phone to the desk, where a flag for the nurse lights up on his card."
@@ -195,6 +182,7 @@ function BothSides() {
 }
 
 function ScreenGroup({ app, title, intro, gridClass }: { app: AppKind; title: string; intro: string; gridClass: string }) {
+  const still = useStill()
   const headingId = `${app}-h`
   return (
     <section aria-labelledby={headingId} className="mt-9">
@@ -203,10 +191,13 @@ function ScreenGroup({ app, title, intro, gridClass }: { app: AppKind; title: st
       </h3>
       <p className="mt-1 text-[15.5px] text-fg-muted">{intro}</p>
       <ul className={cn('mt-5 grid gap-4', gridClass)}>
-        {SCREENS[app].map((sc) => (
-          <li key={sc.id}>
+        {SCREENS[app].map((sc, i) => (
+          <motion.li
+            key={sc.id}
+            {...(still ? {} : { initial: { opacity: 0, y: 36 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '0px 0px -8% 0px' }, transition: { duration: 0.8, ease: EASE, delay: (i % 4) * 0.07 } })}
+          >
             <ScreenCard app={app} sc={sc} />
-          </li>
+          </motion.li>
         ))}
       </ul>
     </section>
