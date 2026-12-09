@@ -29,6 +29,10 @@ export function Reveal({ children, className, delay = 0, y = 32 }: { children: R
   )
 }
 
+/** Props for a motion element that rises in when it scrolls into view; i staggers siblings. */
+export const riseIn = (still: boolean, i = 0, y = 28) =>
+  still ? {} : { initial: { opacity: 0, y }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '0px 0px -8% 0px' }, transition: { duration: 0.8, ease: EASE, delay: i * 0.07 } }
+
 /** A headline whose words rise one after another from behind a line. Screen readers get the plain sentence. */
 export function Words({ text, delay = 0, step = 0.075 }: { text: string; delay?: number; step?: number }) {
   const still = useStill()

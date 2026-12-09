@@ -1,6 +1,8 @@
 import { ArrowRight } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { motion, useScroll, useTransform } from 'motion/react'
+import { useRef, type ReactNode } from 'react'
 import { cn } from '../shared/util'
+import { EASE, Reveal, riseIn, useStill, Words } from './film/kit'
 import { PRINCIPLES } from './principles'
 import { SampleTag, Section, SiteFooter, SiteHeader } from './SiteChrome'
 import { screenPath, shotPath, type AppKind } from './screens'
@@ -46,16 +48,18 @@ const PROBLEMS: { problem: string; answer: string; links: { label: string; app: 
   },
 ]
 
-const STAGES: { n: number; name: string; what: string; status: 'Done' | 'Now' | 'Next' | 'Later' }[] = [
+const STAGES: { n: number; name: string; what: string; status: 'Done' | 'Now' | 'Later' | 'Set aside' }[] = [
   { n: 0, name: 'Interactive demo', what: 'Both apps, working in the browser on made-up data.', status: 'Done' },
   { n: 1, name: 'Gallery and foundations', what: 'This site, guided tours, unit tests, accessibility checks and CI.', status: 'Done' },
   { n: 2, name: 'Synthetic FHIR data', what: 'Generated patients as FHIR data, and the checks as tested, pure functions. The desk board already runs on them.', status: 'Now' },
-  { n: 3, name: 'Public sandboxes', what: 'Standard SMART on FHIR sign-in against public developer sandboxes with synthetic patients.', status: 'Next' },
+  { n: 3, name: 'Public sandboxes', what: 'SMART on FHIR sign-in against public developer sandboxes. Set aside for now: the demo stays on sample data, with no outside accounts.', status: 'Set aside' },
   { n: 4, name: 'Live desk', what: 'Both sides at once already runs in the browser. Then a small API carries the same messages between real devices.', status: 'Later' },
   { n: 5, name: 'Measured results', what: 'Real event data, SQL views and a usability study with older adults. Every sample figure is replaced.', status: 'Later' },
 ]
 
 export function CaseStudy() {
+  const still = useStill()
+  const rise = (delay: number) => (still ? {} : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: EASE, delay } })
   return (
     <div className="ground-glow min-h-dvh font-sans text-ink">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink focus:shadow-solid">
@@ -65,32 +69,38 @@ export function CaseStudy() {
 
       <main id="main" className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="max-w-[820px] pb-2 pt-12 sm:pt-16">
-          <p className="text-[14px] font-semibold text-accent-fg">Case study</p>
-          <h1 className="mt-3 font-logo text-[clamp(2.6rem,6.5vw,4.6rem)] font-normal leading-[1] tracking-[-0.015em]">Check-in, redesigned from the front desk.</h1>
-          <p className="mt-5 text-[19px] leading-relaxed text-fg-muted">
+          <motion.p {...rise(0)} className="text-[14px] font-semibold text-accent-fg">
+            Case study
+          </motion.p>
+          <h1 className="mt-3 font-logo text-[clamp(2.6rem,6.5vw,4.6rem)] font-normal leading-[1] tracking-[-0.015em]">
+            <Words text="Check-in, redesigned from the front desk." delay={0.1} step={0.06} />
+          </h1>
+          <motion.p {...rise(0.55)} className="mt-5 text-[19px] leading-relaxed text-fg-muted">
             Caravan is a concept project by a front-desk specialist in primary care. It asks one question: what would check-in look like if it worked for the patients who avoid the kiosk, and for the staff who repeat the same steps all day?
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
+          </motion.p>
+          <motion.div {...rise(0.7)} className="mt-6 flex flex-wrap gap-2">
             <SampleTag />
             <span className="inline-flex rounded-full bg-review-bg px-3.5 py-1.5 text-[13px] font-medium text-review-fg">Numbers are sample figures until Stage 5</span>
-          </div>
+          </motion.div>
         </div>
 
         <Section id="desk-h" title="The view from the desk">
-          <Prose>
-            <p>A primary care front desk runs on repetition. Confirm the phone number. Ask about insurance. Scan the card. Check the referral. Then do it again for the next person in line, all morning.</p>
-            <p>
-              Self check-in kiosks were meant to shorten that line, but many older patients walk past the kiosk and wait for a person instead. A kiosk asks everyone the same questions in the same words, and when someone gets stuck, the
-              answer is usually to go and stand in line.
-            </p>
-            <p>Behind the counter, the problems are quieter. Referral data is typed in by hand. A name spelled two ways becomes two charts. Insurance that ran out is found after the visit, when it is hardest to fix.</p>
-          </Prose>
+          <Reveal>
+            <Prose>
+              <p>A primary care front desk runs on repetition. Confirm the phone number. Ask about insurance. Scan the card. Check the referral. Then do it again for the next person in line, all morning.</p>
+              <p>
+                Self check-in kiosks were meant to shorten that line, but many older patients walk past the kiosk and wait for a person instead. A kiosk asks everyone the same questions in the same words, and when someone gets stuck, the
+                answer is usually to go and stand in line.
+              </p>
+              <p>Behind the counter, the problems are quieter. Referral data is typed in by hand. A name spelled two ways becomes two charts. Insurance that ran out is found after the visit, when it is hardest to fix.</p>
+            </Prose>
+          </Reveal>
         </Section>
 
         <Section id="problems-h" title="Five problems, five answers" intro="Each problem comes from the desk. Each answer is a screen you can open and use.">
           <ol className="mt-6 grid gap-4 lg:grid-cols-2">
             {PROBLEMS.map((p, i) => (
-              <li key={p.problem} className="glass flex flex-col rounded-[26px] p-6">
+              <motion.li key={p.problem} {...riseIn(still, i % 2)} className="glass flex flex-col rounded-[26px] p-6">
                 <p className="flex items-start gap-3">
                   <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-[14px] font-semibold text-white">
                     {i + 1}
@@ -106,7 +116,7 @@ export function CaseStudy() {
                     </a>
                   ))}
                 </p>
-              </li>
+              </motion.li>
             ))}
           </ol>
         </Section>
@@ -117,32 +127,32 @@ export function CaseStudy() {
               before="One wording for everyone. A kiosk asks every patient the same question, often in the clinic’s own words."
               after="The answer to question 2 picks the wording for what follows. Simple words for someone unsure of their medicines; the medication list in medical terms for someone who knows it. The patient can switch on any screen."
             >
-              <Shot src={img('patient', 'brought')} app="patient" caption="Simple words" />
+              <Shot src={img('patient', 'brought')} app="patient" caption="Simple words" from={-1} />
               <Shot src={img('patient', 'medlist')} app="patient" caption="Medical terms" />
             </BeforeAfter>
             <BeforeAfter
               before="Stuck means back in line. When the kiosk can’t help, the patient leaves it and waits for the desk."
               after="Help comes to the patient. The request reaches the desk, a named person walks over, and the answers stay saved."
             >
-              <Shot src={img('patient', 'help')} app="patient" caption="Help requested" />
+              <Shot src={img('patient', 'help')} app="patient" caption="Help requested" from={-1} />
               <Shot src={img('clinic', 'phone')} app="clinic" caption="What the desk sees" />
             </BeforeAfter>
             <BeforeAfter
               before="Retyping referrals. Each row of a referral file is typed into the record by hand, and mistakes travel with it."
               after="The file is mapped once and checked row by row. Possible duplicates and odd values wait in a review queue for a person to decide."
             >
-              <Shot src={img('clinic', 'imports')} app="clinic" caption="Imports" />
+              <Shot src={img('clinic', 'imports')} app="clinic" caption="Imports" from={-1} />
               <Shot src={img('clinic', 'review')} app="clinic" caption="Review queue" />
             </BeforeAfter>
             <BeforeAfter before="The first static mockup of the desk board, drawn before any code." after="The working desk board: arrivals, check-in steps on number keys, and flags with a reason and an Undo.">
-              <Shot src={img('mockup', 'desk-board')} app="clinic" caption="First mockup" />
+              <Shot src={img('mockup', 'desk-board')} app="clinic" caption="First mockup" from={-1} />
               <Shot src={img('clinic', 'desk')} app="clinic" caption="Working app" />
             </BeforeAfter>
           </div>
         </Section>
 
         <Section id="both-h" title="Both sides at once" intro="The patient app and the clinic app on one page, talking to each other.">
-          <figure className="m-0 mt-6">
+          <GrowingFigure>
             <img
               src={`${ROOT}shots/stage.jpg`}
               alt="Screenshot: Harold’s pain answer travels from his phone to the desk, where a flag for the nurse lights up on his card."
@@ -153,17 +163,17 @@ export function CaseStudy() {
               className="w-full rounded-[24px] shadow-[0_30px_60px_-30px_rgb(11_79_84/0.7)] ring-1 ring-white/70"
             />
             <figcaption className="mt-2.5 text-[14px] text-fg-muted">Harold’s pain answer reaches the desk. Each pulse names the FHIR resource it stands for.</figcaption>
-          </figure>
+          </GrowingFigure>
           <ul className="mt-6 grid gap-3 md:grid-cols-3">
             {[
               ['Phone to desk', 'Each answer updates the patient’s card on the desk as it’s given. A help request says who needs a hand, and on which question.'],
               ['Desk to phone', '“I’m going” tells the patient who is coming, by name. “Lab done” and “Room 3 ready” move Harold’s phone along, so nobody walks back to the counter to ask.'],
               ['One set of messages', 'The two apps share a small, typed set of messages. Today the page passes them between the apps. In Stage 4 the same messages go through an API. Every write is simulated, and a log lists each one.'],
-            ].map(([t, d]) => (
-              <li key={t} className="glass rounded-[22px] p-5">
+            ].map(([t, d], i) => (
+              <motion.li key={t} {...riseIn(still, i)} className="glass rounded-[22px] p-5">
                 <span className="block font-display text-[17px] font-semibold">{t}</span>
                 <span className="mt-1 block text-[15px] leading-relaxed text-fg-muted">{d}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
           <p className="mt-5 flex flex-wrap items-center gap-2 text-[14px]">
@@ -183,7 +193,7 @@ export function CaseStudy() {
         <Section id="principles-h" title="The rules the build keeps" intro="The project’s ground rules. Unit tests cover some of them, such as rule 1; the rest are design rules for every screen.">
           <ol className="mt-6 grid gap-x-8 gap-y-5 md:grid-cols-2">
             {PRINCIPLES.map(([rule, why], i) => (
-              <li key={rule} className="flex gap-4">
+              <motion.li key={rule} {...riseIn(still, i % 2)} className="flex gap-4">
                 <span aria-hidden="true" className="font-logo text-[30px] leading-none text-accent-fg">
                   {i + 1}
                 </span>
@@ -191,7 +201,7 @@ export function CaseStudy() {
                   <span className="block font-display text-[17.5px] font-semibold leading-snug">{rule}</span>
                   <span className="mt-1 block text-[15px] leading-relaxed text-fg-muted">{why}</span>
                 </span>
-              </li>
+              </motion.li>
             ))}
           </ol>
         </Section>
@@ -209,11 +219,11 @@ export function CaseStudy() {
               ['Help requests by question', 'Which question version people needed help with, so the wording can be fixed.'],
               ['Fairness check', 'Who gets which wording, by age group. This keeps rule 1 honest: older patients shouldn’t be pushed into simple words.'],
               ['Check-in time by hour', 'Minutes from arrival to checked in, before and with Caravan.'],
-            ].map(([t, d]) => (
-              <li key={t} className="glass rounded-[22px] p-5">
+            ].map(([t, d], i) => (
+              <motion.li key={t} {...riseIn(still, i)} className="glass rounded-[22px] p-5">
                 <span className="block font-display text-[17px] font-semibold">{t}</span>
                 <span className="mt-1 block text-[15px] leading-relaxed text-fg-muted">{d}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </Section>
@@ -230,42 +240,21 @@ export function CaseStudy() {
               ],
               ['Measurement', 'A funnel, help by question and a fairness check, with SQL views planned behind each chart.'],
               ['Accessibility', 'WCAG 2.2 AA as the floor, with automated checks on every screen and a manual screen reader pass planned for Stage 5.'],
-            ].map(([t, d]) => (
-              <li key={t} className="glass rounded-[22px] p-5">
+            ].map(([t, d], i) => (
+              <motion.li key={t} {...riseIn(still, i)} className="glass rounded-[22px] p-5">
                 <span className="block font-display text-[17px] font-semibold">{t}</span>
                 <span className="mt-1 block text-[15px] leading-relaxed text-fg-muted">{d}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </Section>
 
         <Section id="roadmap-h" title="Roadmap" intro="Each stage leaves something that works on its own.">
-          <ol className="mt-6 flex flex-col gap-2.5">
-            {STAGES.map((st) => (
-              <li key={st.n} className="glass flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-[22px] px-5 py-4">
-                <span className="w-20 shrink-0 font-mono text-[14px] text-fg-muted">Stage {st.n}</span>
-                <span className="min-w-[12rem] flex-1">
-                  <span className="block font-display text-[17px] font-semibold">{st.name}</span>
-                  <span className="block text-[15px] text-fg-muted">{st.what}</span>
-                </span>
-                <span
-                  className={cn(
-                    'rounded-full px-3 py-1 text-[13px] font-semibold',
-                    st.status === 'Done' && 'bg-done-bg text-done-fg',
-                    st.status === 'Now' && 'bg-hot text-white',
-                    st.status === 'Next' && 'bg-review-bg text-review-fg',
-                    st.status === 'Later' && 'bg-note-bg text-note-fg',
-                  )}
-                >
-                  {st.status}
-                </span>
-              </li>
-            ))}
-          </ol>
+          <Roadmap />
           <p className="mt-5 max-w-[68ch] text-[15px] leading-relaxed text-fg-muted">Out of scope for good: real patient data, connecting to a production EHR, billing, and clinical decision support.</p>
         </Section>
 
-        <section aria-labelledby="try-h" className="mt-16 rounded-[30px] bg-teal-deep p-7 text-white sm:p-9">
+        <motion.section {...riseIn(still)} aria-labelledby="try-h" className="mt-16 rounded-[30px] bg-teal-deep p-7 text-white sm:p-9">
           <h2 id="try-h" className="font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold">
             Try it yourself
           </h2>
@@ -284,7 +273,7 @@ export function CaseStudy() {
               Browse every screen
             </a>
           </div>
-        </section>
+        </motion.section>
       </main>
 
       <SiteFooter root={ROOT} />
@@ -297,26 +286,88 @@ function Prose({ children }: { children: ReactNode }) {
 }
 
 function BeforeAfter({ before, after, children }: { before: string; after: string; children: ReactNode }) {
+  const still = useStill()
+  const play = still ? {} : { initial: 'hide', whileInView: 'show', viewport: { once: true, margin: '0px 0px -12% 0px' } }
   return (
-    <div className="glass grid gap-6 rounded-[28px] p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:p-7">
+    <motion.div
+      {...play}
+      variants={{ hide: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE, staggerChildren: 0.12 } } }}
+      className="glass grid gap-6 rounded-[28px] p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:p-7"
+    >
       <div className="flex flex-col gap-4">
-        <div>
+        <motion.div variants={slide(-1)}>
           <p className="text-[13px] font-semibold text-fg-muted">Before</p>
           <p className="mt-1 text-[16px] leading-relaxed">{before}</p>
-        </div>
-        <div>
+        </motion.div>
+        <motion.div variants={slide(-1)}>
           <p className="text-[13px] font-semibold text-teal-fg">After, with Caravan</p>
           <p className="mt-1 text-[16px] leading-relaxed">{after}</p>
-        </div>
+        </motion.div>
       </div>
       <div className="grid grid-cols-2 items-start gap-4">{children}</div>
+    </motion.div>
+  )
+}
+
+// for a child of a parent that plays hide → show: slides in from one side
+const slide = (from: -1 | 1) => ({ hide: { opacity: 0, x: from * 44, scale: 0.97 }, show: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.9, ease: EASE } } })
+
+/** The picture grows to full size as it scrolls up into view. */
+function GrowingFigure({ children }: { children: ReactNode }) {
+  const still = useStill()
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
+  const scale = useTransform(scrollYProgress, [0, 1], [0.88, 1])
+  const y = useTransform(scrollYProgress, [0, 1], [60, 0])
+  return (
+    <motion.figure ref={ref} style={still ? undefined : { scale, y }} className="m-0 mt-6">
+      {children}
+    </motion.figure>
+  )
+}
+
+/** The stages, with a line beside them that fills up to the current one as you scroll. */
+function Roadmap() {
+  const still = useStill()
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.55'] })
+  const now = STAGES.findIndex((st) => st.status === 'Now')
+  const fill = useTransform(scrollYProgress, [0, 1], [0, (now + 0.5) / STAGES.length])
+  return (
+    <div ref={ref} className="relative mt-6 pl-6 sm:pl-8">
+      <span aria-hidden="true" className="absolute bottom-4 left-[6px] top-4 w-[3px] overflow-hidden rounded-full bg-white/60 sm:left-[10px]">
+        <motion.span className="block h-full origin-top rounded-full bg-teal" style={{ scaleY: still ? (now + 0.5) / STAGES.length : fill }} />
+      </span>
+      <ol className="flex flex-col gap-2.5">
+        {STAGES.map((st, i) => (
+          <motion.li key={st.n} {...riseIn(still, i)} className="glass flex flex-wrap items-center gap-x-5 gap-y-1.5 rounded-[22px] px-5 py-4">
+            <span className="w-20 shrink-0 font-mono text-[14px] text-fg-muted">Stage {st.n}</span>
+            <span className="min-w-[12rem] flex-1">
+              <span className="block font-display text-[17px] font-semibold">{st.name}</span>
+              <span className="block text-[15px] text-fg-muted">{st.what}</span>
+            </span>
+            <motion.span
+              {...(still ? {} : { initial: { opacity: 0, scale: 0.6 }, whileInView: { opacity: 1, scale: 1 }, viewport: { once: true }, transition: { type: 'spring', stiffness: 420, damping: 22, delay: 0.25 + i * 0.07 } })}
+              className={cn(
+                'rounded-full px-3 py-1 text-[13px] font-semibold',
+                st.status === 'Done' && 'bg-done-bg text-done-fg',
+                st.status === 'Now' && 'bg-hot text-white',
+                st.status === 'Later' && 'bg-note-bg text-note-fg',
+                st.status === 'Set aside' && 'bg-white/70 text-ink-soft ring-1 ring-line-strong/60',
+              )}
+            >
+              {st.status}
+            </motion.span>
+          </motion.li>
+        ))}
+      </ol>
     </div>
   )
 }
 
-function Shot({ src, app, caption }: { src: string; app: AppKind; caption: string }) {
+function Shot({ src, app, caption, from = 1 }: { src: string; app: AppKind; caption: string; from?: -1 | 1 }) {
   return (
-    <figure className="m-0">
+    <motion.figure variants={slide(from)} className="m-0">
       <img
         src={src}
         alt={`Screenshot: ${caption}`}
@@ -327,6 +378,6 @@ function Shot({ src, app, caption }: { src: string; app: AppKind; caption: strin
         className={cn('w-full rounded-[18px] bg-blush-100 shadow-[0_18px_36px_-20px_rgb(122_22_66/0.5)] ring-1 ring-white/70', app === 'patient' && 'mx-auto max-w-[220px]')}
       />
       <figcaption className="mt-2 text-center text-[14px] text-fg-muted">{caption}</figcaption>
-    </figure>
+    </motion.figure>
   )
 }
