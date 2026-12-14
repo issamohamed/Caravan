@@ -169,10 +169,10 @@ describe.each([
     expect(choices).toEqual(Array.from({ length: 5 }, () => ({ url: WORDING_URL, valueCode: 'simple' })))
   })
 
-  it('moves every address to the generic town', () => {
+  it('moves every address to the made-up town', () => {
     const addresses = patients.flatMap((p) => p.address ?? [])
     expect(addresses.length).toBeGreaterThan(40)
-    for (const { city, state, postalCode } of addresses) expect({ city, state, postalCode }).toEqual({ ...TOWN, state: undefined })
+    for (const { city, state, postalCode } of addresses) expect({ city, state, postalCode }).toEqual(TOWN)
   })
 
   it('keeps no ID numbers, demographics, emails or provider contact details', () => {

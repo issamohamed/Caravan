@@ -1,10 +1,10 @@
 // The demo day, and the moment the desk board opens on.
 export const DEMO_DAY = '2026-10-28'
 export const DEMO_NOW = { hours: 10, minutes: 41 }
-const OFFSET = '-05:00' // US Central, before the clocks change on Nov 1
+const OFFSET = '-05:00' // Minnesota, before the clocks change on Nov 1
 
-// everyone lives in one generic town, so no address points to a real place
-export const TOWN = { city: 'Springfield', postalCode: '00000' }
+// everyone lives in one made-up town, so no address points to a real place
+export const TOWN = { city: 'Lakeford', state: 'MN', postalCode: '00000' }
 
 export const ROUTINES = {
   return: { name: 'Return visit', minutes: 20 },
