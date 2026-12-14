@@ -46,7 +46,7 @@ export function PhoneStory() {
 }
 
 // each step gets this much scrolling, in svh
-const PER_STEP = 85
+const PER_STEP = 68
 
 function StoryPinned() {
   const ref = useRef<HTMLElement>(null)
@@ -80,7 +80,7 @@ function StoryPinned() {
             <motion.div style={{ rotateY: turn, y: lift }} className="relative w-[min(25svh,58vw)] md:w-[min(36svh,340px)]">
               <PhoneFrame>
                 {STEPS.flatMap((s) => s.shots).map((s) => (
-                  <motion.div key={s.id} className="absolute inset-0" initial={false} animate={{ opacity: s.id === shot ? 1 : 0, scale: s.id === shot ? 1 : 1.03 }} transition={{ duration: 0.55, ease: EASE }}>
+                  <motion.div key={s.id} className="absolute inset-0" initial={false} animate={{ opacity: s.id === shot ? 1 : 0, scale: s.id === shot ? 1 : 1.03 }} transition={{ duration: 0.42, ease: EASE }}>
                     <Shot src={`film/phone-${s.id}.jpg`} alt={s.alt} />
                   </motion.div>
                 ))}
@@ -100,7 +100,7 @@ function StoryPinned() {
                   className="col-start-1 row-start-1 self-start"
                   initial={false}
                   animate={{ opacity: i === pos.step ? 1 : 0, y: i === pos.step ? 0 : i < pos.step ? -24 : 24 }}
-                  transition={{ duration: 0.55, ease: EASE }}
+                  transition={{ duration: 0.42, ease: EASE }}
                 >
                   <h3 className="font-display text-[clamp(1.7rem,3.6vw,3.1rem)] font-semibold leading-[1.05] tracking-[-0.02em]">{s.title}</h3>
                   <p className="mt-4 max-w-[34ch] text-[clamp(1.02rem,1.5vw,1.2rem)] leading-relaxed text-fg-muted">{s.body}</p>
@@ -135,7 +135,7 @@ function SwitchRing() {
       initial={{ opacity: 0, scale: 1.25 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.5, ease: EASE }}
+      transition={{ duration: 0.4, ease: EASE }}
       // where the switch sits on the 390 × 844 screen, inside the 3.2% bezel
       className="pointer-events-none absolute left-[27.2%] top-[18.6%] h-[6.5%] w-[63.6%] rounded-full shadow-[0_0_0_3px_var(--color-hot),0_0_0_9px_rgb(211_21_107/0.22),0_0_42px_8px_rgb(211_21_107/0.35)]"
     />

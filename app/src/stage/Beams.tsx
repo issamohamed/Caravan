@@ -10,7 +10,7 @@ const COLORS: Record<Side, { core: string; halo: string }> = {
   patient: { core: 'var(--color-hot)', halo: 'var(--color-hot-200)' },
   clinic: { core: 'var(--color-teal)', halo: 'var(--color-teal-300)' },
 }
-const TRAVEL = 0.8
+const TRAVEL = 0.65
 
 // a cubic curve from the side of one element to the facing side of the other, lifted into an arc
 export function geometry(a: Rect, b: Rect) {

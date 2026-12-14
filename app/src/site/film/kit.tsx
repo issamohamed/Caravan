@@ -23,7 +23,7 @@ export function Reveal({ children, className, delay = 0, y = 32 }: { children: R
   const still = useStill()
   if (still) return <div className={className}>{children}</div>
   return (
-    <motion.div className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -10% 0px' }} transition={{ duration: 0.9, ease: EASE, delay }}>
+    <motion.div className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -10% 0px' }} transition={{ duration: 0.72, ease: EASE, delay }}>
       {children}
     </motion.div>
   )
@@ -31,17 +31,17 @@ export function Reveal({ children, className, delay = 0, y = 32 }: { children: R
 
 /** Props for a motion element that rises in when it scrolls into view; i staggers siblings. */
 export const riseIn = (still: boolean, i = 0, y = 28) =>
-  still ? {} : { initial: { opacity: 0, y }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '0px 0px -8% 0px' }, transition: { duration: 0.8, ease: EASE, delay: i * 0.07 } }
+  still ? {} : { initial: { opacity: 0, y }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '0px 0px -8% 0px' }, transition: { duration: 0.65, ease: EASE, delay: i * 0.07 } }
 
 /** A headline whose words rise one after another from behind a line. Screen readers get the plain sentence. */
-export function Words({ text, delay = 0, step = 0.075 }: { text: string; delay?: number; step?: number }) {
+export function Words({ text, delay = 0, step = 0.06 }: { text: string; delay?: number; step?: number }) {
   const still = useStill()
   const words = text.split(' ')
   return words.map((w, i) => (
     <Fragment key={i}>
       {/* the padding leaves room for descenders, the negative margin gives it back */}
       <span className="-mb-[0.16em] -mt-[0.08em] inline-block overflow-hidden pb-[0.16em] pt-[0.08em] align-top">
-        <motion.span className="inline-block" initial={still ? false : { y: '112%' }} animate={{ y: 0 }} transition={{ duration: 1.05, ease: EASE, delay: delay + i * step }}>
+        <motion.span className="inline-block" initial={still ? false : { y: '112%' }} animate={{ y: 0 }} transition={{ duration: 0.85, ease: EASE, delay: delay + i * step }}>
           {w}
         </motion.span>
       </span>

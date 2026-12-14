@@ -104,7 +104,7 @@ function BridgePinned() {
   const { flag } = film.painCard
   const { now } = film.dayPhone
   return (
-    <section ref={ref} aria-labelledby="bridge-h" className="relative h-[340svh]">
+    <section ref={ref} aria-labelledby="bridge-h" className="relative h-[285svh]">
       <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
         <div className="mx-auto w-full max-w-[1080px] px-8">
           <h2 id="bridge-h" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-hot-200">
@@ -117,7 +117,7 @@ function BridgePinned() {
                 className="col-start-1 row-start-1 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-end gap-10"
                 initial={false}
                 animate={{ opacity: i === phase ? 1 : 0, y: i === phase ? 0 : i < phase ? -18 : 18 }}
-                transition={{ duration: 0.55, ease: EASE }}
+                transition={{ duration: 0.42, ease: EASE }}
               >
                 <h3 className="font-display text-[clamp(1.8rem,3.2vw,2.8rem)] font-semibold leading-[1.05] tracking-[-0.02em]">{ph.title}</h3>
                 <p className="max-w-[44ch] text-[1.08rem] leading-relaxed text-white/80">{ph.body}</p>

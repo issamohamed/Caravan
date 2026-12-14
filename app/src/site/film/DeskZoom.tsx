@@ -41,7 +41,7 @@ function DeskPinned() {
   useMotionValueEvent(t, 'change', (v) => setFar(v > 0.55))
 
   return (
-    <section ref={ref} aria-labelledby="desk-h" className="relative h-[280svh]">
+    <section ref={ref} aria-labelledby="desk-h" className="relative h-[235svh]">
       <div className="sticky top-0 flex h-svh flex-col items-center justify-center gap-[clamp(18px,3svh,34px)] overflow-hidden px-5 sm:px-8">
         <div className="w-full max-w-[1120px]">
           <h2 id="desk-h" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-fg">
@@ -54,7 +54,7 @@ function DeskPinned() {
                 className="col-start-1 row-start-1 grid gap-x-10 gap-y-2 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-end"
                 initial={false}
                 animate={{ opacity: (i === 1) === far ? 1 : 0, y: (i === 1) === far ? 0 : i === 1 ? 18 : -18 }}
-                transition={{ duration: 0.55, ease: EASE }}
+                transition={{ duration: 0.42, ease: EASE }}
               >
                 <h3 className="font-display text-[clamp(1.6rem,3.4vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.02em]">{c.title}</h3>
                 <p className="max-w-[46ch] text-[clamp(0.98rem,1.3vw,1.12rem)] leading-relaxed text-fg-muted">{c.body}</p>

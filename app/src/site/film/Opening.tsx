@@ -5,7 +5,7 @@ import { SampleTag } from '../SiteChrome'
 import { clinicTourPath, patientTourPath } from '../screens'
 import { BrowserFrame, EASE, PhoneFrame, Shot, useStill, Words } from './kit'
 
-const rise = (delay: number, still: boolean) => (still ? {} : { initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease: EASE, delay } })
+const rise = (delay: number, still: boolean) => (still ? {} : { initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.75, ease: EASE, delay } })
 
 /** The first screen: the headline rises in, then the desk and the phone float up. Scrolling tips the desk flat. */
 export function Opening() {
@@ -57,14 +57,14 @@ export function Opening() {
 
       <div ref={devices} className="relative mx-auto mt-12 max-w-[1180px] px-5 [perspective:1800px] sm:mt-14 sm:px-8">
         <motion.div style={still ? undefined : { rotateX: tilt, scale: deskScale, transformOrigin: '50% 100%' }}>
-          <motion.div {...(still ? {} : { initial: { opacity: 0, y: 80 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.3, ease: EASE, delay: 0.45 } })}>
+          <motion.div {...(still ? {} : { initial: { opacity: 0, y: 80 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.05, ease: EASE, delay: 0.35 } })}>
             <BrowserFrame>
               <Shot src="film/desk-desk.jpg" alt="Screenshot: the clinic’s desk board, with today’s arrivals, their check-in steps and flags." eager />
             </BrowserFrame>
           </motion.div>
         </motion.div>
         <motion.div className="absolute -bottom-[6%] left-[1%] w-[clamp(92px,21%,270px)] sm:left-[2%]" style={still ? undefined : { y: phoneY, x: phoneX }}>
-          <motion.div {...(still ? {} : { initial: { opacity: 0, y: 120 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.3, ease: EASE, delay: 0.7 } })}>
+          <motion.div {...(still ? {} : { initial: { opacity: 0, y: 120 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.05, ease: EASE, delay: 0.55 } })}>
             <PhoneFrame>
               <Shot src="film/phone-arrival.jpg" alt="Screenshot: Dorothy’s phone, ready to check in for her 11:00 visit." eager />
             </PhoneFrame>
