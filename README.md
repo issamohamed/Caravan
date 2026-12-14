@@ -125,7 +125,7 @@ Then open `/stage/` and press Play to watch a patient's visit run through both a
 
 **Staged for the demo**
 - There's no server yet, so nothing is saved or sent anywhere.
-- Imports, the review queue, question sets, the audit log and Insights run on sample data written by hand.
+- Imports, the review queue, question sets, the audit log and Insights run on simulated data.
 - Card scanning, the camera and voice input are simulated.
 - Editing a question doesn't change the patient app yet.
 
