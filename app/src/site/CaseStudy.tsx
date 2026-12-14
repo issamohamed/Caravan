@@ -225,8 +225,8 @@ export function CaseStudy() {
         <Section id="measure-h" title="How it will be measured">
           <Prose>
             <p>
-              The <a href={href('clinic', 'insights')}>Insights page</a> shows the measures Caravan is meant to move. Today they are sample figures, and they are labeled that way. In Stage 5, they will be computed from event data with SQL
-              views over a small star schema, and checked in a usability study with older adults.
+              The <a href={href('clinic', 'insights')}>Insights page</a> shows the measures Caravan is meant to move. The data behind it is made up, and the page says so. Each chart is worked out with SQL from sample check-in events in a
+              small star schema. Stage 5 swaps those for events the apps record themselves, and adds a usability study with older adults.
             </p>
           </Prose>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -234,7 +234,7 @@ export function CaseStudy() {
               ['Where patients stop', 'A check-in funnel, from arrival to checked in.'],
               ['Help requests by question', 'Which question version people needed help with, so the wording can be fixed.'],
               ['Fairness check', 'Who gets which wording, by age group. This keeps rule 1 honest: older patients shouldn’t be pushed into simple words.'],
-              ['Check-in time by hour', 'Minutes from arrival to checked in, before and with Caravan.'],
+              ['Check-in time by hour', 'Median minutes from arrival to checked in, before and with Caravan.'],
             ].map(([t, d], i) => (
               <motion.li key={t} {...riseIn(still, i)} className="glass rounded-[22px] p-5">
                 <span className="block font-display text-[17px] font-semibold">{t}</span>
@@ -254,7 +254,7 @@ export function CaseStudy() {
                 'Standards',
                 'FHIR R4 throughout: Appointment, Coverage, Questionnaire and QuestionnaireResponse, Communication for help requests, and AuditEvent for every decision. Today every write is simulated, and the patient app shows what would be sent.',
               ],
-              ['Measurement', 'A funnel, help by question and a fairness check, with SQL views planned behind each chart.'],
+              ['Measurement', 'A funnel, help by question and a fairness check, with a SQL query behind each chart.'],
               ['Accessibility', 'WCAG 2.2 AA as the floor, with automated checks on every screen and a manual screen reader pass planned for Stage 5.'],
             ].map(([t, d], i) => (
               <motion.li key={t} {...riseIn(still, i)} className="glass rounded-[22px] p-5">

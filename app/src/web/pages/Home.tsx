@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, ChartColumn, LayoutGrid, ListChecks, MessageSquareText, Search, ShieldCheck, Smartphone, Upload, Users } from 'lucide-react'
 import { type ReactNode } from 'react'
 import { cn, fmtDay, useTicker } from '../../shared/util'
+import { keyNumbers } from '../insights'
 import { clock, useCounts, useStore } from '../store'
 import { Button, Card, Chip, Dot, H2, Kbd } from '../ui'
 
@@ -123,7 +124,7 @@ export function Home({ openPalette }: { openPalette: () => void }) {
       body: 'Where patients drop off, who needs help most, and whether the wording rule is fair.',
       icon: <ChartColumn size={22} />,
       color: 'bg-teal',
-      chip: <Chip tone="done">38% faster (sample)</Chip>,
+      chip: <Chip tone="done">{keyNumbers.faster}% faster (sample)</Chip>,
       cta: 'See results',
       tint: true,
     },

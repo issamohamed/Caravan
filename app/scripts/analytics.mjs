@@ -1,5 +1,6 @@
 // Writes the sample tables in ../tableau/data, runs the SQL over them, and saves
-// the files Tableau reads in ../tableau/extracts. Prints each chart's numbers.
+// the files Tableau reads in ../tableau/extracts. Each chart's numbers are printed,
+// and saved in fixtures/insights.json for the Insights page.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { buildEvents } from '../src/analytics/events.ts'
@@ -20,9 +21,11 @@ for (const [name, rows] of Object.entries(buildEvents())) {
   for (const row of rows) insert.run(...Object.values(row))
 }
 
+const charts = {}
 for (const file of readdirSync(`${OUT}/sql`).toSorted()) {
   const rows = db.prepare(readFileSync(`${OUT}/sql/${file}`, 'utf8')).all()
   if (file.startsWith('check_')) {
+    charts[file.replace(/^check_|\.sql$/g, '')] = rows
     console.log(`\n${file}`)
     console.table(rows)
   } else {
@@ -31,3 +34,4 @@ for (const file of readdirSync(`${OUT}/sql`).toSorted()) {
     console.log(`Wrote extracts/${name}.csv, ${rows.length} rows`)
   }
 }
+writeFileSync('fixtures/insights.json', JSON.stringify(charts, null, 2) + '\n')

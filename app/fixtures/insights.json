@@ -1,0 +1,302 @@
+{
+  "fairness_by_age": [
+    {
+      "age_group": "18–39",
+      "phone_checkins": 88,
+      "pct_medical_terms": 73,
+      "pct_finished": 93.2,
+      "pct_asked_for_help": 3.4
+    },
+    {
+      "age_group": "40–64",
+      "phone_checkins": 141,
+      "pct_medical_terms": 62.4,
+      "pct_finished": 83.7,
+      "pct_asked_for_help": 9.2
+    },
+    {
+      "age_group": "65–79",
+      "phone_checkins": 129,
+      "pct_medical_terms": 49.6,
+      "pct_finished": 85.3,
+      "pct_asked_for_help": 14.7
+    },
+    {
+      "age_group": "80+",
+      "phone_checkins": 54,
+      "pct_medical_terms": 42.6,
+      "pct_finished": 72.2,
+      "pct_asked_for_help": 24.1
+    }
+  ],
+  "help_by_question": [
+    {
+      "question": "Q1 Phone and address",
+      "question_version": "Version 3",
+      "times_shown": 216,
+      "help_requests": 4,
+      "help_per_100": 1.9
+    },
+    {
+      "question": "Q1 Phone and address",
+      "question_version": "Version 4",
+      "times_shown": 123,
+      "help_requests": 0,
+      "help_per_100": 0
+    },
+    {
+      "question": "Q2 Medicines",
+      "question_version": "Version 3",
+      "times_shown": 211,
+      "help_requests": 2,
+      "help_per_100": 0.9
+    },
+    {
+      "question": "Q2 Medicines",
+      "question_version": "Version 4",
+      "times_shown": 121,
+      "help_requests": 0,
+      "help_per_100": 0
+    },
+    {
+      "question": "Q3 Medicine follow-up",
+      "question_version": "Version 3",
+      "times_shown": 179,
+      "help_requests": 9,
+      "help_per_100": 5
+    },
+    {
+      "question": "Q3 Medicine follow-up",
+      "question_version": "Version 4",
+      "times_shown": 107,
+      "help_requests": 3,
+      "help_per_100": 2.8
+    },
+    {
+      "question": "Q4 Reason for visit",
+      "question_version": "Version 3",
+      "times_shown": 193,
+      "help_requests": 1,
+      "help_per_100": 0.5
+    },
+    {
+      "question": "Q4 Reason for visit",
+      "question_version": "Version 4",
+      "times_shown": 110,
+      "help_requests": 1,
+      "help_per_100": 0.9
+    },
+    {
+      "question": "Q5 Insurance",
+      "question_version": "Version 3",
+      "times_shown": 188,
+      "help_requests": 19,
+      "help_per_100": 10.1
+    },
+    {
+      "question": "Q5 Insurance",
+      "question_version": "Version 4",
+      "times_shown": 106,
+      "help_requests": 2,
+      "help_per_100": 1.9
+    }
+  ],
+  "key_numbers": [
+    {
+      "phone_checkins": 412,
+      "pct_finished": 84.7,
+      "pct_asked_for_help": 11.7,
+      "median_minutes_before": 4.3,
+      "median_minutes_with": 2.6
+    }
+  ],
+  "minutes_by_hour": [
+    {
+      "arrival_hour": 8,
+      "period": "Before",
+      "checkins": 134,
+      "median_minutes": 4.8
+    },
+    {
+      "arrival_hour": 8,
+      "period": "With Caravan",
+      "checkins": 149,
+      "median_minutes": 2.7
+    },
+    {
+      "arrival_hour": 9,
+      "period": "Before",
+      "checkins": 180,
+      "median_minutes": 5.05
+    },
+    {
+      "arrival_hour": 9,
+      "period": "With Caravan",
+      "checkins": 172,
+      "median_minutes": 3
+    },
+    {
+      "arrival_hour": 10,
+      "period": "Before",
+      "checkins": 168,
+      "median_minutes": 4.7
+    },
+    {
+      "arrival_hour": 10,
+      "period": "With Caravan",
+      "checkins": 171,
+      "median_minutes": 3
+    },
+    {
+      "arrival_hour": 11,
+      "period": "Before",
+      "checkins": 140,
+      "median_minutes": 4.1
+    },
+    {
+      "arrival_hour": 11,
+      "period": "With Caravan",
+      "checkins": 123,
+      "median_minutes": 2.6
+    },
+    {
+      "arrival_hour": 12,
+      "period": "Before",
+      "checkins": 94,
+      "median_minutes": 3.4
+    },
+    {
+      "arrival_hour": 12,
+      "period": "With Caravan",
+      "checkins": 99,
+      "median_minutes": 2.4
+    },
+    {
+      "arrival_hour": 13,
+      "period": "Before",
+      "checkins": 110,
+      "median_minutes": 4
+    },
+    {
+      "arrival_hour": 13,
+      "period": "With Caravan",
+      "checkins": 123,
+      "median_minutes": 2.4
+    },
+    {
+      "arrival_hour": 14,
+      "period": "Before",
+      "checkins": 133,
+      "median_minutes": 4.3
+    },
+    {
+      "arrival_hour": 14,
+      "period": "With Caravan",
+      "checkins": 138,
+      "median_minutes": 2.9
+    },
+    {
+      "arrival_hour": 15,
+      "period": "Before",
+      "checkins": 125,
+      "median_minutes": 3.7
+    },
+    {
+      "arrival_hour": 15,
+      "period": "With Caravan",
+      "checkins": 114,
+      "median_minutes": 2.35
+    },
+    {
+      "arrival_hour": 16,
+      "period": "Before",
+      "checkins": 73,
+      "median_minutes": 3.4
+    },
+    {
+      "arrival_hour": 16,
+      "period": "With Caravan",
+      "checkins": 79,
+      "median_minutes": 2.1
+    }
+  ],
+  "referral_rows": [
+    {
+      "check_result": "Nothing to fix",
+      "who_acts": "No one needed",
+      "referral_rows": 66
+    },
+    {
+      "check_result": "Name order differs",
+      "who_acts": "No one needed",
+      "referral_rows": 8
+    },
+    {
+      "check_result": "Phone number length",
+      "who_acts": "Needs a person",
+      "referral_rows": 5
+    },
+    {
+      "check_result": "Date of birth in the future",
+      "who_acts": "Needs a person",
+      "referral_rows": 4
+    },
+    {
+      "check_result": "Possible duplicate",
+      "who_acts": "Needs a person",
+      "referral_rows": 4
+    },
+    {
+      "check_result": "Date of birth missing",
+      "who_acts": "Needs a person",
+      "referral_rows": 3
+    },
+    {
+      "check_result": "ID number masked in a note",
+      "who_acts": "Needs a person",
+      "referral_rows": 1
+    },
+    {
+      "check_result": "One legal name",
+      "who_acts": "No one needed",
+      "referral_rows": 1
+    }
+  ],
+  "where_patients_stop": [
+    {
+      "step": "Opened check-in",
+      "got_through": 412,
+      "stopped_here": null
+    },
+    {
+      "step": "Q1 Phone and address",
+      "got_through": 405,
+      "stopped_here": 7
+    },
+    {
+      "step": "Q2 Medicines",
+      "got_through": 398,
+      "stopped_here": 7
+    },
+    {
+      "step": "Q3 Medicine follow-up",
+      "got_through": 371,
+      "stopped_here": 27
+    },
+    {
+      "step": "Q4 Reason for visit",
+      "got_through": 362,
+      "stopped_here": 9
+    },
+    {
+      "step": "Q5 Insurance",
+      "got_through": 355,
+      "stopped_here": 7
+    },
+    {
+      "step": "Sent to the desk",
+      "got_through": 349,
+      "stopped_here": 6
+    }
+  ]
+}

@@ -17,7 +17,7 @@ const ON_PHONE = [1, 4]
 const BEFORE = ['2026-08-04', '2026-09-02']
 const WITH = ['2026-09-28', '2026-10-27']
 
-// phone check-ins by age group, and how many got through each step. Same totals as the Insights page.
+// phone check-ins by age group, and how many got through each step
 const PHONE_BY_AGE = [88, 141, 129, 54]
 const STEPS = ['Opened check-in', 'Q1 Phone and address', 'Q2 Medicines', 'Q3 Medicine follow-up', 'Q4 Reason for visit', 'Q5 Insurance', 'Sent to the desk']
 const THROUGH = [412, 405, 398, 371, 362, 355, 349]

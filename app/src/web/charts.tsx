@@ -22,7 +22,7 @@ export function ChartFrame({
   return (
     <figure className={cn('glass m-0 flex flex-col rounded-[26px] p-5 sm:p-6', className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <figcaption>
+        <figcaption className="min-w-0 flex-1 basis-56">
           <span className="block font-display text-[18px] font-semibold tracking-[-0.01em] text-fg">{title}</span>
           {subtitle && <span className="mt-0.5 block text-[13px] text-fg-muted">{subtitle}</span>}
         </figcaption>
@@ -124,14 +124,15 @@ export function GroupedBars({ data, a, b, aLabel, bLabel, max }: { data: { q: st
                 </span>
               )}
               <div className="flex h-full items-end justify-center gap-1">
-                <motion.span className="w-full max-w-7 rounded-t-lg bg-line-strong/60" initial={{ height: 0 }} whileInView={{ height: `${(va / max) * 100}%` }} viewport={{ once: true }} transition={grow} />
-                <motion.span
-                  className={cn('w-full max-w-7 rounded-t-lg', d.q === 'Q5' ? 'bg-teal dark:bg-teal-300' : 'bg-hot')}
-                  initial={{ height: 0 }}
-                  whileInView={{ height: `${(vb / max) * 100}%` }}
-                  viewport={{ once: true }}
-                  transition={{ ...grow, delay: 0.1 }}
-                />
+                {[
+                  { v: va, fill: 'bg-line-strong/60', delay: 0 },
+                  { v: vb, fill: d.q === 'Q5' ? 'bg-teal dark:bg-teal-300' : 'bg-hot', delay: 0.1 },
+                ].map((bar, i) => (
+                  <span key={i} className="flex h-full w-full max-w-7 flex-col items-center justify-end">
+                    <span className="mb-1 text-[11px] font-medium leading-none tabular text-fg-muted">{bar.v}</span>
+                    <motion.span className={cn('w-full shrink-0 rounded-t-lg', bar.fill)} initial={{ height: 0 }} whileInView={{ height: `${(bar.v / max) * 100}%` }} viewport={{ once: true }} transition={{ ...grow, delay: bar.delay }} />
+                  </span>
+                ))}
               </div>
             </div>
           )

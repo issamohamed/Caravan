@@ -484,7 +484,7 @@ function ImprovementsBand() {
       <span aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-hot/35 blur-3xl" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-0 size-96 rounded-full bg-teal/70 blur-3xl" />
       <div className="relative px-6 text-center">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-hot-200">Desk 4 · last 30 days vs. the 30 before · sample figures</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-hot-200">Desk 2 and Desk 4 · last 30 days vs. before Caravan · sample figures</p>
         <h2 id="improve-h" className="mt-2 font-logo text-[clamp(2.2rem,4.5vw,3.6rem)] font-normal leading-[1.02]">
           How intake got better
         </h2>

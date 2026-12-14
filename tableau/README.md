@@ -11,9 +11,9 @@ Five charts on how check-in is going, made from sample data. Open [`caravan-chec
 1. **Events become tables.** [`data/`](data) holds one row for each check-in, each step on the phone, each help request and each referral row. Those are the four `fact_` tables. The `dim_` tables hold the words they point to, such as the age group or the question. There are no names.
 2. **SQL joins the tables.** The three numbered files in [`sql/`](sql) swap the codes for words and save the results in [`extracts/`](extracts). Tableau reads those.
 3. **Tableau counts and draws.** It does the adding and averaging itself, so a filter updates every number.
-4. **SQL checks Tableau.** Each `check_` file works out one chart's numbers without Tableau. If the two disagree, something is wrong.
+4. **SQL checks Tableau.** Each `check_` file works out one chart's numbers without Tableau. If the two disagree, something is wrong. The Insights page in the clinic app shows these same results.
 
-To make the data again, run `npm run analytics` in `app/`. It writes the tables and prints every chart's numbers. It doesn't change the workbook.
+To make the data again, run `npm run analytics` in `app/`. It writes the tables, prints every chart's numbers and updates the Insights page. It doesn't change the workbook.
 
 ## The charts
 

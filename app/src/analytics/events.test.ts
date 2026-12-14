@@ -14,7 +14,7 @@ describe('buildEvents()', () => {
     expect(buildEvents()).toEqual(t)
   })
 
-  it('counts people through each step the same way as the Insights page', () => {
+  it('gets the planned number of people through each step', () => {
     const through = Array.from({ length: 7 }, (_, step) => t.fact_step_event.filter((e) => e.step_no === step && e.outcome !== 'stopped').length)
     expect(through).toEqual([412, 405, 398, 371, 362, 355, 349])
     expect(phone.length).toBe(412)

@@ -1,4 +1,5 @@
 /* All dummy data for the clinic web app. Synthetic people only. */
+import { keyNumbers, rowsReady } from './insights'
 
 export type Tone = 'held' | 'review' | 'note' | 'done' | 'info' | 'accent' | 'neutral'
 export type Where = 'desk' | 'either' | 'before'
@@ -432,46 +433,30 @@ const seed: Omit<AuditEntry, 'id'>[] = [
 ]
 export const auditSeed: AuditEntry[] = seed.map((e, i) => ({ ...e, id: 1000 - i }))
 
-/* ---------- Insights (synthetic, 30 days) ---------- */
-export const funnel = [
-  { step: 'Opened check-in', n: 412 },
-  { step: 'Q1 Phone and address', n: 405 },
-  { step: 'Q2 Medicines', n: 398 },
-  { step: 'Q3 Medicine follow-up', n: 371 },
-  { step: 'Q4 Reason for visit', n: 362 },
-  { step: 'Q5 Insurance', n: 355 },
-  { step: 'Sent to the desk', n: 349 },
-]
-export const helpByQuestion = [
-  { q: 'Q1', v3: 4, v4: 4 },
-  { q: 'Q2', v3: 11, v4: 10 },
-  { q: 'Q3', v3: 23, v4: 21 },
-  { q: 'Q4', v3: 6, v4: 7 },
-  { q: 'Q5', v3: 19, v4: 5 },
-]
-export const ageBands = [
-  { band: '18–39', medical: 71, completion: 96, help: 2.1, n: 88 },
-  { band: '40–64', medical: 58, completion: 95, help: 3.4, n: 141 },
-  { band: '65–79', medical: 46, completion: 91, help: 6.8, n: 129 },
-  { band: '80+', medical: 33, completion: 86, help: 11.9, n: 54 },
-]
-export const checkinByHour = [
-  { h: '8', before: 4.4, after: 2.9 },
-  { h: '9', before: 4.9, after: 3.0 },
-  { h: '10', before: 4.6, after: 2.7 },
-  { h: '11', before: 4.1, after: 2.5 },
-  { h: '12', before: 3.6, after: 2.3 },
-  { h: '1', before: 4.0, after: 2.4 },
-  { h: '2', before: 4.3, after: 2.6 },
-  { h: '3', before: 3.9, after: 2.5 },
-  { h: '4', before: 3.4, after: 2.2 },
-]
-
+/* ---------- Desk improvements. Check-in time and referral rows come from the sample events, the rest are typed in ---------- */
 export const improvements = [
-  { title: 'Average check-in time', now: '2m 35s', was: '4m 10s', nowPct: 62, wasPct: 100, delta: '38% faster', why: 'Insurance and consent are checked the day before, so the desk only confirms.', tone: 'white' },
+  {
+    title: 'Median check-in time',
+    now: `${keyNumbers.after} min`,
+    was: `${keyNumbers.before} min`,
+    nowPct: 100 - keyNumbers.faster,
+    wasPct: 100,
+    delta: `${keyNumbers.faster}% faster`,
+    why: 'Insurance and consent are checked the day before, so the desk only confirms.',
+    tone: 'white',
+  },
   { title: 'Steps settled before arrival', now: '4 of 6', was: '1 of 6', nowPct: 67, wasPct: 17, delta: '3 fewer steps at the desk', why: 'Consent, interpreter and portal status come from the booking, not the counter.', tone: 'pink' },
   { title: 'Coverage problems caught early', now: '37', was: '9', nowPct: 100, wasPct: 24, delta: '4× more caught', why: 'Expired cards are flagged at check-in, while the patient is still at the desk.', tone: 'mist' },
   { title: 'New duplicate charts', now: '1', was: '11', nowPct: 9, wasPct: 100, delta: '91% fewer', why: 'Close name spellings go to a person instead of quietly becoming a second chart.', tone: 'blush' },
-  { title: 'Referral rows entered without retyping', now: '83%', was: '0%', nowPct: 83, wasPct: 3, delta: 'Imported, not re-keyed', why: 'CSV, FHIR and HL7 rows are mapped and checked; only flagged rows need hands.', tone: 'white' },
+  {
+    title: 'Referral rows entered without retyping',
+    now: `${rowsReady}%`,
+    was: '0%',
+    nowPct: rowsReady,
+    wasPct: 3,
+    delta: 'Imported, not re-keyed',
+    why: 'CSV, FHIR and HL7 rows are mapped and checked; only flagged rows need hands.',
+    tone: 'white',
+  },
   { title: 'Interpreters confirmed before arrival', now: '96%', was: '71%', nowPct: 96, wasPct: 71, delta: '+25 points', why: 'Interpreter requests from booking show on the board the day before.', tone: 'mist' },
 ] as const
