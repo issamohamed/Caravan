@@ -1,0 +1,5 @@
+visit_type_key,visit_type
+1,Return visit
+2,New patient
+3,Lab only
+4,Same-day add-on

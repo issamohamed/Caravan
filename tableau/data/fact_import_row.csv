@@ -1,0 +1,93 @@
+import_row_key,date_key,file_name,row_no,status,check_result
+1,20260930,referrals_week39.csv,1,Held,Date of birth in the future
+2,20260930,referrals_week39.csv,2,Ready,Nothing to fix
+3,20260930,referrals_week39.csv,3,Held,Date of birth in the future
+4,20260930,referrals_week39.csv,4,Note,Name order differs
+5,20260930,referrals_week39.csv,5,Ready,Nothing to fix
+6,20260930,referrals_week39.csv,6,Review,Possible duplicate
+7,20260930,referrals_week39.csv,7,Held,Date of birth missing
+8,20260930,referrals_week39.csv,8,Ready,Nothing to fix
+9,20260930,referrals_week39.csv,9,Ready,Nothing to fix
+10,20260930,referrals_week39.csv,10,Ready,Nothing to fix
+11,20260930,referrals_week39.csv,11,Ready,Nothing to fix
+12,20260930,referrals_week39.csv,12,Ready,Nothing to fix
+13,20260930,referrals_week39.csv,13,Ready,Nothing to fix
+14,20260930,referrals_week39.csv,14,Ready,Nothing to fix
+15,20260930,referrals_week39.csv,15,Ready,Nothing to fix
+16,20260930,referrals_week39.csv,16,Ready,Nothing to fix
+17,20260930,referrals_week39.csv,17,Note,Name order differs
+18,20260930,referrals_week39.csv,18,Ready,Nothing to fix
+19,20260930,referrals_week39.csv,19,Ready,Nothing to fix
+20,20260930,referrals_week39.csv,20,Ready,Nothing to fix
+21,20260930,referrals_week39.csv,21,Ready,Nothing to fix
+22,20260930,referrals_week39.csv,22,Ready,Nothing to fix
+23,20261007,referrals_week40.csv,1,Ready,Nothing to fix
+24,20261007,referrals_week40.csv,2,Ready,Nothing to fix
+25,20261007,referrals_week40.csv,3,Note,Name order differs
+26,20261007,referrals_week40.csv,4,Ready,Nothing to fix
+27,20261007,referrals_week40.csv,5,Ready,Nothing to fix
+28,20261007,referrals_week40.csv,6,Ready,Nothing to fix
+29,20261007,referrals_week40.csv,7,Ready,Nothing to fix
+30,20261007,referrals_week40.csv,8,Ready,Nothing to fix
+31,20261007,referrals_week40.csv,9,Ready,Nothing to fix
+32,20261007,referrals_week40.csv,10,Review,Possible duplicate
+33,20261007,referrals_week40.csv,11,Ready,Nothing to fix
+34,20261007,referrals_week40.csv,12,Ready,Nothing to fix
+35,20261007,referrals_week40.csv,13,Ready,Nothing to fix
+36,20261007,referrals_week40.csv,14,Ready,Nothing to fix
+37,20261007,referrals_week40.csv,15,Held,Date of birth in the future
+38,20261007,referrals_week40.csv,16,Ready,Nothing to fix
+39,20261007,referrals_week40.csv,17,Ready,Nothing to fix
+40,20261007,referrals_week40.csv,18,Review,Phone number length
+41,20261007,referrals_week40.csv,19,Ready,Nothing to fix
+42,20261007,referrals_week40.csv,20,Review,Phone number length
+43,20261007,referrals_week40.csv,21,Note,Name order differs
+44,20261007,referrals_week40.csv,22,Ready,Nothing to fix
+45,20261007,referrals_week40.csv,23,Ready,Nothing to fix
+46,20261007,referrals_week40.csv,24,Review,ID number masked in a note
+47,20261007,referrals_week40.csv,25,Ready,Nothing to fix
+48,20261007,referrals_week40.csv,26,Ready,Nothing to fix
+49,20261014,referrals_week41.csv,1,Note,Name order differs
+50,20261014,referrals_week41.csv,2,Ready,Nothing to fix
+51,20261014,referrals_week41.csv,3,Ready,Nothing to fix
+52,20261014,referrals_week41.csv,4,Ready,Nothing to fix
+53,20261014,referrals_week41.csv,5,Ready,Nothing to fix
+54,20261014,referrals_week41.csv,6,Ready,Nothing to fix
+55,20261014,referrals_week41.csv,7,Ready,Nothing to fix
+56,20261014,referrals_week41.csv,8,Note,One legal name
+57,20261014,referrals_week41.csv,9,Ready,Nothing to fix
+58,20261014,referrals_week41.csv,10,Note,Name order differs
+59,20261014,referrals_week41.csv,11,Review,Phone number length
+60,20261014,referrals_week41.csv,12,Held,Date of birth in the future
+61,20261014,referrals_week41.csv,13,Ready,Nothing to fix
+62,20261014,referrals_week41.csv,14,Review,Possible duplicate
+63,20261014,referrals_week41.csv,15,Review,Possible duplicate
+64,20261014,referrals_week41.csv,16,Ready,Nothing to fix
+65,20261014,referrals_week41.csv,17,Ready,Nothing to fix
+66,20261014,referrals_week41.csv,18,Ready,Nothing to fix
+67,20261014,referrals_week41.csv,19,Ready,Nothing to fix
+68,20261021,referrals_week42.csv,1,Review,Phone number length
+69,20261021,referrals_week42.csv,2,Ready,Nothing to fix
+70,20261021,referrals_week42.csv,3,Held,Date of birth missing
+71,20261021,referrals_week42.csv,4,Ready,Nothing to fix
+72,20261021,referrals_week42.csv,5,Ready,Nothing to fix
+73,20261021,referrals_week42.csv,6,Ready,Nothing to fix
+74,20261021,referrals_week42.csv,7,Note,Name order differs
+75,20261021,referrals_week42.csv,8,Ready,Nothing to fix
+76,20261021,referrals_week42.csv,9,Ready,Nothing to fix
+77,20261021,referrals_week42.csv,10,Held,Date of birth missing
+78,20261021,referrals_week42.csv,11,Ready,Nothing to fix
+79,20261021,referrals_week42.csv,12,Ready,Nothing to fix
+80,20261021,referrals_week42.csv,13,Ready,Nothing to fix
+81,20261021,referrals_week42.csv,14,Ready,Nothing to fix
+82,20261021,referrals_week42.csv,15,Note,Name order differs
+83,20261021,referrals_week42.csv,16,Ready,Nothing to fix
+84,20261021,referrals_week42.csv,17,Ready,Nothing to fix
+85,20261021,referrals_week42.csv,18,Review,Phone number length
+86,20261021,referrals_week42.csv,19,Ready,Nothing to fix
+87,20261021,referrals_week42.csv,20,Ready,Nothing to fix
+88,20261021,referrals_week42.csv,21,Ready,Nothing to fix
+89,20261021,referrals_week42.csv,22,Ready,Nothing to fix
+90,20261021,referrals_week42.csv,23,Ready,Nothing to fix
+91,20261021,referrals_week42.csv,24,Ready,Nothing to fix
+92,20261021,referrals_week42.csv,25,Ready,Nothing to fix

@@ -1,0 +1,2326 @@
+checkin_id,checkin_date,period,arrival_hour,visit_type,channel,age_group,wording,chose_medical_terms,finished_on_phone,asked_for_help,minutes_to_checkin
+1,2026-08-04,Before,8,Lab only,Desk,40–64,,,,,6.8
+2,2026-08-04,Before,8,Return visit,Desk,40–64,,,,,4.4
+3,2026-08-04,Before,8,Return visit,Desk,40–64,,,,,4
+4,2026-08-04,Before,8,Return visit,Desk,40–64,,,,,2.6
+5,2026-08-04,Before,8,Same-day add-on,Desk,80+,,,,,4.7
+6,2026-08-04,Before,8,Return visit,Desk,80+,,,,,6
+7,2026-08-04,Before,8,New patient,Desk,80+,,,,,6.1
+8,2026-08-04,Before,8,Return visit,Desk,80+,,,,,6.3
+9,2026-08-04,Before,8,Return visit,Desk,40–64,,,,,2.6
+10,2026-08-04,Before,9,Return visit,Desk,65–79,,,,,3.9
+11,2026-08-04,Before,9,Same-day add-on,Desk,80+,,,,,5.2
+12,2026-08-04,Before,9,Return visit,Desk,65–79,,,,,4.6
+13,2026-08-04,Before,9,New patient,Desk,40–64,,,,,4.6
+14,2026-08-04,Before,9,Lab only,Desk,80+,,,,,10.4
+15,2026-08-04,Before,10,Lab only,Desk,65–79,,,,,4.7
+16,2026-08-04,Before,10,Same-day add-on,Desk,65–79,,,,,1.8
+17,2026-08-04,Before,10,Return visit,Desk,65–79,,,,,5.8
+18,2026-08-04,Before,10,Return visit,Desk,80+,,,,,5.7
+19,2026-08-04,Before,10,New patient,Desk,40–64,,,,,2.5
+20,2026-08-04,Before,10,Return visit,Desk,40–64,,,,,3.7
+21,2026-08-04,Before,10,Return visit,Desk,80+,,,,,3.4
+22,2026-08-04,Before,10,Return visit,Desk,40–64,,,,,6.1
+23,2026-08-04,Before,10,Same-day add-on,Desk,80+,,,,,5.6
+24,2026-08-04,Before,10,Same-day add-on,Desk,18–39,,,,,5.8
+25,2026-08-04,Before,10,Return visit,Desk,65–79,,,,,3.1
+26,2026-08-04,Before,11,Lab only,Desk,80+,,,,,3.3
+27,2026-08-04,Before,11,New patient,Desk,65–79,,,,,3.8
+28,2026-08-04,Before,12,Lab only,Desk,80+,,,,,3.3
+29,2026-08-04,Before,12,Return visit,Desk,80+,,,,,3.5
+30,2026-08-04,Before,12,Same-day add-on,Desk,40–64,,,,,4.1
+31,2026-08-04,Before,12,New patient,Desk,18–39,,,,,4.7
+32,2026-08-04,Before,12,Same-day add-on,Desk,18–39,,,,,3.2
+33,2026-08-04,Before,12,Return visit,Desk,65–79,,,,,2.5
+34,2026-08-04,Before,12,Return visit,Desk,40–64,,,,,3.4
+35,2026-08-04,Before,12,Same-day add-on,Desk,40–64,,,,,4.2
+36,2026-08-04,Before,13,Same-day add-on,Desk,40–64,,,,,2
+37,2026-08-04,Before,13,Lab only,Desk,40–64,,,,,6.3
+38,2026-08-04,Before,14,Return visit,Desk,18–39,,,,,2.2
+39,2026-08-04,Before,14,Same-day add-on,Desk,80+,,,,,3.8
+40,2026-08-04,Before,14,Return visit,Desk,40–64,,,,,3.8
+41,2026-08-04,Before,14,Lab only,Desk,40–64,,,,,5.3
+42,2026-08-04,Before,14,Lab only,Desk,65–79,,,,,3.3
+43,2026-08-04,Before,14,Return visit,Desk,80+,,,,,3.8
+44,2026-08-04,Before,15,Return visit,Desk,80+,,,,,5
+45,2026-08-04,Before,15,Return visit,Desk,80+,,,,,2.6
+46,2026-08-04,Before,15,Same-day add-on,Desk,80+,,,,,3.7
+47,2026-08-04,Before,15,New patient,Desk,65–79,,,,,4.2
+48,2026-08-04,Before,15,New patient,Desk,40–64,,,,,6.1
+49,2026-08-04,Before,15,Return visit,Desk,40–64,,,,,3.9
+50,2026-08-04,Before,16,Lab only,Desk,65–79,,,,,2.3
+51,2026-08-04,Before,16,Lab only,Desk,80+,,,,,4.4
+52,2026-08-05,Before,8,Return visit,Desk,18–39,,,,,8.3
+53,2026-08-05,Before,8,Return visit,Desk,40–64,,,,,3.2
+54,2026-08-05,Before,8,Same-day add-on,Desk,65–79,,,,,8.1
+55,2026-08-05,Before,8,Same-day add-on,Desk,65–79,,,,,2.6
+56,2026-08-05,Before,8,Return visit,Desk,65–79,,,,,2.8
+57,2026-08-05,Before,8,Lab only,Desk,65–79,,,,,3.4
+58,2026-08-05,Before,9,Return visit,Desk,18–39,,,,,4.3
+59,2026-08-05,Before,9,Return visit,Desk,65–79,,,,,2.5
+60,2026-08-05,Before,9,Same-day add-on,Desk,80+,,,,,4.5
+61,2026-08-05,Before,9,Lab only,Desk,80+,,,,,6.6
+62,2026-08-05,Before,9,Same-day add-on,Desk,65–79,,,,,6.4
+63,2026-08-05,Before,9,Return visit,Desk,80+,,,,,5.2
+64,2026-08-05,Before,9,New patient,Desk,18–39,,,,,4
+65,2026-08-05,Before,9,Lab only,Desk,65–79,,,,,5.3
+66,2026-08-05,Before,9,Lab only,Desk,40–64,,,,,5.4
+67,2026-08-05,Before,10,Return visit,Desk,80+,,,,,3.8
+68,2026-08-05,Before,10,Return visit,Desk,18–39,,,,,3.7
+69,2026-08-05,Before,10,Lab only,Desk,80+,,,,,6.1
+70,2026-08-05,Before,10,Lab only,Desk,18–39,,,,,3.2
+71,2026-08-05,Before,10,Lab only,Desk,40–64,,,,,2.2
+72,2026-08-05,Before,10,Lab only,Desk,40–64,,,,,4.7
+73,2026-08-05,Before,10,Same-day add-on,Desk,40–64,,,,,4
+74,2026-08-05,Before,10,Return visit,Desk,65–79,,,,,5.1
+75,2026-08-05,Before,11,Return visit,Desk,65–79,,,,,3.6
+76,2026-08-05,Before,11,Return visit,Desk,18–39,,,,,4.4
+77,2026-08-05,Before,11,New patient,Desk,40–64,,,,,4.1
+78,2026-08-05,Before,11,Return visit,Desk,65–79,,,,,5.5
+79,2026-08-05,Before,11,New patient,Desk,65–79,,,,,3.7
+80,2026-08-05,Before,11,New patient,Desk,65–79,,,,,2.8
+81,2026-08-05,Before,11,Return visit,Desk,80+,,,,,3.5
+82,2026-08-05,Before,11,Lab only,Desk,65–79,,,,,5.8
+83,2026-08-05,Before,11,Same-day add-on,Desk,80+,,,,,6
+84,2026-08-05,Before,11,Return visit,Desk,65–79,,,,,3
+85,2026-08-05,Before,11,Return visit,Desk,40–64,,,,,3.5
+86,2026-08-05,Before,12,Return visit,Desk,80+,,,,,3.4
+87,2026-08-05,Before,12,Return visit,Desk,40–64,,,,,4.1
+88,2026-08-05,Before,12,Same-day add-on,Desk,80+,,,,,4.9
+89,2026-08-05,Before,12,Return visit,Desk,18–39,,,,,3.3
+90,2026-08-05,Before,13,Return visit,Desk,18–39,,,,,6.1
+91,2026-08-05,Before,13,Return visit,Desk,18–39,,,,,10
+92,2026-08-05,Before,13,Lab only,Desk,65–79,,,,,4.2
+93,2026-08-05,Before,13,Same-day add-on,Desk,40–64,,,,,4.8
+94,2026-08-05,Before,13,Same-day add-on,Desk,80+,,,,,9.1
+95,2026-08-05,Before,14,Return visit,Desk,40–64,,,,,3.8
+96,2026-08-05,Before,14,Lab only,Desk,40–64,,,,,7.5
+97,2026-08-05,Before,14,Lab only,Desk,40–64,,,,,8
+98,2026-08-05,Before,14,Lab only,Desk,18–39,,,,,5.2
+99,2026-08-05,Before,15,Lab only,Desk,40–64,,,,,3.5
+100,2026-08-05,Before,15,Return visit,Desk,65–79,,,,,5.3
+101,2026-08-05,Before,15,Return visit,Desk,40–64,,,,,2.8
+102,2026-08-05,Before,15,Lab only,Desk,40–64,,,,,3.6
+103,2026-08-05,Before,16,Return visit,Desk,18–39,,,,,2.7
+104,2026-08-05,Before,16,Same-day add-on,Desk,40–64,,,,,3.7
+105,2026-08-05,Before,16,Return visit,Desk,40–64,,,,,2.1
+106,2026-08-05,Before,16,Same-day add-on,Desk,80+,,,,,4.5
+107,2026-08-05,Before,16,Return visit,Desk,18–39,,,,,4.6
+108,2026-08-05,Before,16,Lab only,Desk,80+,,,,,2.3
+109,2026-08-06,Before,8,Return visit,Desk,80+,,,,,3.4
+110,2026-08-06,Before,8,Return visit,Desk,40–64,,,,,5.6
+111,2026-08-06,Before,8,New patient,Desk,40–64,,,,,3.1
+112,2026-08-06,Before,8,Return visit,Desk,40–64,,,,,6.3
+113,2026-08-06,Before,8,Lab only,Desk,80+,,,,,3.2
+114,2026-08-06,Before,8,Same-day add-on,Desk,80+,,,,,5.6
+115,2026-08-06,Before,8,Return visit,Desk,18–39,,,,,4
+116,2026-08-06,Before,8,Same-day add-on,Desk,40–64,,,,,6.3
+117,2026-08-06,Before,8,Lab only,Desk,40–64,,,,,3.8
+118,2026-08-06,Before,9,Return visit,Desk,40–64,,,,,6.4
+119,2026-08-06,Before,9,Lab only,Desk,80+,,,,,5
+120,2026-08-06,Before,9,Lab only,Desk,65–79,,,,,8.7
+121,2026-08-06,Before,9,Return visit,Desk,40–64,,,,,4.6
+122,2026-08-06,Before,9,Return visit,Desk,40–64,,,,,6.5
+123,2026-08-06,Before,10,Lab only,Desk,65–79,,,,,7
+124,2026-08-06,Before,10,Return visit,Desk,40–64,,,,,2.7
+125,2026-08-06,Before,10,Return visit,Desk,65–79,,,,,7.4
+126,2026-08-06,Before,10,Lab only,Desk,18–39,,,,,6
+127,2026-08-06,Before,10,Same-day add-on,Desk,40–64,,,,,4.9
+128,2026-08-06,Before,10,Return visit,Desk,18–39,,,,,3.5
+129,2026-08-06,Before,10,New patient,Desk,80+,,,,,4.2
+130,2026-08-06,Before,10,Return visit,Desk,65–79,,,,,5.1
+131,2026-08-06,Before,10,Same-day add-on,Desk,80+,,,,,6.2
+132,2026-08-06,Before,10,Return visit,Desk,80+,,,,,3.9
+133,2026-08-06,Before,11,Return visit,Desk,80+,,,,,4.8
+134,2026-08-06,Before,11,Same-day add-on,Desk,80+,,,,,4
+135,2026-08-06,Before,11,Return visit,Desk,80+,,,,,5.6
+136,2026-08-06,Before,11,Return visit,Desk,40–64,,,,,3.5
+137,2026-08-06,Before,11,Same-day add-on,Desk,40–64,,,,,2.8
+138,2026-08-06,Before,11,Same-day add-on,Desk,40–64,,,,,4.4
+139,2026-08-06,Before,12,New patient,Desk,80+,,,,,2.1
+140,2026-08-06,Before,12,Return visit,Desk,18–39,,,,,4.9
+141,2026-08-06,Before,13,New patient,Desk,18–39,,,,,3.7
+142,2026-08-06,Before,13,Lab only,Desk,65–79,,,,,4.3
+143,2026-08-06,Before,13,Same-day add-on,Desk,40–64,,,,,3.8
+144,2026-08-06,Before,14,Lab only,Desk,80+,,,,,5
+145,2026-08-06,Before,14,Same-day add-on,Desk,65–79,,,,,3.5
+146,2026-08-06,Before,14,Lab only,Desk,40–64,,,,,6.3
+147,2026-08-06,Before,14,Return visit,Desk,80+,,,,,5.3
+148,2026-08-06,Before,14,Same-day add-on,Desk,65–79,,,,,5.7
+149,2026-08-06,Before,14,Return visit,Desk,80+,,,,,3.4
+150,2026-08-06,Before,14,Return visit,Desk,40–64,,,,,6.1
+151,2026-08-06,Before,14,New patient,Desk,80+,,,,,4
+152,2026-08-06,Before,15,Return visit,Desk,65–79,,,,,3.3
+153,2026-08-06,Before,15,Return visit,Desk,40–64,,,,,3.6
+154,2026-08-06,Before,15,Same-day add-on,Desk,80+,,,,,4.3
+155,2026-08-06,Before,15,Same-day add-on,Desk,40–64,,,,,2.3
+156,2026-08-06,Before,15,Return visit,Desk,40–64,,,,,3.5
+157,2026-08-07,Before,8,Same-day add-on,Desk,65–79,,,,,5
+158,2026-08-07,Before,8,New patient,Desk,40–64,,,,,5.3
+159,2026-08-07,Before,8,Return visit,Desk,65–79,,,,,6.1
+160,2026-08-07,Before,8,New patient,Desk,40–64,,,,,2.4
+161,2026-08-07,Before,8,Same-day add-on,Desk,80+,,,,,6.5
+162,2026-08-07,Before,8,Same-day add-on,Desk,65–79,,,,,6.8
+163,2026-08-07,Before,9,Same-day add-on,Desk,18–39,,,,,4.4
+164,2026-08-07,Before,9,Return visit,Desk,40–64,,,,,6.5
+165,2026-08-07,Before,9,Lab only,Desk,80+,,,,,8.3
+166,2026-08-07,Before,9,Return visit,Desk,40–64,,,,,7.1
+167,2026-08-07,Before,9,Return visit,Desk,65–79,,,,,5.9
+168,2026-08-07,Before,9,Same-day add-on,Desk,65–79,,,,,3.1
+169,2026-08-07,Before,9,Return visit,Desk,40–64,,,,,6.6
+170,2026-08-07,Before,9,New patient,Desk,65–79,,,,,6.9
+171,2026-08-07,Before,10,Return visit,Desk,40–64,,,,,5.5
+172,2026-08-07,Before,10,Return visit,Desk,65–79,,,,,4.9
+173,2026-08-07,Before,10,Return visit,Desk,80+,,,,,4.6
+174,2026-08-07,Before,10,Return visit,Desk,40–64,,,,,7
+175,2026-08-07,Before,10,Same-day add-on,Desk,80+,,,,,4.8
+176,2026-08-07,Before,10,Return visit,Desk,65–79,,,,,5.3
+177,2026-08-07,Before,10,Return visit,Desk,18–39,,,,,5.5
+178,2026-08-07,Before,10,Return visit,Desk,65–79,,,,,3.9
+179,2026-08-07,Before,10,Return visit,Desk,40–64,,,,,7.8
+180,2026-08-07,Before,11,New patient,Desk,40–64,,,,,3.5
+181,2026-08-07,Before,11,Lab only,Desk,65–79,,,,,4
+182,2026-08-07,Before,11,Return visit,Desk,18–39,,,,,3.1
+183,2026-08-07,Before,12,Return visit,Desk,18–39,,,,,5.2
+184,2026-08-07,Before,13,Lab only,Desk,80+,,,,,3.9
+185,2026-08-07,Before,13,New patient,Desk,65–79,,,,,3.4
+186,2026-08-07,Before,13,Return visit,Desk,65–79,,,,,3.9
+187,2026-08-07,Before,13,Same-day add-on,Desk,40–64,,,,,2.9
+188,2026-08-07,Before,13,Return visit,Desk,40–64,,,,,3.1
+189,2026-08-07,Before,13,Same-day add-on,Desk,80+,,,,,5.5
+190,2026-08-07,Before,13,Return visit,Desk,65–79,,,,,2.9
+191,2026-08-07,Before,14,New patient,Desk,40–64,,,,,4.2
+192,2026-08-07,Before,14,Return visit,Desk,65–79,,,,,4.2
+193,2026-08-07,Before,14,Lab only,Desk,65–79,,,,,7.3
+194,2026-08-07,Before,14,Same-day add-on,Desk,40–64,,,,,5.1
+195,2026-08-07,Before,15,New patient,Desk,18–39,,,,,2.6
+196,2026-08-07,Before,15,Lab only,Desk,65–79,,,,,2.8
+197,2026-08-07,Before,15,New patient,Desk,80+,,,,,3.2
+198,2026-08-07,Before,16,Return visit,Desk,40–64,,,,,3.7
+199,2026-08-07,Before,16,Lab only,Desk,40–64,,,,,1.4
+200,2026-08-07,Before,16,Lab only,Desk,40–64,,,,,2.3
+201,2026-08-07,Before,16,Lab only,Desk,40–64,,,,,3.8
+202,2026-08-07,Before,16,New patient,Desk,80+,,,,,5.2
+203,2026-08-07,Before,16,Same-day add-on,Desk,18–39,,,,,4.5
+204,2026-08-07,Before,16,Lab only,Desk,40–64,,,,,2.9
+205,2026-08-10,Before,8,Lab only,Desk,18–39,,,,,7.5
+206,2026-08-10,Before,8,Return visit,Desk,40–64,,,,,4
+207,2026-08-10,Before,8,Return visit,Desk,80+,,,,,3.4
+208,2026-08-10,Before,8,Return visit,Desk,40–64,,,,,4.8
+209,2026-08-10,Before,8,Same-day add-on,Desk,40–64,,,,,3.2
+210,2026-08-10,Before,8,Return visit,Desk,80+,,,,,4.7
+211,2026-08-10,Before,8,New patient,Desk,40–64,,,,,5
+212,2026-08-10,Before,9,Same-day add-on,Desk,18–39,,,,,10.9
+213,2026-08-10,Before,9,Return visit,Desk,40–64,,,,,4.3
+214,2026-08-10,Before,9,Lab only,Desk,40–64,,,,,3.1
+215,2026-08-10,Before,9,Return visit,Desk,65–79,,,,,5.1
+216,2026-08-10,Before,9,Lab only,Desk,80+,,,,,4.5
+217,2026-08-10,Before,9,Lab only,Desk,18–39,,,,,7.6
+218,2026-08-10,Before,9,Same-day add-on,Desk,18–39,,,,,3.3
+219,2026-08-10,Before,9,Lab only,Desk,40–64,,,,,7.4
+220,2026-08-10,Before,9,Return visit,Desk,40–64,,,,,7.5
+221,2026-08-10,Before,10,Return visit,Desk,40–64,,,,,3.1
+222,2026-08-10,Before,10,Lab only,Desk,40–64,,,,,3.8
+223,2026-08-10,Before,10,New patient,Desk,80+,,,,,7
+224,2026-08-10,Before,11,Lab only,Desk,80+,,,,,5.7
+225,2026-08-10,Before,11,Return visit,Desk,80+,,,,,3.5
+226,2026-08-10,Before,11,Same-day add-on,Desk,65–79,,,,,5.1
+227,2026-08-10,Before,11,Lab only,Desk,80+,,,,,6.7
+228,2026-08-10,Before,11,Return visit,Desk,40–64,,,,,4
+229,2026-08-10,Before,11,Same-day add-on,Desk,80+,,,,,5.2
+230,2026-08-10,Before,11,Return visit,Desk,80+,,,,,3.6
+231,2026-08-10,Before,11,New patient,Desk,80+,,,,,2.4
+232,2026-08-10,Before,11,Return visit,Desk,65–79,,,,,4.3
+233,2026-08-10,Before,12,Lab only,Desk,65–79,,,,,2.4
+234,2026-08-10,Before,12,New patient,Desk,18–39,,,,,3.8
+235,2026-08-10,Before,12,Return visit,Desk,65–79,,,,,3.2
+236,2026-08-10,Before,12,Return visit,Desk,65–79,,,,,2.4
+237,2026-08-10,Before,13,Return visit,Desk,18–39,,,,,3.1
+238,2026-08-10,Before,13,Return visit,Desk,65–79,,,,,3.5
+239,2026-08-10,Before,13,Lab only,Desk,80+,,,,,5.5
+240,2026-08-10,Before,13,Return visit,Desk,40–64,,,,,3
+241,2026-08-10,Before,13,Return visit,Desk,65–79,,,,,3.9
+242,2026-08-10,Before,13,Same-day add-on,Desk,40–64,,,,,3
+243,2026-08-10,Before,14,Same-day add-on,Desk,40–64,,,,,8.2
+244,2026-08-10,Before,14,Return visit,Desk,80+,,,,,4
+245,2026-08-10,Before,14,Lab only,Desk,40–64,,,,,3.3
+246,2026-08-10,Before,14,Same-day add-on,Desk,65–79,,,,,5.1
+247,2026-08-10,Before,15,Return visit,Desk,65–79,,,,,3.3
+248,2026-08-10,Before,15,Lab only,Desk,40–64,,,,,7.3
+249,2026-08-10,Before,15,Same-day add-on,Desk,80+,,,,,3.4
+250,2026-08-10,Before,15,Return visit,Desk,18–39,,,,,3.5
+251,2026-08-10,Before,15,Return visit,Desk,18–39,,,,,3.2
+252,2026-08-10,Before,16,New patient,Desk,65–79,,,,,4.1
+253,2026-08-10,Before,16,Same-day add-on,Desk,40–64,,,,,2.3
+254,2026-08-10,Before,16,Return visit,Desk,40–64,,,,,6.2
+255,2026-08-11,Before,8,Return visit,Desk,65–79,,,,,3.1
+256,2026-08-11,Before,8,Return visit,Desk,65–79,,,,,6.2
+257,2026-08-11,Before,8,Lab only,Desk,65–79,,,,,8
+258,2026-08-11,Before,8,New patient,Desk,40–64,,,,,4.2
+259,2026-08-11,Before,8,Lab only,Desk,80+,,,,,3.4
+260,2026-08-11,Before,8,Return visit,Desk,65–79,,,,,4.5
+261,2026-08-11,Before,8,New patient,Desk,40–64,,,,,4.6
+262,2026-08-11,Before,8,New patient,Desk,40–64,,,,,4.6
+263,2026-08-11,Before,9,Lab only,Desk,65–79,,,,,7.7
+264,2026-08-11,Before,9,New patient,Desk,40–64,,,,,3.5
+265,2026-08-11,Before,9,Return visit,Desk,80+,,,,,4.6
+266,2026-08-11,Before,9,Return visit,Desk,65–79,,,,,6.3
+267,2026-08-11,Before,9,Same-day add-on,Desk,80+,,,,,9.7
+268,2026-08-11,Before,9,Return visit,Desk,18–39,,,,,4.5
+269,2026-08-11,Before,10,Same-day add-on,Desk,65–79,,,,,2.9
+270,2026-08-11,Before,10,Return visit,Desk,40–64,,,,,3.6
+271,2026-08-11,Before,10,New patient,Desk,18–39,,,,,3.5
+272,2026-08-11,Before,10,Return visit,Desk,80+,,,,,3.1
+273,2026-08-11,Before,10,Same-day add-on,Desk,65–79,,,,,4.4
+274,2026-08-11,Before,10,New patient,Desk,18–39,,,,,4.7
+275,2026-08-11,Before,10,Same-day add-on,Desk,40–64,,,,,2.9
+276,2026-08-11,Before,10,Return visit,Desk,80+,,,,,4.7
+277,2026-08-11,Before,10,Return visit,Desk,40–64,,,,,7.9
+278,2026-08-11,Before,11,Return visit,Desk,40–64,,,,,6.1
+279,2026-08-11,Before,11,Return visit,Desk,65–79,,,,,8
+280,2026-08-11,Before,11,Return visit,Desk,40–64,,,,,5.2
+281,2026-08-11,Before,11,Same-day add-on,Desk,40–64,,,,,3.4
+282,2026-08-11,Before,11,Lab only,Desk,65–79,,,,,5.3
+283,2026-08-11,Before,11,Same-day add-on,Desk,18–39,,,,,3.2
+284,2026-08-11,Before,11,Lab only,Desk,80+,,,,,3.8
+285,2026-08-11,Before,12,Return visit,Desk,65–79,,,,,2.9
+286,2026-08-11,Before,12,New patient,Desk,40–64,,,,,3.5
+287,2026-08-11,Before,12,Return visit,Desk,18–39,,,,,2.1
+288,2026-08-11,Before,12,Lab only,Desk,65–79,,,,,1.8
+289,2026-08-11,Before,12,Same-day add-on,Desk,65–79,,,,,7.8
+290,2026-08-11,Before,12,Lab only,Desk,40–64,,,,,3.4
+291,2026-08-11,Before,13,New patient,Desk,80+,,,,,4.7
+292,2026-08-11,Before,13,Lab only,Desk,65–79,,,,,4.2
+293,2026-08-11,Before,13,Return visit,Desk,40–64,,,,,4.9
+294,2026-08-11,Before,14,Same-day add-on,Desk,40–64,,,,,3.6
+295,2026-08-11,Before,14,Lab only,Desk,65–79,,,,,3.3
+296,2026-08-11,Before,14,Return visit,Desk,65–79,,,,,2.2
+297,2026-08-11,Before,14,New patient,Desk,65–79,,,,,4.3
+298,2026-08-11,Before,14,Return visit,Desk,65–79,,,,,2.7
+299,2026-08-11,Before,14,Same-day add-on,Desk,80+,,,,,5.6
+300,2026-08-11,Before,14,Lab only,Desk,65–79,,,,,3.7
+301,2026-08-11,Before,15,Return visit,Desk,40–64,,,,,3
+302,2026-08-11,Before,15,Return visit,Desk,18–39,,,,,3.3
+303,2026-08-11,Before,15,Lab only,Desk,80+,,,,,2.7
+304,2026-08-11,Before,15,Return visit,Desk,80+,,,,,5.1
+305,2026-08-11,Before,16,New patient,Desk,40–64,,,,,2.3
+306,2026-08-11,Before,16,Return visit,Desk,65–79,,,,,6.1
+307,2026-08-11,Before,16,Lab only,Desk,80+,,,,,3.6
+308,2026-08-11,Before,16,New patient,Desk,80+,,,,,2.5
+309,2026-08-11,Before,16,Lab only,Desk,40–64,,,,,5.4
+310,2026-08-12,Before,8,New patient,Desk,65–79,,,,,7.9
+311,2026-08-12,Before,8,Return visit,Desk,18–39,,,,,3.4
+312,2026-08-12,Before,8,Return visit,Desk,80+,,,,,8.6
+313,2026-08-12,Before,8,Return visit,Desk,65–79,,,,,5.7
+314,2026-08-12,Before,8,Return visit,Desk,40–64,,,,,6.3
+315,2026-08-12,Before,8,Lab only,Desk,80+,,,,,5.3
+316,2026-08-12,Before,9,New patient,Desk,40–64,,,,,6.3
+317,2026-08-12,Before,9,Return visit,Desk,80+,,,,,2.6
+318,2026-08-12,Before,9,Return visit,Desk,40–64,,,,,5.8
+319,2026-08-12,Before,9,Lab only,Desk,40–64,,,,,2
+320,2026-08-12,Before,9,Return visit,Desk,65–79,,,,,5.3
+321,2026-08-12,Before,9,New patient,Desk,40–64,,,,,7.1
+322,2026-08-12,Before,9,Return visit,Desk,80+,,,,,3.1
+323,2026-08-12,Before,10,Same-day add-on,Desk,65–79,,,,,6.4
+324,2026-08-12,Before,10,Return visit,Desk,40–64,,,,,4.2
+325,2026-08-12,Before,10,Lab only,Desk,65–79,,,,,2.6
+326,2026-08-12,Before,10,Lab only,Desk,65–79,,,,,3.1
+327,2026-08-12,Before,10,Return visit,Desk,18–39,,,,,3.6
+328,2026-08-12,Before,10,Return visit,Desk,80+,,,,,2.7
+329,2026-08-12,Before,10,New patient,Desk,18–39,,,,,5.8
+330,2026-08-12,Before,10,New patient,Desk,18–39,,,,,3.5
+331,2026-08-12,Before,10,Lab only,Desk,65–79,,,,,5.6
+332,2026-08-12,Before,11,New patient,Desk,80+,,,,,6.4
+333,2026-08-12,Before,11,Lab only,Desk,40–64,,,,,3.4
+334,2026-08-12,Before,11,Return visit,Desk,80+,,,,,4.5
+335,2026-08-12,Before,11,Return visit,Desk,65–79,,,,,2.3
+336,2026-08-12,Before,11,Return visit,Desk,65–79,,,,,2.6
+337,2026-08-12,Before,11,Lab only,Desk,18–39,,,,,4
+338,2026-08-12,Before,12,Lab only,Desk,65–79,,,,,3.3
+339,2026-08-12,Before,12,Return visit,Desk,80+,,,,,3.7
+340,2026-08-12,Before,12,Return visit,Desk,65–79,,,,,3.7
+341,2026-08-12,Before,12,Return visit,Desk,65–79,,,,,4.2
+342,2026-08-12,Before,13,Return visit,Desk,65–79,,,,,6.1
+343,2026-08-12,Before,13,Same-day add-on,Desk,18–39,,,,,6.3
+344,2026-08-12,Before,13,Same-day add-on,Desk,40–64,,,,,5.8
+345,2026-08-12,Before,13,Return visit,Desk,65–79,,,,,3.8
+346,2026-08-12,Before,13,Lab only,Desk,40–64,,,,,6.2
+347,2026-08-12,Before,13,Same-day add-on,Desk,65–79,,,,,4.1
+348,2026-08-12,Before,14,Same-day add-on,Desk,40–64,,,,,5.5
+349,2026-08-12,Before,14,Return visit,Desk,40–64,,,,,3.5
+350,2026-08-12,Before,14,Lab only,Desk,65–79,,,,,3.2
+351,2026-08-12,Before,14,Return visit,Desk,80+,,,,,2.9
+352,2026-08-12,Before,14,Return visit,Desk,18–39,,,,,7
+353,2026-08-12,Before,14,Lab only,Desk,18–39,,,,,3.7
+354,2026-08-12,Before,14,Return visit,Desk,65–79,,,,,4
+355,2026-08-12,Before,15,Return visit,Desk,18–39,,,,,2.8
+356,2026-08-12,Before,15,New patient,Desk,40–64,,,,,3.5
+357,2026-08-12,Before,15,Lab only,Desk,40–64,,,,,3.1
+358,2026-08-12,Before,15,Lab only,Desk,40–64,,,,,3.5
+359,2026-08-12,Before,15,Same-day add-on,Desk,40–64,,,,,3.2
+360,2026-08-12,Before,15,Return visit,Desk,18–39,,,,,4.5
+361,2026-08-12,Before,15,Lab only,Desk,40–64,,,,,4.8
+362,2026-08-12,Before,15,Same-day add-on,Desk,40–64,,,,,2.5
+363,2026-08-12,Before,15,Lab only,Desk,65–79,,,,,2.6
+364,2026-08-12,Before,15,Return visit,Desk,40–64,,,,,3
+365,2026-08-12,Before,15,Same-day add-on,Desk,65–79,,,,,3.4
+366,2026-08-12,Before,15,Return visit,Desk,40–64,,,,,3.7
+367,2026-08-13,Before,8,Return visit,Desk,65–79,,,,,7.7
+368,2026-08-13,Before,8,Return visit,Desk,65–79,,,,,4.5
+369,2026-08-13,Before,9,Same-day add-on,Desk,40–64,,,,,10.8
+370,2026-08-13,Before,9,New patient,Desk,40–64,,,,,5.1
+371,2026-08-13,Before,9,Same-day add-on,Desk,18–39,,,,,4
+372,2026-08-13,Before,9,Return visit,Desk,65–79,,,,,2.1
+373,2026-08-13,Before,10,Return visit,Desk,80+,,,,,5.9
+374,2026-08-13,Before,10,Return visit,Desk,65–79,,,,,2.6
+375,2026-08-13,Before,10,Same-day add-on,Desk,40–64,,,,,3.7
+376,2026-08-13,Before,10,Return visit,Desk,65–79,,,,,5.3
+377,2026-08-13,Before,11,Same-day add-on,Desk,80+,,,,,7.3
+378,2026-08-13,Before,11,Same-day add-on,Desk,18–39,,,,,5
+379,2026-08-13,Before,11,Lab only,Desk,65–79,,,,,3.9
+380,2026-08-13,Before,11,Lab only,Desk,40–64,,,,,5.3
+381,2026-08-13,Before,11,New patient,Desk,65–79,,,,,6.2
+382,2026-08-13,Before,11,Return visit,Desk,80+,,,,,3.7
+383,2026-08-13,Before,12,Return visit,Desk,65–79,,,,,3.3
+384,2026-08-13,Before,12,Return visit,Desk,40–64,,,,,2.3
+385,2026-08-13,Before,12,Return visit,Desk,40–64,,,,,5.6
+386,2026-08-13,Before,12,Same-day add-on,Desk,18–39,,,,,4
+387,2026-08-13,Before,12,Return visit,Desk,40–64,,,,,4.3
+388,2026-08-13,Before,13,Same-day add-on,Desk,40–64,,,,,3.1
+389,2026-08-13,Before,13,New patient,Desk,40–64,,,,,1.7
+390,2026-08-13,Before,13,Lab only,Desk,18–39,,,,,2.7
+391,2026-08-13,Before,13,Return visit,Desk,18–39,,,,,3
+392,2026-08-13,Before,13,Return visit,Desk,65–79,,,,,3.4
+393,2026-08-13,Before,13,Return visit,Desk,65–79,,,,,3.5
+394,2026-08-13,Before,14,Return visit,Desk,18–39,,,,,7.3
+395,2026-08-13,Before,14,Return visit,Desk,65–79,,,,,5.1
+396,2026-08-13,Before,15,Return visit,Desk,40–64,,,,,1.8
+397,2026-08-13,Before,15,Lab only,Desk,40–64,,,,,6.2
+398,2026-08-13,Before,15,Same-day add-on,Desk,40–64,,,,,5.2
+399,2026-08-13,Before,15,Return visit,Desk,40–64,,,,,3.5
+400,2026-08-13,Before,15,New patient,Desk,18–39,,,,,6.9
+401,2026-08-13,Before,15,New patient,Desk,65–79,,,,,5.3
+402,2026-08-13,Before,15,Return visit,Desk,65–79,,,,,4.2
+403,2026-08-13,Before,15,Return visit,Desk,80+,,,,,3.4
+404,2026-08-13,Before,15,Same-day add-on,Desk,80+,,,,,4.3
+405,2026-08-13,Before,15,New patient,Desk,80+,,,,,3.8
+406,2026-08-13,Before,15,New patient,Desk,65–79,,,,,6
+407,2026-08-13,Before,15,Return visit,Desk,65–79,,,,,5.3
+408,2026-08-13,Before,15,Lab only,Desk,40–64,,,,,4.7
+409,2026-08-13,Before,16,Return visit,Desk,18–39,,,,,2.7
+410,2026-08-13,Before,16,Return visit,Desk,40–64,,,,,2.2
+411,2026-08-13,Before,16,Return visit,Desk,40–64,,,,,1.5
+412,2026-08-13,Before,16,Return visit,Desk,80+,,,,,5.2
+413,2026-08-14,Before,8,Return visit,Desk,80+,,,,,4.9
+414,2026-08-14,Before,8,Return visit,Desk,40–64,,,,,3.6
+415,2026-08-14,Before,8,Return visit,Desk,80+,,,,,6
+416,2026-08-14,Before,8,New patient,Desk,80+,,,,,6.7
+417,2026-08-14,Before,8,New patient,Desk,65–79,,,,,3.9
+418,2026-08-14,Before,9,Return visit,Desk,80+,,,,,7
+419,2026-08-14,Before,9,Return visit,Desk,65–79,,,,,6.8
+420,2026-08-14,Before,9,Return visit,Desk,65–79,,,,,4.9
+421,2026-08-14,Before,9,Lab only,Desk,18–39,,,,,3.7
+422,2026-08-14,Before,9,Return visit,Desk,40–64,,,,,9
+423,2026-08-14,Before,9,Return visit,Desk,80+,,,,,4.5
+424,2026-08-14,Before,9,Return visit,Desk,40–64,,,,,5.6
+425,2026-08-14,Before,9,Return visit,Desk,18–39,,,,,7.6
+426,2026-08-14,Before,10,Return visit,Desk,65–79,,,,,6.4
+427,2026-08-14,Before,10,Lab only,Desk,65–79,,,,,3
+428,2026-08-14,Before,10,New patient,Desk,65–79,,,,,3.8
+429,2026-08-14,Before,10,Return visit,Desk,80+,,,,,3.9
+430,2026-08-14,Before,10,Same-day add-on,Desk,18–39,,,,,4.3
+431,2026-08-14,Before,10,Return visit,Desk,18–39,,,,,3.9
+432,2026-08-14,Before,10,Return visit,Desk,40–64,,,,,7.8
+433,2026-08-14,Before,10,Same-day add-on,Desk,18–39,,,,,7.4
+434,2026-08-14,Before,10,Lab only,Desk,65–79,,,,,4.7
+435,2026-08-14,Before,10,Lab only,Desk,80+,,,,,4.4
+436,2026-08-14,Before,11,Same-day add-on,Desk,40–64,,,,,6
+437,2026-08-14,Before,11,Return visit,Desk,40–64,,,,,3.3
+438,2026-08-14,Before,11,Return visit,Desk,18–39,,,,,1.5
+439,2026-08-14,Before,11,Same-day add-on,Desk,65–79,,,,,2.5
+440,2026-08-14,Before,11,Return visit,Desk,65–79,,,,,2.2
+441,2026-08-14,Before,11,Same-day add-on,Desk,40–64,,,,,3.7
+442,2026-08-14,Before,11,Lab only,Desk,40–64,,,,,3.9
+443,2026-08-14,Before,11,Same-day add-on,Desk,40–64,,,,,7.4
+444,2026-08-14,Before,12,Return visit,Desk,40–64,,,,,3.2
+445,2026-08-14,Before,12,Lab only,Desk,80+,,,,,3.5
+446,2026-08-14,Before,12,Return visit,Desk,40–64,,,,,3.2
+447,2026-08-14,Before,13,Return visit,Desk,65–79,,,,,3
+448,2026-08-14,Before,13,Return visit,Desk,65–79,,,,,4.8
+449,2026-08-14,Before,13,Lab only,Desk,18–39,,,,,4.4
+450,2026-08-14,Before,13,New patient,Desk,40–64,,,,,5.6
+451,2026-08-14,Before,13,Lab only,Desk,65–79,,,,,4.8
+452,2026-08-14,Before,13,New patient,Desk,40–64,,,,,2.7
+453,2026-08-14,Before,13,Return visit,Desk,40–64,,,,,3.2
+454,2026-08-14,Before,14,Lab only,Desk,65–79,,,,,8.2
+455,2026-08-14,Before,14,Lab only,Desk,40–64,,,,,3.1
+456,2026-08-14,Before,14,Same-day add-on,Desk,65–79,,,,,5.1
+457,2026-08-14,Before,14,Return visit,Desk,40–64,,,,,5.6
+458,2026-08-14,Before,14,Same-day add-on,Desk,65–79,,,,,5.5
+459,2026-08-14,Before,15,Lab only,Desk,40–64,,,,,2.9
+460,2026-08-14,Before,15,Same-day add-on,Desk,18–39,,,,,4.5
+461,2026-08-14,Before,15,Lab only,Desk,40–64,,,,,4.4
+462,2026-08-14,Before,16,New patient,Desk,65–79,,,,,3.3
+463,2026-08-14,Before,16,Return visit,Desk,40–64,,,,,3.2
+464,2026-08-14,Before,16,Return visit,Desk,80+,,,,,4.8
+465,2026-08-14,Before,16,Lab only,Desk,65–79,,,,,2.8
+466,2026-08-17,Before,8,New patient,Desk,80+,,,,,3.3
+467,2026-08-17,Before,8,Lab only,Desk,80+,,,,,5.7
+468,2026-08-17,Before,8,New patient,Desk,40–64,,,,,3.6
+469,2026-08-17,Before,8,Return visit,Desk,40–64,,,,,4
+470,2026-08-17,Before,9,New patient,Desk,65–79,,,,,6.3
+471,2026-08-17,Before,9,Lab only,Desk,65–79,,,,,4.2
+472,2026-08-17,Before,9,New patient,Desk,80+,,,,,4.3
+473,2026-08-17,Before,9,Return visit,Desk,18–39,,,,,4.5
+474,2026-08-17,Before,9,Lab only,Desk,40–64,,,,,2.9
+475,2026-08-17,Before,9,Same-day add-on,Desk,80+,,,,,8
+476,2026-08-17,Before,9,Lab only,Desk,18–39,,,,,6.2
+477,2026-08-17,Before,9,Return visit,Desk,80+,,,,,7.8
+478,2026-08-17,Before,9,New patient,Desk,65–79,,,,,6.5
+479,2026-08-17,Before,9,Same-day add-on,Desk,65–79,,,,,7.8
+480,2026-08-17,Before,10,New patient,Desk,65–79,,,,,9.3
+481,2026-08-17,Before,10,Return visit,Desk,40–64,,,,,6
+482,2026-08-17,Before,10,Return visit,Desk,65–79,,,,,5.9
+483,2026-08-17,Before,10,Return visit,Desk,40–64,,,,,6.2
+484,2026-08-17,Before,10,Return visit,Desk,40–64,,,,,5.3
+485,2026-08-17,Before,10,New patient,Desk,80+,,,,,7.2
+486,2026-08-17,Before,10,Return visit,Desk,40–64,,,,,7
+487,2026-08-17,Before,10,Return visit,Desk,40–64,,,,,3.8
+488,2026-08-17,Before,10,Return visit,Desk,18–39,,,,,3.1
+489,2026-08-17,Before,11,New patient,Desk,80+,,,,,3.2
+490,2026-08-17,Before,11,Lab only,Desk,80+,,,,,6.8
+491,2026-08-17,Before,11,New patient,Desk,40–64,,,,,5.3
+492,2026-08-17,Before,11,Lab only,Desk,18–39,,,,,3.4
+493,2026-08-17,Before,11,Lab only,Desk,40–64,,,,,2.8
+494,2026-08-17,Before,12,Return visit,Desk,18–39,,,,,3.1
+495,2026-08-17,Before,12,Same-day add-on,Desk,40–64,,,,,2.3
+496,2026-08-17,Before,13,Lab only,Desk,40–64,,,,,5.4
+497,2026-08-17,Before,13,Same-day add-on,Desk,18–39,,,,,4.1
+498,2026-08-17,Before,13,Same-day add-on,Desk,18–39,,,,,4
+499,2026-08-17,Before,13,Same-day add-on,Desk,80+,,,,,5.4
+500,2026-08-17,Before,13,Return visit,Desk,18–39,,,,,2.5
+501,2026-08-17,Before,13,Lab only,Desk,80+,,,,,3.4
+502,2026-08-17,Before,14,Return visit,Desk,40–64,,,,,5.3
+503,2026-08-17,Before,14,Lab only,Desk,80+,,,,,4.5
+504,2026-08-17,Before,14,New patient,Desk,65–79,,,,,5.4
+505,2026-08-17,Before,14,Lab only,Desk,40–64,,,,,5.8
+506,2026-08-17,Before,14,Return visit,Desk,80+,,,,,2.8
+507,2026-08-17,Before,15,Same-day add-on,Desk,18–39,,,,,4.5
+508,2026-08-17,Before,15,Return visit,Desk,40–64,,,,,3.5
+509,2026-08-17,Before,15,Return visit,Desk,40–64,,,,,3.7
+510,2026-08-17,Before,15,Lab only,Desk,40–64,,,,,7.8
+511,2026-08-17,Before,16,Lab only,Desk,65–79,,,,,3.3
+512,2026-08-18,Before,8,Return visit,Desk,40–64,,,,,3.3
+513,2026-08-18,Before,8,Lab only,Desk,65–79,,,,,5.6
+514,2026-08-18,Before,8,Lab only,Desk,80+,,,,,4.8
+515,2026-08-18,Before,9,Lab only,Desk,80+,,,,,9.2
+516,2026-08-18,Before,9,Return visit,Desk,40–64,,,,,6.9
+517,2026-08-18,Before,9,Return visit,Desk,65–79,,,,,3.3
+518,2026-08-18,Before,9,Return visit,Desk,18–39,,,,,7.1
+519,2026-08-18,Before,9,Same-day add-on,Desk,80+,,,,,4.4
+520,2026-08-18,Before,9,Lab only,Desk,40–64,,,,,2.4
+521,2026-08-18,Before,9,Same-day add-on,Desk,18–39,,,,,3.3
+522,2026-08-18,Before,9,Return visit,Desk,65–79,,,,,5.4
+523,2026-08-18,Before,9,Return visit,Desk,80+,,,,,4
+524,2026-08-18,Before,9,Lab only,Desk,80+,,,,,3.8
+525,2026-08-18,Before,9,Lab only,Desk,40–64,,,,,5.2
+526,2026-08-18,Before,9,Lab only,Desk,65–79,,,,,5.1
+527,2026-08-18,Before,10,Same-day add-on,Desk,65–79,,,,,3.8
+528,2026-08-18,Before,10,Return visit,Desk,18–39,,,,,3.7
+529,2026-08-18,Before,10,Lab only,Desk,80+,,,,,5.6
+530,2026-08-18,Before,10,Same-day add-on,Desk,80+,,,,,3.5
+531,2026-08-18,Before,10,Lab only,Desk,65–79,,,,,4.5
+532,2026-08-18,Before,10,Return visit,Desk,65–79,,,,,5.5
+533,2026-08-18,Before,10,Return visit,Desk,80+,,,,,4.4
+534,2026-08-18,Before,11,Lab only,Desk,80+,,,,,8
+535,2026-08-18,Before,11,Return visit,Desk,40–64,,,,,5.9
+536,2026-08-18,Before,11,Lab only,Desk,40–64,,,,,7.1
+537,2026-08-18,Before,11,New patient,Desk,65–79,,,,,5.8
+538,2026-08-18,Before,11,Return visit,Desk,80+,,,,,3.9
+539,2026-08-18,Before,11,Lab only,Desk,80+,,,,,5.7
+540,2026-08-18,Before,11,Same-day add-on,Desk,40–64,,,,,5.3
+541,2026-08-18,Before,11,Return visit,Desk,80+,,,,,3.4
+542,2026-08-18,Before,11,Return visit,Desk,80+,,,,,4.1
+543,2026-08-18,Before,12,Return visit,Desk,40–64,,,,,4
+544,2026-08-18,Before,12,Lab only,Desk,65–79,,,,,4.3
+545,2026-08-18,Before,13,Lab only,Desk,65–79,,,,,3.3
+546,2026-08-18,Before,13,Lab only,Desk,65–79,,,,,3.9
+547,2026-08-18,Before,13,Return visit,Desk,40–64,,,,,7.3
+548,2026-08-18,Before,13,Same-day add-on,Desk,80+,,,,,1.9
+549,2026-08-18,Before,13,Return visit,Desk,40–64,,,,,4.2
+550,2026-08-18,Before,13,Return visit,Desk,80+,,,,,4.2
+551,2026-08-18,Before,13,Return visit,Desk,65–79,,,,,3.8
+552,2026-08-18,Before,13,Return visit,Desk,80+,,,,,4.9
+553,2026-08-18,Before,14,Return visit,Desk,65–79,,,,,5.1
+554,2026-08-18,Before,14,Return visit,Desk,65–79,,,,,5.7
+555,2026-08-18,Before,14,Return visit,Desk,80+,,,,,3.7
+556,2026-08-18,Before,14,Lab only,Desk,80+,,,,,5.7
+557,2026-08-18,Before,14,Return visit,Desk,65–79,,,,,3.8
+558,2026-08-18,Before,14,Lab only,Desk,18–39,,,,,4.9
+559,2026-08-18,Before,14,Lab only,Desk,18–39,,,,,3.6
+560,2026-08-18,Before,15,Same-day add-on,Desk,40–64,,,,,3
+561,2026-08-18,Before,15,Return visit,Desk,40–64,,,,,10.5
+562,2026-08-18,Before,15,Return visit,Desk,18–39,,,,,3.3
+563,2026-08-18,Before,15,Return visit,Desk,80+,,,,,4.5
+564,2026-08-18,Before,16,New patient,Desk,18–39,,,,,3.1
+565,2026-08-18,Before,16,Lab only,Desk,80+,,,,,3.8
+566,2026-08-18,Before,16,Lab only,Desk,65–79,,,,,3.4
+567,2026-08-19,Before,8,Return visit,Desk,80+,,,,,2.1
+568,2026-08-19,Before,8,New patient,Desk,40–64,,,,,7.7
+569,2026-08-19,Before,8,Return visit,Desk,40–64,,,,,6.1
+570,2026-08-19,Before,8,Return visit,Desk,40–64,,,,,7.8
+571,2026-08-19,Before,8,New patient,Desk,40–64,,,,,4.5
+572,2026-08-19,Before,8,New patient,Desk,80+,,,,,2
+573,2026-08-19,Before,9,Same-day add-on,Desk,80+,,,,,2.9
+574,2026-08-19,Before,9,Lab only,Desk,18–39,,,,,4.2
+575,2026-08-19,Before,9,Return visit,Desk,80+,,,,,3.6
+576,2026-08-19,Before,9,Lab only,Desk,18–39,,,,,4.8
+577,2026-08-19,Before,9,Lab only,Desk,40–64,,,,,3.4
+578,2026-08-19,Before,9,Same-day add-on,Desk,40–64,,,,,4.4
+579,2026-08-19,Before,9,Return visit,Desk,80+,,,,,4.6
+580,2026-08-19,Before,10,New patient,Desk,65–79,,,,,3.4
+581,2026-08-19,Before,10,Return visit,Desk,40–64,,,,,10
+582,2026-08-19,Before,10,New patient,Desk,18–39,,,,,5.2
+583,2026-08-19,Before,10,Lab only,Desk,40–64,,,,,3.4
+584,2026-08-19,Before,10,Same-day add-on,Desk,80+,,,,,5.7
+585,2026-08-19,Before,10,Same-day add-on,Desk,40–64,,,,,5.9
+586,2026-08-19,Before,10,Lab only,Desk,40–64,,,,,5.7
+587,2026-08-19,Before,10,Same-day add-on,Desk,80+,,,,,4.3
+588,2026-08-19,Before,11,Return visit,Desk,65–79,,,,,2.2
+589,2026-08-19,Before,11,Lab only,Desk,65–79,,,,,6.4
+590,2026-08-19,Before,11,New patient,Desk,18–39,,,,,4.6
+591,2026-08-19,Before,12,Return visit,Desk,40–64,,,,,4
+592,2026-08-19,Before,12,Return visit,Desk,65–79,,,,,4.2
+593,2026-08-19,Before,12,Lab only,Desk,80+,,,,,2.2
+594,2026-08-19,Before,12,New patient,Desk,40–64,,,,,3.8
+595,2026-08-19,Before,12,Lab only,Desk,40–64,,,,,3.1
+596,2026-08-19,Before,13,Return visit,Desk,65–79,,,,,5.9
+597,2026-08-19,Before,13,Return visit,Desk,80+,,,,,3.5
+598,2026-08-19,Before,13,Return visit,Desk,65–79,,,,,5
+599,2026-08-19,Before,13,Return visit,Desk,65–79,,,,,4
+600,2026-08-19,Before,13,New patient,Desk,40–64,,,,,3.4
+601,2026-08-19,Before,14,Lab only,Desk,65–79,,,,,8
+602,2026-08-19,Before,14,Return visit,Desk,40–64,,,,,3.5
+603,2026-08-19,Before,14,Return visit,Desk,80+,,,,,5.1
+604,2026-08-19,Before,14,New patient,Desk,65–79,,,,,5.1
+605,2026-08-19,Before,14,Same-day add-on,Desk,18–39,,,,,3.6
+606,2026-08-19,Before,14,Return visit,Desk,18–39,,,,,3.2
+607,2026-08-19,Before,14,New patient,Desk,18–39,,,,,3.4
+608,2026-08-19,Before,14,Same-day add-on,Desk,40–64,,,,,6.1
+609,2026-08-19,Before,14,Return visit,Desk,18–39,,,,,4.1
+610,2026-08-19,Before,15,Return visit,Desk,65–79,,,,,4.2
+611,2026-08-19,Before,15,Same-day add-on,Desk,40–64,,,,,2.7
+612,2026-08-19,Before,15,New patient,Desk,40–64,,,,,2.8
+613,2026-08-19,Before,15,Return visit,Desk,65–79,,,,,4.3
+614,2026-08-19,Before,15,Return visit,Desk,80+,,,,,1.7
+615,2026-08-19,Before,15,Lab only,Desk,40–64,,,,,5.6
+616,2026-08-19,Before,15,Lab only,Desk,40–64,,,,,4.7
+617,2026-08-19,Before,16,Return visit,Desk,80+,,,,,3.5
+618,2026-08-19,Before,16,New patient,Desk,65–79,,,,,2.5
+619,2026-08-19,Before,16,Return visit,Desk,80+,,,,,5.5
+620,2026-08-20,Before,8,Lab only,Desk,65–79,,,,,7.5
+621,2026-08-20,Before,8,Same-day add-on,Desk,18–39,,,,,4
+622,2026-08-20,Before,8,Return visit,Desk,65–79,,,,,7.9
+623,2026-08-20,Before,8,Return visit,Desk,65–79,,,,,6.5
+624,2026-08-20,Before,8,Lab only,Desk,65–79,,,,,2.8
+625,2026-08-20,Before,8,Return visit,Desk,65–79,,,,,7.9
+626,2026-08-20,Before,8,Lab only,Desk,40–64,,,,,5.6
+627,2026-08-20,Before,9,Lab only,Desk,40–64,,,,,3.5
+628,2026-08-20,Before,9,Lab only,Desk,80+,,,,,3.5
+629,2026-08-20,Before,9,Return visit,Desk,65–79,,,,,4.8
+630,2026-08-20,Before,9,Same-day add-on,Desk,40–64,,,,,6
+631,2026-08-20,Before,9,New patient,Desk,65–79,,,,,6.2
+632,2026-08-20,Before,9,Same-day add-on,Desk,40–64,,,,,4.4
+633,2026-08-20,Before,9,Return visit,Desk,18–39,,,,,5
+634,2026-08-20,Before,9,Return visit,Desk,18–39,,,,,6.8
+635,2026-08-20,Before,10,Return visit,Desk,18–39,,,,,2.6
+636,2026-08-20,Before,10,Lab only,Desk,18–39,,,,,5.6
+637,2026-08-20,Before,10,Return visit,Desk,18–39,,,,,3.7
+638,2026-08-20,Before,10,Lab only,Desk,80+,,,,,5.6
+639,2026-08-20,Before,10,Return visit,Desk,65–79,,,,,3.6
+640,2026-08-20,Before,10,New patient,Desk,80+,,,,,6.3
+641,2026-08-20,Before,10,Same-day add-on,Desk,18–39,,,,,4.6
+642,2026-08-20,Before,10,Return visit,Desk,18–39,,,,,3.6
+643,2026-08-20,Before,11,Lab only,Desk,65–79,,,,,1.8
+644,2026-08-20,Before,11,New patient,Desk,65–79,,,,,5.5
+645,2026-08-20,Before,11,Return visit,Desk,40–64,,,,,2.6
+646,2026-08-20,Before,11,Return visit,Desk,65–79,,,,,3
+647,2026-08-20,Before,11,New patient,Desk,80+,,,,,8.1
+648,2026-08-20,Before,11,Return visit,Desk,40–64,,,,,6.5
+649,2026-08-20,Before,12,Return visit,Desk,40–64,,,,,2.6
+650,2026-08-20,Before,12,Return visit,Desk,40–64,,,,,5.7
+651,2026-08-20,Before,12,Return visit,Desk,65–79,,,,,2.4
+652,2026-08-20,Before,13,New patient,Desk,80+,,,,,2.8
+653,2026-08-20,Before,13,Lab only,Desk,80+,,,,,5.5
+654,2026-08-20,Before,13,Return visit,Desk,18–39,,,,,2.5
+655,2026-08-20,Before,13,Return visit,Desk,40–64,,,,,2.6
+656,2026-08-20,Before,13,Lab only,Desk,40–64,,,,,3.8
+657,2026-08-20,Before,14,Return visit,Desk,80+,,,,,3.8
+658,2026-08-20,Before,14,Return visit,Desk,40–64,,,,,4.2
+659,2026-08-20,Before,14,Return visit,Desk,65–79,,,,,5.9
+660,2026-08-20,Before,14,Lab only,Desk,40–64,,,,,5.5
+661,2026-08-20,Before,14,New patient,Desk,80+,,,,,4.3
+662,2026-08-20,Before,14,New patient,Desk,80+,,,,,2.9
+663,2026-08-20,Before,14,Return visit,Desk,65–79,,,,,3.4
+664,2026-08-20,Before,15,Same-day add-on,Desk,40–64,,,,,5
+665,2026-08-20,Before,15,New patient,Desk,18–39,,,,,2.7
+666,2026-08-20,Before,15,Return visit,Desk,40–64,,,,,5
+667,2026-08-20,Before,15,Lab only,Desk,65–79,,,,,4.8
+668,2026-08-20,Before,15,Lab only,Desk,65–79,,,,,2.7
+669,2026-08-20,Before,16,Lab only,Desk,80+,,,,,6.3
+670,2026-08-20,Before,16,Return visit,Desk,18–39,,,,,2.8
+671,2026-08-20,Before,16,New patient,Desk,40–64,,,,,2.9
+672,2026-08-20,Before,16,Return visit,Desk,65–79,,,,,5.4
+673,2026-08-21,Before,8,New patient,Desk,40–64,,,,,2.2
+674,2026-08-21,Before,8,Lab only,Desk,40–64,,,,,5.7
+675,2026-08-21,Before,8,Same-day add-on,Desk,40–64,,,,,5.2
+676,2026-08-21,Before,8,Return visit,Desk,65–79,,,,,4
+677,2026-08-21,Before,8,Return visit,Desk,40–64,,,,,8
+678,2026-08-21,Before,9,Return visit,Desk,40–64,,,,,4
+679,2026-08-21,Before,9,Return visit,Desk,40–64,,,,,5.1
+680,2026-08-21,Before,9,Return visit,Desk,40–64,,,,,7
+681,2026-08-21,Before,9,Return visit,Desk,18–39,,,,,6
+682,2026-08-21,Before,9,Return visit,Desk,18–39,,,,,3.2
+683,2026-08-21,Before,9,Lab only,Desk,65–79,,,,,5.3
+684,2026-08-21,Before,9,Lab only,Desk,80+,,,,,6.6
+685,2026-08-21,Before,9,Lab only,Desk,40–64,,,,,4.8
+686,2026-08-21,Before,9,Lab only,Desk,40–64,,,,,5.1
+687,2026-08-21,Before,9,Return visit,Desk,65–79,,,,,3.9
+688,2026-08-21,Before,9,Return visit,Desk,40–64,,,,,5.2
+689,2026-08-21,Before,9,Return visit,Desk,65–79,,,,,7
+690,2026-08-21,Before,10,Lab only,Desk,18–39,,,,,5
+691,2026-08-21,Before,10,Same-day add-on,Desk,18–39,,,,,9.7
+692,2026-08-21,Before,10,Same-day add-on,Desk,40–64,,,,,4.3
+693,2026-08-21,Before,10,New patient,Desk,80+,,,,,4.8
+694,2026-08-21,Before,10,Return visit,Desk,40–64,,,,,10.6
+695,2026-08-21,Before,11,Same-day add-on,Desk,65–79,,,,,6
+696,2026-08-21,Before,11,Lab only,Desk,80+,,,,,7.3
+697,2026-08-21,Before,11,New patient,Desk,65–79,,,,,5.5
+698,2026-08-21,Before,11,Same-day add-on,Desk,40–64,,,,,3.4
+699,2026-08-21,Before,11,Lab only,Desk,18–39,,,,,6.1
+700,2026-08-21,Before,12,Same-day add-on,Desk,18–39,,,,,2.1
+701,2026-08-21,Before,12,Return visit,Desk,65–79,,,,,2.9
+702,2026-08-21,Before,12,Lab only,Desk,80+,,,,,2.7
+703,2026-08-21,Before,12,Return visit,Desk,65–79,,,,,3
+704,2026-08-21,Before,12,New patient,Desk,65–79,,,,,6.5
+705,2026-08-21,Before,13,Same-day add-on,Desk,18–39,,,,,5.9
+706,2026-08-21,Before,14,Return visit,Desk,65–79,,,,,4.8
+707,2026-08-21,Before,14,Return visit,Desk,40–64,,,,,7.1
+708,2026-08-21,Before,14,Return visit,Desk,65–79,,,,,5.4
+709,2026-08-21,Before,14,Lab only,Desk,65–79,,,,,4
+710,2026-08-21,Before,15,Return visit,Desk,40–64,,,,,4
+711,2026-08-21,Before,15,New patient,Desk,18–39,,,,,8.4
+712,2026-08-21,Before,15,Lab only,Desk,18–39,,,,,2.9
+713,2026-08-21,Before,15,Same-day add-on,Desk,80+,,,,,1.8
+714,2026-08-21,Before,15,Return visit,Desk,65–79,,,,,3.7
+715,2026-08-21,Before,15,Return visit,Desk,65–79,,,,,3.9
+716,2026-08-21,Before,15,Lab only,Desk,18–39,,,,,3.2
+717,2026-08-21,Before,15,Return visit,Desk,40–64,,,,,2.1
+718,2026-08-21,Before,15,New patient,Desk,80+,,,,,4.8
+719,2026-08-21,Before,16,Return visit,Desk,40–64,,,,,2.2
+720,2026-08-21,Before,16,Lab only,Desk,80+,,,,,2.5
+721,2026-08-21,Before,16,Same-day add-on,Desk,80+,,,,,3.3
+722,2026-08-24,Before,8,Return visit,Desk,18–39,,,,,3.7
+723,2026-08-24,Before,8,Return visit,Desk,40–64,,,,,4.7
+724,2026-08-24,Before,8,Return visit,Desk,65–79,,,,,3.6
+725,2026-08-24,Before,8,Same-day add-on,Desk,80+,,,,,7
+726,2026-08-24,Before,8,Lab only,Desk,18–39,,,,,4
+727,2026-08-24,Before,9,Lab only,Desk,80+,,,,,5.7
+728,2026-08-24,Before,9,Return visit,Desk,65–79,,,,,4.2
+729,2026-08-24,Before,9,New patient,Desk,65–79,,,,,5.6
+730,2026-08-24,Before,9,Same-day add-on,Desk,18–39,,,,,2.8
+731,2026-08-24,Before,9,Return visit,Desk,40–64,,,,,5.4
+732,2026-08-24,Before,9,Return visit,Desk,65–79,,,,,6.3
+733,2026-08-24,Before,9,Lab only,Desk,40–64,,,,,3.3
+734,2026-08-24,Before,9,New patient,Desk,80+,,,,,7.2
+735,2026-08-24,Before,9,Lab only,Desk,18–39,,,,,5.9
+736,2026-08-24,Before,9,Return visit,Desk,65–79,,,,,5.4
+737,2026-08-24,Before,9,Return visit,Desk,80+,,,,,3.3
+738,2026-08-24,Before,10,Lab only,Desk,80+,,,,,3.7
+739,2026-08-24,Before,10,Lab only,Desk,18–39,,,,,5.4
+740,2026-08-24,Before,10,Lab only,Desk,80+,,,,,4.2
+741,2026-08-24,Before,10,Same-day add-on,Desk,18–39,,,,,6.2
+742,2026-08-24,Before,10,Return visit,Desk,40–64,,,,,4.6
+743,2026-08-24,Before,10,Lab only,Desk,80+,,,,,6.3
+744,2026-08-24,Before,11,Return visit,Desk,18–39,,,,,2.6
+745,2026-08-24,Before,11,Return visit,Desk,40–64,,,,,4.6
+746,2026-08-24,Before,11,Lab only,Desk,65–79,,,,,6.2
+747,2026-08-24,Before,11,Return visit,Desk,80+,,,,,3
+748,2026-08-24,Before,11,Lab only,Desk,40–64,,,,,2.3
+749,2026-08-24,Before,11,Lab only,Desk,40–64,,,,,10.6
+750,2026-08-24,Before,12,Same-day add-on,Desk,18–39,,,,,2.8
+751,2026-08-24,Before,12,Return visit,Desk,40–64,,,,,2.7
+752,2026-08-24,Before,12,Return visit,Desk,65–79,,,,,6.1
+753,2026-08-24,Before,12,New patient,Desk,40–64,,,,,2.4
+754,2026-08-24,Before,12,New patient,Desk,40–64,,,,,1.6
+755,2026-08-24,Before,13,Lab only,Desk,40–64,,,,,3.3
+756,2026-08-24,Before,13,Return visit,Desk,65–79,,,,,4
+757,2026-08-24,Before,13,Same-day add-on,Desk,18–39,,,,,3.3
+758,2026-08-24,Before,13,Return visit,Desk,40–64,,,,,4.3
+759,2026-08-24,Before,13,Return visit,Desk,65–79,,,,,3.6
+760,2026-08-24,Before,13,Return visit,Desk,40–64,,,,,2.6
+761,2026-08-24,Before,14,New patient,Desk,18–39,,,,,2.8
+762,2026-08-24,Before,14,New patient,Desk,65–79,,,,,6.7
+763,2026-08-24,Before,14,Lab only,Desk,40–64,,,,,5.1
+764,2026-08-24,Before,14,Return visit,Desk,65–79,,,,,6.7
+765,2026-08-24,Before,14,Return visit,Desk,40–64,,,,,5.4
+766,2026-08-24,Before,15,Lab only,Desk,40–64,,,,,4
+767,2026-08-24,Before,15,New patient,Desk,80+,,,,,2.9
+768,2026-08-24,Before,15,Lab only,Desk,40–64,,,,,2.5
+769,2026-08-24,Before,15,Lab only,Desk,80+,,,,,4.3
+770,2026-08-24,Before,15,Lab only,Desk,65–79,,,,,4.9
+771,2026-08-24,Before,15,New patient,Desk,80+,,,,,2.9
+772,2026-08-24,Before,15,New patient,Desk,80+,,,,,5
+773,2026-08-24,Before,15,New patient,Desk,65–79,,,,,2.7
+774,2026-08-24,Before,16,Return visit,Desk,65–79,,,,,3
+775,2026-08-24,Before,16,Return visit,Desk,18–39,,,,,2.6
+776,2026-08-24,Before,16,Return visit,Desk,65–79,,,,,4.6
+777,2026-08-24,Before,16,Return visit,Desk,65–79,,,,,3.4
+778,2026-08-24,Before,16,Return visit,Desk,18–39,,,,,7
+779,2026-08-25,Before,8,Lab only,Desk,65–79,,,,,5.1
+780,2026-08-25,Before,8,Return visit,Desk,65–79,,,,,6.3
+781,2026-08-25,Before,8,Same-day add-on,Desk,18–39,,,,,7.1
+782,2026-08-25,Before,8,Same-day add-on,Desk,80+,,,,,4.4
+783,2026-08-25,Before,8,Lab only,Desk,18–39,,,,,4
+784,2026-08-25,Before,9,Lab only,Desk,80+,,,,,4.8
+785,2026-08-25,Before,9,Lab only,Desk,65–79,,,,,5.7
+786,2026-08-25,Before,9,Lab only,Desk,18–39,,,,,5.1
+787,2026-08-25,Before,9,Lab only,Desk,80+,,,,,6.1
+788,2026-08-25,Before,9,Return visit,Desk,40–64,,,,,4
+789,2026-08-25,Before,9,Lab only,Desk,18–39,,,,,4.3
+790,2026-08-25,Before,9,New patient,Desk,65–79,,,,,4.7
+791,2026-08-25,Before,9,Lab only,Desk,80+,,,,,3.5
+792,2026-08-25,Before,9,Lab only,Desk,65–79,,,,,4.8
+793,2026-08-25,Before,9,Return visit,Desk,40–64,,,,,4.4
+794,2026-08-25,Before,10,Return visit,Desk,80+,,,,,5.5
+795,2026-08-25,Before,10,Lab only,Desk,18–39,,,,,4.8
+796,2026-08-25,Before,10,Return visit,Desk,65–79,,,,,3.2
+797,2026-08-25,Before,10,Return visit,Desk,65–79,,,,,5.4
+798,2026-08-25,Before,10,Return visit,Desk,80+,,,,,4.1
+799,2026-08-25,Before,10,Return visit,Desk,80+,,,,,6.7
+800,2026-08-25,Before,10,Lab only,Desk,40–64,,,,,7
+801,2026-08-25,Before,10,Return visit,Desk,18–39,,,,,5.4
+802,2026-08-25,Before,11,Same-day add-on,Desk,40–64,,,,,3.2
+803,2026-08-25,Before,11,Lab only,Desk,40–64,,,,,3.1
+804,2026-08-25,Before,11,Return visit,Desk,18–39,,,,,4.3
+805,2026-08-25,Before,11,Return visit,Desk,18–39,,,,,5.7
+806,2026-08-25,Before,11,Return visit,Desk,80+,,,,,3.7
+807,2026-08-25,Before,11,Lab only,Desk,40–64,,,,,3.3
+808,2026-08-25,Before,11,Lab only,Desk,18–39,,,,,4.3
+809,2026-08-25,Before,12,Return visit,Desk,65–79,,,,,4
+810,2026-08-25,Before,12,Same-day add-on,Desk,65–79,,,,,4
+811,2026-08-25,Before,12,Return visit,Desk,18–39,,,,,4.5
+812,2026-08-25,Before,13,Return visit,Desk,18–39,,,,,2.8
+813,2026-08-25,Before,13,Same-day add-on,Desk,40–64,,,,,2.2
+814,2026-08-25,Before,14,Return visit,Desk,80+,,,,,4.6
+815,2026-08-25,Before,14,Return visit,Desk,40–64,,,,,3.3
+816,2026-08-25,Before,14,Return visit,Desk,40–64,,,,,4.1
+817,2026-08-25,Before,14,Same-day add-on,Desk,40–64,,,,,2.6
+818,2026-08-25,Before,14,Return visit,Desk,80+,,,,,4.6
+819,2026-08-25,Before,14,Same-day add-on,Desk,40–64,,,,,4.8
+820,2026-08-25,Before,14,Return visit,Desk,65–79,,,,,4
+821,2026-08-25,Before,14,Same-day add-on,Desk,40–64,,,,,5.6
+822,2026-08-25,Before,14,Same-day add-on,Desk,18–39,,,,,4.2
+823,2026-08-25,Before,14,Return visit,Desk,18–39,,,,,4.6
+824,2026-08-25,Before,15,Return visit,Desk,65–79,,,,,2.5
+825,2026-08-25,Before,15,Lab only,Desk,80+,,,,,2.2
+826,2026-08-25,Before,15,Lab only,Desk,40–64,,,,,3.7
+827,2026-08-25,Before,15,Return visit,Desk,80+,,,,,3
+828,2026-08-25,Before,16,Return visit,Desk,40–64,,,,,3.4
+829,2026-08-25,Before,16,Lab only,Desk,80+,,,,,6.6
+830,2026-08-25,Before,16,New patient,Desk,40–64,,,,,2.7
+831,2026-08-26,Before,8,Return visit,Desk,65–79,,,,,4.9
+832,2026-08-26,Before,8,Same-day add-on,Desk,80+,,,,,2.6
+833,2026-08-26,Before,8,Return visit,Desk,65–79,,,,,3.7
+834,2026-08-26,Before,8,Return visit,Desk,40–64,,,,,6
+835,2026-08-26,Before,8,Lab only,Desk,18–39,,,,,4.9
+836,2026-08-26,Before,8,Same-day add-on,Desk,18–39,,,,,3.8
+837,2026-08-26,Before,8,New patient,Desk,65–79,,,,,5.1
+838,2026-08-26,Before,8,Return visit,Desk,65–79,,,,,4
+839,2026-08-26,Before,9,New patient,Desk,80+,,,,,4.8
+840,2026-08-26,Before,9,Same-day add-on,Desk,80+,,,,,5.7
+841,2026-08-26,Before,9,Same-day add-on,Desk,40–64,,,,,7.1
+842,2026-08-26,Before,9,Same-day add-on,Desk,40–64,,,,,4.4
+843,2026-08-26,Before,9,Same-day add-on,Desk,80+,,,,,7.4
+844,2026-08-26,Before,9,Return visit,Desk,65–79,,,,,4.8
+845,2026-08-26,Before,9,Return visit,Desk,65–79,,,,,5.3
+846,2026-08-26,Before,9,Same-day add-on,Desk,40–64,,,,,6.6
+847,2026-08-26,Before,9,Return visit,Desk,40–64,,,,,8.9
+848,2026-08-26,Before,9,Return visit,Desk,65–79,,,,,5.3
+849,2026-08-26,Before,10,Return visit,Desk,40–64,,,,,3.9
+850,2026-08-26,Before,10,Lab only,Desk,80+,,,,,2.5
+851,2026-08-26,Before,10,Lab only,Desk,18–39,,,,,3.9
+852,2026-08-26,Before,10,Same-day add-on,Desk,65–79,,,,,3.2
+853,2026-08-26,Before,10,Return visit,Desk,65–79,,,,,4.4
+854,2026-08-26,Before,11,Return visit,Desk,80+,,,,,4
+855,2026-08-26,Before,11,Return visit,Desk,80+,,,,,4.4
+856,2026-08-26,Before,11,Lab only,Desk,40–64,,,,,3.6
+857,2026-08-26,Before,11,New patient,Desk,40–64,,,,,3.8
+858,2026-08-26,Before,11,Return visit,Desk,65–79,,,,,3.2
+859,2026-08-26,Before,11,Same-day add-on,Desk,18–39,,,,,4.2
+860,2026-08-26,Before,11,New patient,Desk,80+,,,,,3.4
+861,2026-08-26,Before,12,Return visit,Desk,65–79,,,,,5.1
+862,2026-08-26,Before,12,Same-day add-on,Desk,65–79,,,,,5.7
+863,2026-08-26,Before,12,Same-day add-on,Desk,18–39,,,,,4.1
+864,2026-08-26,Before,13,Return visit,Desk,40–64,,,,,5
+865,2026-08-26,Before,13,Return visit,Desk,65–79,,,,,5.3
+866,2026-08-26,Before,13,Lab only,Desk,18–39,,,,,7.6
+867,2026-08-26,Before,13,Return visit,Desk,18–39,,,,,2.1
+868,2026-08-26,Before,13,Same-day add-on,Desk,80+,,,,,7.4
+869,2026-08-26,Before,14,Return visit,Desk,18–39,,,,,2.8
+870,2026-08-26,Before,14,Lab only,Desk,65–79,,,,,3.8
+871,2026-08-26,Before,14,Lab only,Desk,40–64,,,,,7.8
+872,2026-08-26,Before,14,Lab only,Desk,18–39,,,,,4.3
+873,2026-08-26,Before,14,Return visit,Desk,18–39,,,,,4.2
+874,2026-08-26,Before,14,Return visit,Desk,80+,,,,,3.4
+875,2026-08-26,Before,14,Return visit,Desk,40–64,,,,,7.1
+876,2026-08-26,Before,14,Return visit,Desk,65–79,,,,,2.2
+877,2026-08-26,Before,15,Return visit,Desk,18–39,,,,,5.5
+878,2026-08-26,Before,15,Lab only,Desk,40–64,,,,,3.1
+879,2026-08-26,Before,15,Return visit,Desk,40–64,,,,,3.1
+880,2026-08-26,Before,15,Same-day add-on,Desk,80+,,,,,6.8
+881,2026-08-26,Before,16,Lab only,Desk,65–79,,,,,2.9
+882,2026-08-26,Before,16,Lab only,Desk,40–64,,,,,6.9
+883,2026-08-27,Before,8,Return visit,Desk,65–79,,,,,4.5
+884,2026-08-27,Before,8,Return visit,Desk,80+,,,,,3.4
+885,2026-08-27,Before,8,Same-day add-on,Desk,80+,,,,,11.4
+886,2026-08-27,Before,8,New patient,Desk,80+,,,,,3.2
+887,2026-08-27,Before,9,Return visit,Desk,65–79,,,,,2.6
+888,2026-08-27,Before,9,Return visit,Desk,80+,,,,,5
+889,2026-08-27,Before,9,Lab only,Desk,80+,,,,,6.3
+890,2026-08-27,Before,9,New patient,Desk,80+,,,,,2.9
+891,2026-08-27,Before,9,Lab only,Desk,80+,,,,,6.5
+892,2026-08-27,Before,9,Same-day add-on,Desk,65–79,,,,,4.6
+893,2026-08-27,Before,9,Return visit,Desk,65–79,,,,,5
+894,2026-08-27,Before,9,Same-day add-on,Desk,18–39,,,,,5.6
+895,2026-08-27,Before,10,New patient,Desk,80+,,,,,9.2
+896,2026-08-27,Before,10,Return visit,Desk,40–64,,,,,4.5
+897,2026-08-27,Before,10,Same-day add-on,Desk,80+,,,,,2.8
+898,2026-08-27,Before,10,Return visit,Desk,40–64,,,,,3.5
+899,2026-08-27,Before,10,New patient,Desk,40–64,,,,,4.9
+900,2026-08-27,Before,10,Return visit,Desk,40–64,,,,,3.4
+901,2026-08-27,Before,10,Same-day add-on,Desk,80+,,,,,4.9
+902,2026-08-27,Before,10,Return visit,Desk,80+,,,,,4.1
+903,2026-08-27,Before,10,Same-day add-on,Desk,65–79,,,,,4.8
+904,2026-08-27,Before,10,Same-day add-on,Desk,40–64,,,,,5.7
+905,2026-08-27,Before,11,Return visit,Desk,65–79,,,,,6.2
+906,2026-08-27,Before,11,Lab only,Desk,80+,,,,,3.8
+907,2026-08-27,Before,11,Same-day add-on,Desk,80+,,,,,3
+908,2026-08-27,Before,11,Return visit,Desk,40–64,,,,,6.1
+909,2026-08-27,Before,11,Same-day add-on,Desk,65–79,,,,,3.8
+910,2026-08-27,Before,11,Same-day add-on,Desk,65–79,,,,,5.3
+911,2026-08-27,Before,11,New patient,Desk,65–79,,,,,3.5
+912,2026-08-27,Before,11,Return visit,Desk,40–64,,,,,5.8
+913,2026-08-27,Before,12,Same-day add-on,Desk,80+,,,,,4.1
+914,2026-08-27,Before,12,New patient,Desk,80+,,,,,5.7
+915,2026-08-27,Before,12,Lab only,Desk,80+,,,,,2.1
+916,2026-08-27,Before,12,Return visit,Desk,18–39,,,,,1.9
+917,2026-08-27,Before,12,Return visit,Desk,18–39,,,,,2.4
+918,2026-08-27,Before,12,Lab only,Desk,40–64,,,,,3
+919,2026-08-27,Before,12,Return visit,Desk,80+,,,,,2.3
+920,2026-08-27,Before,12,Return visit,Desk,18–39,,,,,4.1
+921,2026-08-27,Before,12,Same-day add-on,Desk,80+,,,,,4.7
+922,2026-08-27,Before,12,Same-day add-on,Desk,80+,,,,,2.2
+923,2026-08-27,Before,13,Return visit,Desk,65–79,,,,,4.3
+924,2026-08-27,Before,13,Same-day add-on,Desk,65–79,,,,,3.3
+925,2026-08-27,Before,13,Lab only,Desk,18–39,,,,,4.8
+926,2026-08-27,Before,13,Lab only,Desk,80+,,,,,5.4
+927,2026-08-27,Before,14,Lab only,Desk,40–64,,,,,5.2
+928,2026-08-27,Before,14,Return visit,Desk,40–64,,,,,2.3
+929,2026-08-27,Before,14,New patient,Desk,80+,,,,,5.2
+930,2026-08-27,Before,15,New patient,Desk,65–79,,,,,5
+931,2026-08-27,Before,15,Lab only,Desk,65–79,,,,,6.3
+932,2026-08-27,Before,15,Return visit,Desk,65–79,,,,,6.6
+933,2026-08-27,Before,16,Return visit,Desk,80+,,,,,2.6
+934,2026-08-27,Before,16,Lab only,Desk,65–79,,,,,4.2
+935,2026-08-28,Before,8,Same-day add-on,Desk,65–79,,,,,7.3
+936,2026-08-28,Before,8,Lab only,Desk,40–64,,,,,3.8
+937,2026-08-28,Before,8,Return visit,Desk,65–79,,,,,4
+938,2026-08-28,Before,8,Lab only,Desk,65–79,,,,,5.6
+939,2026-08-28,Before,8,New patient,Desk,65–79,,,,,5.3
+940,2026-08-28,Before,8,Return visit,Desk,80+,,,,,4.2
+941,2026-08-28,Before,8,Lab only,Desk,18–39,,,,,4.9
+942,2026-08-28,Before,8,Lab only,Desk,40–64,,,,,5.6
+943,2026-08-28,Before,9,Same-day add-on,Desk,18–39,,,,,4.3
+944,2026-08-28,Before,9,New patient,Desk,65–79,,,,,3.3
+945,2026-08-28,Before,9,Return visit,Desk,65–79,,,,,3
+946,2026-08-28,Before,9,Lab only,Desk,18–39,,,,,7.9
+947,2026-08-28,Before,10,New patient,Desk,80+,,,,,4.8
+948,2026-08-28,Before,10,Same-day add-on,Desk,40–64,,,,,6.2
+949,2026-08-28,Before,10,Lab only,Desk,80+,,,,,3.3
+950,2026-08-28,Before,10,New patient,Desk,65–79,,,,,3
+951,2026-08-28,Before,10,Same-day add-on,Desk,80+,,,,,3.9
+952,2026-08-28,Before,10,Lab only,Desk,65–79,,,,,3
+953,2026-08-28,Before,10,Same-day add-on,Desk,65–79,,,,,6
+954,2026-08-28,Before,10,Return visit,Desk,40–64,,,,,5.4
+955,2026-08-28,Before,11,Same-day add-on,Desk,40–64,,,,,4.6
+956,2026-08-28,Before,11,Return visit,Desk,80+,,,,,5.1
+957,2026-08-28,Before,11,Return visit,Desk,65–79,,,,,2.7
+958,2026-08-28,Before,11,Return visit,Desk,18–39,,,,,6.8
+959,2026-08-28,Before,11,Return visit,Desk,65–79,,,,,3.6
+960,2026-08-28,Before,11,Return visit,Desk,40–64,,,,,3.5
+961,2026-08-28,Before,11,Same-day add-on,Desk,18–39,,,,,9.5
+962,2026-08-28,Before,12,Lab only,Desk,40–64,,,,,2.1
+963,2026-08-28,Before,12,Same-day add-on,Desk,40–64,,,,,4.3
+964,2026-08-28,Before,12,Return visit,Desk,40–64,,,,,2.3
+965,2026-08-28,Before,13,New patient,Desk,65–79,,,,,4
+966,2026-08-28,Before,13,Return visit,Desk,65–79,,,,,5.1
+967,2026-08-28,Before,13,Same-day add-on,Desk,40–64,,,,,3.3
+968,2026-08-28,Before,13,Return visit,Desk,65–79,,,,,5.9
+969,2026-08-28,Before,13,Same-day add-on,Desk,65–79,,,,,7.5
+970,2026-08-28,Before,13,Same-day add-on,Desk,40–64,,,,,4.2
+971,2026-08-28,Before,13,Lab only,Desk,18–39,,,,,4.6
+972,2026-08-28,Before,14,Lab only,Desk,40–64,,,,,6.8
+973,2026-08-28,Before,14,Return visit,Desk,65–79,,,,,4.7
+974,2026-08-28,Before,14,Lab only,Desk,80+,,,,,5.4
+975,2026-08-28,Before,14,Return visit,Desk,65–79,,,,,4.2
+976,2026-08-28,Before,14,Return visit,Desk,40–64,,,,,1.9
+977,2026-08-28,Before,14,Return visit,Desk,40–64,,,,,3.3
+978,2026-08-28,Before,14,Same-day add-on,Desk,40–64,,,,,3.5
+979,2026-08-28,Before,14,Lab only,Desk,80+,,,,,4
+980,2026-08-28,Before,15,New patient,Desk,80+,,,,,3.6
+981,2026-08-28,Before,15,Return visit,Desk,65–79,,,,,6.9
+982,2026-08-28,Before,15,Lab only,Desk,65–79,,,,,4.7
+983,2026-08-28,Before,15,Return visit,Desk,65–79,,,,,5.1
+984,2026-08-28,Before,16,New patient,Desk,18–39,,,,,2.5
+985,2026-08-28,Before,16,Same-day add-on,Desk,18–39,,,,,3.6
+986,2026-08-28,Before,16,Lab only,Desk,65–79,,,,,1.9
+987,2026-08-28,Before,16,Same-day add-on,Desk,65–79,,,,,3.7
+988,2026-08-28,Before,16,Lab only,Desk,40–64,,,,,1.6
+989,2026-08-28,Before,16,New patient,Desk,80+,,,,,5.4
+990,2026-08-28,Before,16,Return visit,Desk,40–64,,,,,2.4
+991,2026-08-28,Before,16,Return visit,Desk,80+,,,,,4.5
+992,2026-08-31,Before,8,Lab only,Desk,65–79,,,,,4.5
+993,2026-08-31,Before,8,Return visit,Desk,65–79,,,,,4.4
+994,2026-08-31,Before,8,Same-day add-on,Desk,65–79,,,,,1.9
+995,2026-08-31,Before,8,Return visit,Desk,40–64,,,,,6.5
+996,2026-08-31,Before,8,Same-day add-on,Desk,18–39,,,,,6.9
+997,2026-08-31,Before,8,Return visit,Desk,40–64,,,,,5.4
+998,2026-08-31,Before,9,Return visit,Desk,18–39,,,,,5.4
+999,2026-08-31,Before,9,Same-day add-on,Desk,40–64,,,,,3.4
+1000,2026-08-31,Before,9,Lab only,Desk,80+,,,,,5.6
+1001,2026-08-31,Before,9,Lab only,Desk,65–79,,,,,5.4
+1002,2026-08-31,Before,9,Return visit,Desk,80+,,,,,7.3
+1003,2026-08-31,Before,9,Same-day add-on,Desk,40–64,,,,,5.1
+1004,2026-08-31,Before,9,Lab only,Desk,80+,,,,,3.1
+1005,2026-08-31,Before,9,Same-day add-on,Desk,40–64,,,,,6
+1006,2026-08-31,Before,10,New patient,Desk,40–64,,,,,4
+1007,2026-08-31,Before,10,Return visit,Desk,65–79,,,,,6.1
+1008,2026-08-31,Before,10,Lab only,Desk,65–79,,,,,6
+1009,2026-08-31,Before,10,Same-day add-on,Desk,18–39,,,,,5.6
+1010,2026-08-31,Before,10,Return visit,Desk,65–79,,,,,6.5
+1011,2026-08-31,Before,10,Same-day add-on,Desk,65–79,,,,,5.2
+1012,2026-08-31,Before,11,Same-day add-on,Desk,40–64,,,,,5.5
+1013,2026-08-31,Before,11,Same-day add-on,Desk,18–39,,,,,5
+1014,2026-08-31,Before,11,Lab only,Desk,65–79,,,,,5.6
+1015,2026-08-31,Before,11,Return visit,Desk,40–64,,,,,5.7
+1016,2026-08-31,Before,11,Return visit,Desk,40–64,,,,,4.4
+1017,2026-08-31,Before,11,Return visit,Desk,65–79,,,,,4.5
+1018,2026-08-31,Before,12,Return visit,Desk,40–64,,,,,3.2
+1019,2026-08-31,Before,12,Return visit,Desk,65–79,,,,,2.5
+1020,2026-08-31,Before,12,Same-day add-on,Desk,40–64,,,,,5.4
+1021,2026-08-31,Before,12,Same-day add-on,Desk,65–79,,,,,2.4
+1022,2026-08-31,Before,12,Return visit,Desk,80+,,,,,3.2
+1023,2026-08-31,Before,13,New patient,Desk,65–79,,,,,3
+1024,2026-08-31,Before,13,New patient,Desk,40–64,,,,,1.3
+1025,2026-08-31,Before,13,Lab only,Desk,40–64,,,,,4.7
+1026,2026-08-31,Before,13,New patient,Desk,40–64,,,,,8.1
+1027,2026-08-31,Before,13,Lab only,Desk,18–39,,,,,3.3
+1028,2026-08-31,Before,13,Return visit,Desk,65–79,,,,,2.3
+1029,2026-08-31,Before,13,Lab only,Desk,65–79,,,,,4.6
+1030,2026-08-31,Before,13,New patient,Desk,40–64,,,,,3.9
+1031,2026-08-31,Before,13,Lab only,Desk,65–79,,,,,4.5
+1032,2026-08-31,Before,14,Return visit,Desk,65–79,,,,,3.3
+1033,2026-08-31,Before,14,Return visit,Desk,18–39,,,,,3.5
+1034,2026-08-31,Before,14,Return visit,Desk,65–79,,,,,4.9
+1035,2026-08-31,Before,14,Return visit,Desk,18–39,,,,,4.8
+1036,2026-08-31,Before,14,New patient,Desk,80+,,,,,2.4
+1037,2026-08-31,Before,14,Lab only,Desk,40–64,,,,,9.7
+1038,2026-08-31,Before,14,Lab only,Desk,40–64,,,,,2.3
+1039,2026-08-31,Before,14,Return visit,Desk,18–39,,,,,3.8
+1040,2026-08-31,Before,14,Lab only,Desk,40–64,,,,,5
+1041,2026-08-31,Before,14,Return visit,Desk,40–64,,,,,7.1
+1042,2026-08-31,Before,15,Lab only,Desk,80+,,,,,2.8
+1043,2026-08-31,Before,15,Lab only,Desk,65–79,,,,,6.2
+1044,2026-08-31,Before,15,New patient,Desk,80+,,,,,4
+1045,2026-08-31,Before,15,Lab only,Desk,65–79,,,,,3.6
+1046,2026-08-31,Before,16,Lab only,Desk,65–79,,,,,2.1
+1047,2026-08-31,Before,16,Return visit,Desk,18–39,,,,,5.6
+1048,2026-09-01,Before,8,Same-day add-on,Desk,80+,,,,,3.3
+1049,2026-09-01,Before,8,New patient,Desk,65–79,,,,,2.4
+1050,2026-09-01,Before,8,Same-day add-on,Desk,18–39,,,,,4.4
+1051,2026-09-01,Before,8,New patient,Desk,65–79,,,,,5.6
+1052,2026-09-01,Before,8,New patient,Desk,65–79,,,,,10.2
+1053,2026-09-01,Before,8,New patient,Desk,18–39,,,,,5.4
+1054,2026-09-01,Before,8,Return visit,Desk,65–79,,,,,7.1
+1055,2026-09-01,Before,8,Return visit,Desk,18–39,,,,,7.2
+1056,2026-09-01,Before,8,Lab only,Desk,40–64,,,,,4.8
+1057,2026-09-01,Before,8,Return visit,Desk,80+,,,,,4.6
+1058,2026-09-01,Before,9,Return visit,Desk,40–64,,,,,4.4
+1059,2026-09-01,Before,9,New patient,Desk,40–64,,,,,3.9
+1060,2026-09-01,Before,9,New patient,Desk,80+,,,,,6.2
+1061,2026-09-01,Before,9,Return visit,Desk,65–79,,,,,3.3
+1062,2026-09-01,Before,9,Same-day add-on,Desk,40–64,,,,,4.2
+1063,2026-09-01,Before,9,Return visit,Desk,18–39,,,,,3.9
+1064,2026-09-01,Before,9,Return visit,Desk,65–79,,,,,4.6
+1065,2026-09-01,Before,9,Lab only,Desk,65–79,,,,,6.4
+1066,2026-09-01,Before,9,New patient,Desk,80+,,,,,7
+1067,2026-09-01,Before,9,Lab only,Desk,40–64,,,,,3.8
+1068,2026-09-01,Before,9,Return visit,Desk,18–39,,,,,4.1
+1069,2026-09-01,Before,9,Return visit,Desk,65–79,,,,,3.2
+1070,2026-09-01,Before,10,Return visit,Desk,65–79,,,,,5.2
+1071,2026-09-01,Before,10,New patient,Desk,65–79,,,,,4.2
+1072,2026-09-01,Before,10,Return visit,Desk,80+,,,,,9.6
+1073,2026-09-01,Before,11,Same-day add-on,Desk,18–39,,,,,6.8
+1074,2026-09-01,Before,11,Return visit,Desk,65–79,,,,,2.7
+1075,2026-09-01,Before,11,New patient,Desk,40–64,,,,,4.3
+1076,2026-09-01,Before,11,Return visit,Desk,80+,,,,,6.4
+1077,2026-09-01,Before,11,Same-day add-on,Desk,40–64,,,,,5.5
+1078,2026-09-01,Before,12,Lab only,Desk,65–79,,,,,4
+1079,2026-09-01,Before,12,Lab only,Desk,65–79,,,,,4.1
+1080,2026-09-01,Before,12,Same-day add-on,Desk,18–39,,,,,3.6
+1081,2026-09-01,Before,12,New patient,Desk,40–64,,,,,3.2
+1082,2026-09-01,Before,13,Same-day add-on,Desk,40–64,,,,,2.8
+1083,2026-09-01,Before,13,Lab only,Desk,65–79,,,,,10.9
+1084,2026-09-01,Before,13,Return visit,Desk,40–64,,,,,2.9
+1085,2026-09-01,Before,14,Same-day add-on,Desk,40–64,,,,,4.3
+1086,2026-09-01,Before,14,Return visit,Desk,80+,,,,,5.1
+1087,2026-09-01,Before,14,Lab only,Desk,40–64,,,,,3.2
+1088,2026-09-01,Before,14,Same-day add-on,Desk,80+,,,,,2.9
+1089,2026-09-01,Before,14,Return visit,Desk,18–39,,,,,3.6
+1090,2026-09-01,Before,15,Lab only,Desk,18–39,,,,,5.7
+1091,2026-09-01,Before,15,Return visit,Desk,40–64,,,,,4.5
+1092,2026-09-01,Before,15,Return visit,Desk,40–64,,,,,4.6
+1093,2026-09-01,Before,15,Return visit,Desk,65–79,,,,,2.4
+1094,2026-09-01,Before,15,New patient,Desk,40–64,,,,,3.3
+1095,2026-09-01,Before,15,Lab only,Desk,40–64,,,,,4.2
+1096,2026-09-01,Before,15,Same-day add-on,Desk,18–39,,,,,5.5
+1097,2026-09-01,Before,15,Lab only,Desk,65–79,,,,,4.6
+1098,2026-09-01,Before,15,Lab only,Desk,18–39,,,,,2.7
+1099,2026-09-01,Before,15,Lab only,Desk,40–64,,,,,5.5
+1100,2026-09-01,Before,16,Return visit,Desk,80+,,,,,4.1
+1101,2026-09-01,Before,16,Return visit,Desk,65–79,,,,,3.3
+1102,2026-09-01,Before,16,Return visit,Desk,80+,,,,,2
+1103,2026-09-01,Before,16,Return visit,Desk,40–64,,,,,4.9
+1104,2026-09-02,Before,8,Same-day add-on,Desk,65–79,,,,,4.3
+1105,2026-09-02,Before,8,New patient,Desk,80+,,,,,5.3
+1106,2026-09-02,Before,8,Lab only,Desk,65–79,,,,,2.2
+1107,2026-09-02,Before,8,Return visit,Desk,65–79,,,,,5.2
+1108,2026-09-02,Before,8,Return visit,Desk,65–79,,,,,2.9
+1109,2026-09-02,Before,9,Same-day add-on,Desk,40–64,,,,,10.4
+1110,2026-09-02,Before,9,Return visit,Desk,18–39,,,,,8.4
+1111,2026-09-02,Before,9,Return visit,Desk,65–79,,,,,2.7
+1112,2026-09-02,Before,9,New patient,Desk,65–79,,,,,3.4
+1113,2026-09-02,Before,9,Lab only,Desk,40–64,,,,,3.2
+1114,2026-09-02,Before,9,Return visit,Desk,65–79,,,,,4.9
+1115,2026-09-02,Before,9,Return visit,Desk,80+,,,,,4.6
+1116,2026-09-02,Before,10,New patient,Desk,80+,,,,,2.8
+1117,2026-09-02,Before,10,Same-day add-on,Desk,80+,,,,,7.6
+1118,2026-09-02,Before,10,Same-day add-on,Desk,40–64,,,,,3.1
+1119,2026-09-02,Before,10,Same-day add-on,Desk,65–79,,,,,4.2
+1120,2026-09-02,Before,10,Return visit,Desk,80+,,,,,3.9
+1121,2026-09-02,Before,10,Same-day add-on,Desk,40–64,,,,,4.8
+1122,2026-09-02,Before,10,Return visit,Desk,65–79,,,,,6.1
+1123,2026-09-02,Before,10,Return visit,Desk,80+,,,,,5.8
+1124,2026-09-02,Before,10,Return visit,Desk,65–79,,,,,4
+1125,2026-09-02,Before,10,Lab only,Desk,18–39,,,,,2.6
+1126,2026-09-02,Before,10,Return visit,Desk,80+,,,,,2.1
+1127,2026-09-02,Before,10,Return visit,Desk,18–39,,,,,5.5
+1128,2026-09-02,Before,11,Same-day add-on,Desk,40–64,,,,,6.4
+1129,2026-09-02,Before,11,Return visit,Desk,80+,,,,,4
+1130,2026-09-02,Before,11,Lab only,Desk,40–64,,,,,3.8
+1131,2026-09-02,Before,11,Return visit,Desk,65–79,,,,,10
+1132,2026-09-02,Before,11,Same-day add-on,Desk,40–64,,,,,3.6
+1133,2026-09-02,Before,11,Return visit,Desk,40–64,,,,,4.1
+1134,2026-09-02,Before,11,Return visit,Desk,65–79,,,,,1.7
+1135,2026-09-02,Before,11,Return visit,Desk,80+,,,,,3.7
+1136,2026-09-02,Before,12,Lab only,Desk,80+,,,,,3.9
+1137,2026-09-02,Before,12,Return visit,Desk,40–64,,,,,3.1
+1138,2026-09-02,Before,12,Lab only,Desk,40–64,,,,,5.7
+1139,2026-09-02,Before,12,Lab only,Desk,40–64,,,,,6.5
+1140,2026-09-02,Before,12,New patient,Desk,65–79,,,,,7.4
+1141,2026-09-02,Before,12,Same-day add-on,Desk,80+,,,,,1.8
+1142,2026-09-02,Before,12,Same-day add-on,Desk,80+,,,,,2.4
+1143,2026-09-02,Before,13,New patient,Desk,65–79,,,,,4.8
+1144,2026-09-02,Before,13,Lab only,Desk,80+,,,,,2.4
+1145,2026-09-02,Before,13,Lab only,Desk,40–64,,,,,3.4
+1146,2026-09-02,Before,13,Return visit,Desk,65–79,,,,,5.5
+1147,2026-09-02,Before,14,Return visit,Desk,65–79,,,,,3.7
+1148,2026-09-02,Before,14,Return visit,Desk,40–64,,,,,4.6
+1149,2026-09-02,Before,14,Same-day add-on,Desk,65–79,,,,,3.1
+1150,2026-09-02,Before,14,Return visit,Desk,18–39,,,,,4.9
+1151,2026-09-02,Before,14,Return visit,Desk,40–64,,,,,4.3
+1152,2026-09-02,Before,15,Return visit,Desk,40–64,,,,,4.2
+1153,2026-09-02,Before,15,Return visit,Desk,65–79,,,,,3.9
+1154,2026-09-02,Before,15,Lab only,Desk,65–79,,,,,2.2
+1155,2026-09-02,Before,15,Return visit,Desk,40–64,,,,,3.8
+1156,2026-09-02,Before,16,Same-day add-on,Desk,40–64,,,,,4.9
+1157,2026-09-02,Before,16,New patient,Desk,65–79,,,,,3.6
+1158,2026-09-28,With Caravan,8,New patient,Desk,40–64,,,,,1.8
+1159,2026-09-28,With Caravan,8,Return visit,Phone,40–64,Medical terms,1,1,0,1.9
+1160,2026-09-28,With Caravan,8,Lab only,Desk,80+,,,,,3.2
+1161,2026-09-28,With Caravan,8,Return visit,Desk,18–39,,,,,4.3
+1162,2026-09-28,With Caravan,8,Return visit,Phone,18–39,Medical terms,1,1,0,4.4
+1163,2026-09-28,With Caravan,8,Return visit,Desk,18–39,,,,,2.7
+1164,2026-09-28,With Caravan,8,Same-day add-on,Desk,65–79,,,,,2.4
+1165,2026-09-28,With Caravan,8,Same-day add-on,Phone,65–79,Medical terms,1,1,1,3.2
+1166,2026-09-28,With Caravan,8,Same-day add-on,Desk,65–79,,,,,2
+1167,2026-09-28,With Caravan,8,Same-day add-on,Phone,65–79,Simple words,0,1,0,1.6
+1168,2026-09-28,With Caravan,8,Lab only,Desk,80+,,,,,3.1
+1169,2026-09-28,With Caravan,9,Return visit,Desk,18–39,,,,,3.1
+1170,2026-09-28,With Caravan,9,New patient,Desk,65–79,,,,,5.3
+1171,2026-09-28,With Caravan,9,Return visit,Desk,40–64,,,,,2.1
+1172,2026-09-28,With Caravan,9,Return visit,Desk,65–79,,,,,2.2
+1173,2026-09-28,With Caravan,9,Lab only,Desk,80+,,,,,4.7
+1174,2026-09-28,With Caravan,9,Same-day add-on,Desk,18–39,,,,,5.9
+1175,2026-09-28,With Caravan,10,Return visit,Phone,40–64,,,1,0,1.7
+1176,2026-09-28,With Caravan,10,Return visit,Phone,40–64,Simple words,0,1,0,2
+1177,2026-09-28,With Caravan,10,New patient,Desk,80+,,,,,2.9
+1178,2026-09-28,With Caravan,10,Lab only,Desk,40–64,,,,,3.1
+1179,2026-09-28,With Caravan,10,Return visit,Desk,80+,,,,,3.8
+1180,2026-09-28,With Caravan,10,Return visit,Phone,65–79,Medical terms,1,1,0,3.7
+1181,2026-09-28,With Caravan,10,Return visit,Phone,40–64,Medical terms,1,1,0,1
+1182,2026-09-28,With Caravan,11,Return visit,Desk,65–79,,,,,3.6
+1183,2026-09-28,With Caravan,11,New patient,Desk,40–64,,,,,1.9
+1184,2026-09-28,With Caravan,12,New patient,Desk,80+,,,,,3.1
+1185,2026-09-28,With Caravan,12,New patient,Desk,18–39,,,,,3.4
+1186,2026-09-28,With Caravan,12,Return visit,Phone,18–39,,,1,0,2
+1187,2026-09-28,With Caravan,12,Same-day add-on,Desk,65–79,,,,,2
+1188,2026-09-28,With Caravan,12,Return visit,Phone,18–39,,,1,0,1.8
+1189,2026-09-28,With Caravan,12,New patient,Desk,40–64,,,,,2.3
+1190,2026-09-28,With Caravan,13,Lab only,Desk,65–79,,,,,2.4
+1191,2026-09-28,With Caravan,13,Return visit,Desk,18–39,,,,,1.8
+1192,2026-09-28,With Caravan,13,Return visit,Desk,80+,,,,,2.9
+1193,2026-09-28,With Caravan,13,New patient,Desk,40–64,,,,,3.5
+1194,2026-09-28,With Caravan,13,New patient,Desk,65–79,,,,,2.4
+1195,2026-09-28,With Caravan,14,Return visit,Phone,80+,Medical terms,1,0,1,5.4
+1196,2026-09-28,With Caravan,14,Same-day add-on,Desk,18–39,,,,,2.2
+1197,2026-09-28,With Caravan,14,Return visit,Desk,40–64,,,,,1.8
+1198,2026-09-28,With Caravan,14,Return visit,Desk,18–39,,,,,4.8
+1199,2026-09-28,With Caravan,14,Lab only,Desk,80+,,,,,2.8
+1200,2026-09-28,With Caravan,14,Return visit,Desk,80+,,,,,3.4
+1201,2026-09-28,With Caravan,15,Same-day add-on,Phone,18–39,Medical terms,1,1,0,3.4
+1202,2026-09-28,With Caravan,16,New patient,Desk,65–79,,,,,2.6
+1203,2026-09-28,With Caravan,16,New patient,Desk,65–79,,,,,3.5
+1204,2026-09-28,With Caravan,16,New patient,Desk,65–79,,,,,1.4
+1205,2026-09-28,With Caravan,16,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.8
+1206,2026-09-28,With Caravan,16,Return visit,Phone,40–64,Simple words,0,1,0,2
+1207,2026-09-28,With Caravan,16,New patient,Desk,80+,,,,,1.9
+1208,2026-09-28,With Caravan,16,Return visit,Phone,18–39,Medical terms,1,1,0,2.2
+1209,2026-09-29,With Caravan,8,New patient,Desk,40–64,,,,,2.6
+1210,2026-09-29,With Caravan,8,Same-day add-on,Phone,40–64,Simple words,0,1,0,3.3
+1211,2026-09-29,With Caravan,8,Return visit,Phone,65–79,Medical terms,1,1,0,0.7
+1212,2026-09-29,With Caravan,8,Lab only,Desk,65–79,,,,,2.4
+1213,2026-09-29,With Caravan,8,Return visit,Desk,65–79,,,,,2.5
+1214,2026-09-29,With Caravan,9,Return visit,Phone,40–64,Simple words,0,1,0,1.4
+1215,2026-09-29,With Caravan,9,Return visit,Desk,40–64,,,,,6.2
+1216,2026-09-29,With Caravan,9,New patient,Desk,18–39,,,,,5
+1217,2026-09-29,With Caravan,9,Return visit,Phone,18–39,Medical terms,1,1,0,1.7
+1218,2026-09-29,With Caravan,9,Lab only,Desk,80+,,,,,4.1
+1219,2026-09-29,With Caravan,9,Same-day add-on,Desk,40–64,,,,,2.3
+1220,2026-09-29,With Caravan,9,Return visit,Phone,40–64,Medical terms,1,1,1,2.8
+1221,2026-09-29,With Caravan,9,Lab only,Desk,40–64,,,,,2.3
+1222,2026-09-29,With Caravan,9,Same-day add-on,Desk,80+,,,,,5.2
+1223,2026-09-29,With Caravan,9,New patient,Desk,80+,,,,,3.2
+1224,2026-09-29,With Caravan,9,Return visit,Phone,18–39,Medical terms,1,1,0,2.4
+1225,2026-09-29,With Caravan,9,Return visit,Phone,65–79,Medical terms,1,1,1,1.9
+1226,2026-09-29,With Caravan,9,New patient,Desk,65–79,,,,,4.5
+1227,2026-09-29,With Caravan,9,New patient,Desk,65–79,,,,,6
+1228,2026-09-29,With Caravan,10,Same-day add-on,Desk,80+,,,,,3.8
+1229,2026-09-29,With Caravan,10,Return visit,Desk,40–64,,,,,2.2
+1230,2026-09-29,With Caravan,10,Lab only,Desk,80+,,,,,3
+1231,2026-09-29,With Caravan,10,Lab only,Desk,80+,,,,,6.5
+1232,2026-09-29,With Caravan,10,Return visit,Desk,40–64,,,,,2.5
+1233,2026-09-29,With Caravan,10,Return visit,Phone,40–64,Simple words,0,1,1,2.1
+1234,2026-09-29,With Caravan,11,New patient,Desk,40–64,,,,,1.2
+1235,2026-09-29,With Caravan,11,Same-day add-on,Phone,18–39,Medical terms,1,1,0,1.9
+1236,2026-09-29,With Caravan,12,Same-day add-on,Phone,40–64,,,1,0,1.3
+1237,2026-09-29,With Caravan,12,Lab only,Desk,40–64,,,,,2.3
+1238,2026-09-29,With Caravan,13,Return visit,Phone,80+,Simple words,0,1,0,4.8
+1239,2026-09-29,With Caravan,13,Lab only,Desk,18–39,,,,,2.4
+1240,2026-09-29,With Caravan,13,Return visit,Desk,40–64,,,,,3.4
+1241,2026-09-29,With Caravan,13,Return visit,Desk,65–79,,,,,2.1
+1242,2026-09-29,With Caravan,13,Return visit,Phone,40–64,Medical terms,1,0,0,3
+1243,2026-09-29,With Caravan,14,Return visit,Phone,65–79,Medical terms,1,1,0,1.1
+1244,2026-09-29,With Caravan,14,Return visit,Phone,18–39,Simple words,0,1,0,2.9
+1245,2026-09-29,With Caravan,14,Lab only,Desk,40–64,,,,,1.8
+1246,2026-09-29,With Caravan,14,Same-day add-on,Phone,40–64,Simple words,0,1,0,1.5
+1247,2026-09-29,With Caravan,14,Lab only,Desk,18–39,,,,,2.1
+1248,2026-09-29,With Caravan,15,Return visit,Phone,65–79,Simple words,0,1,0,3.6
+1249,2026-09-29,With Caravan,15,Same-day add-on,Phone,18–39,Medical terms,1,1,0,2.2
+1250,2026-09-29,With Caravan,15,Lab only,Desk,65–79,,,,,1.3
+1251,2026-09-29,With Caravan,15,Return visit,Phone,18–39,Medical terms,1,1,0,1.4
+1252,2026-09-29,With Caravan,15,Return visit,Desk,80+,,,,,1.6
+1253,2026-09-29,With Caravan,16,Return visit,Phone,18–39,Simple words,0,1,0,2
+1254,2026-09-29,With Caravan,16,Return visit,Phone,40–64,,,1,0,1.1
+1255,2026-09-30,With Caravan,8,Return visit,Desk,65–79,,,,,4.6
+1256,2026-09-30,With Caravan,8,Same-day add-on,Phone,80+,Medical terms,1,1,0,2.6
+1257,2026-09-30,With Caravan,8,Lab only,Desk,40–64,,,,,2.5
+1258,2026-09-30,With Caravan,8,Same-day add-on,Phone,65–79,Simple words,0,1,0,3.2
+1259,2026-09-30,With Caravan,8,Same-day add-on,Desk,65–79,,,,,5
+1260,2026-09-30,With Caravan,8,New patient,Desk,80+,,,,,2.8
+1261,2026-09-30,With Caravan,8,Same-day add-on,Phone,18–39,Simple words,0,1,0,1.3
+1262,2026-09-30,With Caravan,9,Return visit,Desk,40–64,,,,,2.9
+1263,2026-09-30,With Caravan,9,New patient,Desk,65–79,,,,,3.7
+1264,2026-09-30,With Caravan,9,Lab only,Desk,65–79,,,,,4.3
+1265,2026-09-30,With Caravan,9,Return visit,Phone,40–64,Medical terms,1,0,0,8.7
+1266,2026-09-30,With Caravan,9,Return visit,Phone,40–64,Simple words,0,1,0,3.3
+1267,2026-09-30,With Caravan,9,Return visit,Phone,65–79,Medical terms,1,1,0,1.8
+1268,2026-09-30,With Caravan,10,Lab only,Desk,40–64,,,,,3.6
+1269,2026-09-30,With Caravan,10,Lab only,Desk,40–64,,,,,3.9
+1270,2026-09-30,With Caravan,10,Return visit,Desk,80+,,,,,4.1
+1271,2026-09-30,With Caravan,10,Same-day add-on,Phone,65–79,Simple words,0,1,0,2.3
+1272,2026-09-30,With Caravan,10,Lab only,Desk,65–79,,,,,3.5
+1273,2026-09-30,With Caravan,10,Same-day add-on,Desk,18–39,,,,,6.2
+1274,2026-09-30,With Caravan,10,New patient,Desk,18–39,,,,,3.5
+1275,2026-09-30,With Caravan,10,Return visit,Phone,80+,Medical terms,1,1,1,1.8
+1276,2026-09-30,With Caravan,10,Return visit,Phone,40–64,,,0,0,6.1
+1277,2026-09-30,With Caravan,10,Return visit,Desk,80+,,,,,3
+1278,2026-09-30,With Caravan,11,Return visit,Phone,65–79,Simple words,0,1,0,2.3
+1279,2026-09-30,With Caravan,11,Same-day add-on,Desk,65–79,,,,,3.5
+1280,2026-09-30,With Caravan,11,Return visit,Desk,80+,,,,,3.2
+1281,2026-09-30,With Caravan,11,Same-day add-on,Phone,40–64,Medical terms,1,1,0,2.2
+1282,2026-09-30,With Caravan,12,Return visit,Phone,40–64,Medical terms,1,1,0,1.4
+1283,2026-09-30,With Caravan,12,New patient,Desk,18–39,,,,,2.1
+1284,2026-09-30,With Caravan,12,Lab only,Desk,65–79,,,,,3.7
+1285,2026-09-30,With Caravan,12,Return visit,Desk,40–64,,,,,3.2
+1286,2026-09-30,With Caravan,12,Lab only,Desk,65–79,,,,,1.7
+1287,2026-09-30,With Caravan,12,Lab only,Desk,80+,,,,,4.1
+1288,2026-09-30,With Caravan,12,Return visit,Desk,65–79,,,,,2.8
+1289,2026-09-30,With Caravan,13,Return visit,Desk,18–39,,,,,6
+1290,2026-09-30,With Caravan,13,Return visit,Desk,80+,,,,,5
+1291,2026-09-30,With Caravan,13,Lab only,Desk,40–64,,,,,3.9
+1292,2026-09-30,With Caravan,13,Return visit,Desk,40–64,,,,,3.2
+1293,2026-09-30,With Caravan,13,Same-day add-on,Phone,80+,Medical terms,1,1,0,1.8
+1294,2026-09-30,With Caravan,13,New patient,Desk,65–79,,,,,3.8
+1295,2026-09-30,With Caravan,14,Lab only,Desk,80+,,,,,1.8
+1296,2026-09-30,With Caravan,14,Return visit,Phone,40–64,Simple words,0,1,0,3
+1297,2026-09-30,With Caravan,14,Return visit,Desk,80+,,,,,3.2
+1298,2026-09-30,With Caravan,14,New patient,Desk,18–39,,,,,4.3
+1299,2026-09-30,With Caravan,14,Same-day add-on,Phone,65–79,Simple words,0,1,1,1.1
+1300,2026-09-30,With Caravan,14,Return visit,Desk,18–39,,,,,1.7
+1301,2026-09-30,With Caravan,14,Same-day add-on,Desk,80+,,,,,2.7
+1302,2026-09-30,With Caravan,15,Same-day add-on,Phone,18–39,Simple words,0,1,0,2.2
+1303,2026-09-30,With Caravan,15,New patient,Desk,65–79,,,,,2.6
+1304,2026-09-30,With Caravan,15,Lab only,Desk,40–64,,,,,2
+1305,2026-09-30,With Caravan,15,Same-day add-on,Phone,18–39,Simple words,0,1,0,2.6
+1306,2026-09-30,With Caravan,15,Return visit,Phone,18–39,Medical terms,1,1,0,1.4
+1307,2026-09-30,With Caravan,16,New patient,Desk,65–79,,,,,3.7
+1308,2026-09-30,With Caravan,16,Return visit,Phone,40–64,Medical terms,1,1,0,1.3
+1309,2026-09-30,With Caravan,16,Return visit,Phone,40–64,Medical terms,1,1,0,1.5
+1310,2026-09-30,With Caravan,16,Return visit,Desk,40–64,,,,,1.6
+1311,2026-10-01,With Caravan,8,Lab only,Desk,65–79,,,,,3.5
+1312,2026-10-01,With Caravan,8,New patient,Desk,40–64,,,,,2.4
+1313,2026-10-01,With Caravan,8,Return visit,Desk,65–79,,,,,9.1
+1314,2026-10-01,With Caravan,8,Same-day add-on,Phone,65–79,Medical terms,1,1,0,3.3
+1315,2026-10-01,With Caravan,8,Lab only,Desk,65–79,,,,,5.6
+1316,2026-10-01,With Caravan,8,New patient,Desk,80+,,,,,3.1
+1317,2026-10-01,With Caravan,8,Return visit,Desk,40–64,,,,,2.8
+1318,2026-10-01,With Caravan,8,Same-day add-on,Phone,40–64,,,1,0,0.8
+1319,2026-10-01,With Caravan,9,Lab only,Desk,40–64,,,,,1.6
+1320,2026-10-01,With Caravan,9,New patient,Desk,65–79,,,,,3.9
+1321,2026-10-01,With Caravan,9,Return visit,Desk,80+,,,,,2.2
+1322,2026-10-01,With Caravan,9,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.3
+1323,2026-10-01,With Caravan,9,Return visit,Desk,40–64,,,,,2.9
+1324,2026-10-01,With Caravan,9,New patient,Desk,80+,,,,,2.8
+1325,2026-10-01,With Caravan,9,Lab only,Desk,18–39,,,,,3.5
+1326,2026-10-01,With Caravan,9,Return visit,Desk,65–79,,,,,3.4
+1327,2026-10-01,With Caravan,10,New patient,Desk,80+,,,,,4.4
+1328,2026-10-01,With Caravan,10,Same-day add-on,Desk,65–79,,,,,2.9
+1329,2026-10-01,With Caravan,10,Same-day add-on,Desk,40–64,,,,,2.6
+1330,2026-10-01,With Caravan,10,Return visit,Phone,18–39,,,0,0,3.9
+1331,2026-10-01,With Caravan,10,Return visit,Phone,80+,Simple words,0,1,0,2.5
+1332,2026-10-01,With Caravan,12,Return visit,Phone,40–64,Medical terms,1,1,0,1.4
+1333,2026-10-01,With Caravan,12,Same-day add-on,Desk,65–79,,,,,3.1
+1334,2026-10-01,With Caravan,13,New patient,Desk,80+,,,,,2.8
+1335,2026-10-01,With Caravan,13,Return visit,Phone,40–64,Medical terms,1,1,0,1.5
+1336,2026-10-01,With Caravan,13,Return visit,Phone,18–39,,,1,0,2.2
+1337,2026-10-01,With Caravan,13,Return visit,Phone,40–64,Medical terms,1,1,0,2.3
+1338,2026-10-01,With Caravan,13,Same-day add-on,Desk,80+,,,,,6.9
+1339,2026-10-01,With Caravan,14,Same-day add-on,Desk,65–79,,,,,2.8
+1340,2026-10-01,With Caravan,14,Return visit,Phone,65–79,,,1,0,2
+1341,2026-10-01,With Caravan,14,Return visit,Phone,80+,Medical terms,1,0,0,5
+1342,2026-10-01,With Caravan,14,Return visit,Desk,80+,,,,,4.1
+1343,2026-10-01,With Caravan,14,Same-day add-on,Phone,18–39,Medical terms,1,1,0,2.4
+1344,2026-10-01,With Caravan,14,Return visit,Desk,40–64,,,,,3.6
+1345,2026-10-01,With Caravan,14,Lab only,Desk,40–64,,,,,2.2
+1346,2026-10-01,With Caravan,14,New patient,Desk,40–64,,,,,3.5
+1347,2026-10-01,With Caravan,14,Return visit,Phone,18–39,Medical terms,1,1,0,1.2
+1348,2026-10-01,With Caravan,15,Lab only,Desk,80+,,,,,2.1
+1349,2026-10-01,With Caravan,15,New patient,Desk,65–79,,,,,3
+1350,2026-10-01,With Caravan,15,New patient,Desk,80+,,,,,2.5
+1351,2026-10-01,With Caravan,15,Same-day add-on,Phone,80+,Simple words,0,1,0,1.4
+1352,2026-10-01,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,1,0,2
+1353,2026-10-01,With Caravan,16,Return visit,Desk,65–79,,,,,2.6
+1354,2026-10-01,With Caravan,16,Return visit,Phone,65–79,Simple words,0,0,1,3.1
+1355,2026-10-01,With Caravan,16,Lab only,Desk,65–79,,,,,2.1
+1356,2026-10-01,With Caravan,16,Lab only,Desk,80+,,,,,4.8
+1357,2026-10-01,With Caravan,16,Same-day add-on,Phone,65–79,Simple words,0,1,0,1.5
+1358,2026-10-01,With Caravan,16,Lab only,Desk,18–39,,,,,4.1
+1359,2026-10-01,With Caravan,16,New patient,Desk,40–64,,,,,2.2
+1360,2026-10-01,With Caravan,16,New patient,Desk,80+,,,,,3
+1361,2026-10-01,With Caravan,16,Return visit,Phone,18–39,,,1,0,0.9
+1362,2026-10-02,With Caravan,8,Return visit,Desk,65–79,,,,,3.4
+1363,2026-10-02,With Caravan,8,Return visit,Phone,40–64,Simple words,0,1,0,0.9
+1364,2026-10-02,With Caravan,8,New patient,Desk,80+,,,,,3.8
+1365,2026-10-02,With Caravan,8,Return visit,Phone,65–79,Medical terms,1,1,0,2.6
+1366,2026-10-02,With Caravan,8,Return visit,Desk,40–64,,,,,2.2
+1367,2026-10-02,With Caravan,8,Return visit,Phone,40–64,Medical terms,1,1,0,1.7
+1368,2026-10-02,With Caravan,8,New patient,Desk,80+,,,,,1.5
+1369,2026-10-02,With Caravan,8,Lab only,Desk,65–79,,,,,2.7
+1370,2026-10-02,With Caravan,8,Same-day add-on,Desk,40–64,,,,,2.5
+1371,2026-10-02,With Caravan,8,New patient,Desk,40–64,,,,,4.5
+1372,2026-10-02,With Caravan,8,Return visit,Phone,18–39,Medical terms,1,1,0,1.3
+1373,2026-10-02,With Caravan,9,Lab only,Desk,65–79,,,,,5.6
+1374,2026-10-02,With Caravan,9,Same-day add-on,Desk,65–79,,,,,3
+1375,2026-10-02,With Caravan,9,Return visit,Desk,80+,,,,,3.7
+1376,2026-10-02,With Caravan,9,Return visit,Desk,65–79,,,,,5.3
+1377,2026-10-02,With Caravan,9,Same-day add-on,Phone,18–39,Medical terms,1,1,0,2.1
+1378,2026-10-02,With Caravan,9,Lab only,Desk,40–64,,,,,3.2
+1379,2026-10-02,With Caravan,9,Lab only,Desk,65–79,,,,,4.5
+1380,2026-10-02,With Caravan,9,Return visit,Phone,18–39,Medical terms,1,1,0,3.5
+1381,2026-10-02,With Caravan,9,New patient,Desk,80+,,,,,2.6
+1382,2026-10-02,With Caravan,10,Return visit,Phone,65–79,Medical terms,1,1,0,2
+1383,2026-10-02,With Caravan,10,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.1
+1384,2026-10-02,With Caravan,10,Lab only,Desk,18–39,,,,,2.7
+1385,2026-10-02,With Caravan,10,Same-day add-on,Desk,18–39,,,,,3.8
+1386,2026-10-02,With Caravan,10,Return visit,Phone,40–64,Medical terms,1,1,0,2.6
+1387,2026-10-02,With Caravan,10,Lab only,Desk,65–79,,,,,3.5
+1388,2026-10-02,With Caravan,10,New patient,Desk,80+,,,,,5.9
+1389,2026-10-02,With Caravan,10,New patient,Desk,65–79,,,,,3.7
+1390,2026-10-02,With Caravan,10,Lab only,Desk,40–64,,,,,2.6
+1391,2026-10-02,With Caravan,11,Return visit,Desk,18–39,,,,,1.9
+1392,2026-10-02,With Caravan,11,Return visit,Desk,40–64,,,,,2.1
+1393,2026-10-02,With Caravan,11,Return visit,Phone,65–79,Medical terms,1,1,0,1.5
+1394,2026-10-02,With Caravan,11,Return visit,Desk,80+,,,,,2.5
+1395,2026-10-02,With Caravan,11,Same-day add-on,Phone,65–79,Simple words,0,1,0,2.1
+1396,2026-10-02,With Caravan,12,Return visit,Phone,65–79,Medical terms,1,1,0,2.6
+1397,2026-10-02,With Caravan,12,Return visit,Desk,18–39,,,,,4.3
+1398,2026-10-02,With Caravan,12,Lab only,Desk,65–79,,,,,1.7
+1399,2026-10-02,With Caravan,12,New patient,Desk,40–64,,,,,4
+1400,2026-10-02,With Caravan,13,Lab only,Desk,65–79,,,,,2.2
+1401,2026-10-02,With Caravan,13,Return visit,Desk,18–39,,,,,1.9
+1402,2026-10-02,With Caravan,13,Same-day add-on,Phone,65–79,Simple words,0,1,0,2.1
+1403,2026-10-02,With Caravan,13,Return visit,Desk,40–64,,,,,1.6
+1404,2026-10-02,With Caravan,13,Return visit,Desk,80+,,,,,2.3
+1405,2026-10-02,With Caravan,13,New patient,Desk,40–64,,,,,5.5
+1406,2026-10-02,With Caravan,13,Same-day add-on,Desk,40–64,,,,,1.9
+1407,2026-10-02,With Caravan,14,Return visit,Desk,65–79,,,,,3.2
+1408,2026-10-02,With Caravan,14,Lab only,Desk,65–79,,,,,5.6
+1409,2026-10-02,With Caravan,14,Lab only,Desk,65–79,,,,,2.4
+1410,2026-10-02,With Caravan,14,Lab only,Desk,65–79,,,,,5.4
+1411,2026-10-02,With Caravan,14,Return visit,Desk,40–64,,,,,3.5
+1412,2026-10-02,With Caravan,14,Return visit,Phone,40–64,,,1,0,2.6
+1413,2026-10-02,With Caravan,14,Return visit,Phone,65–79,,,0,0,2.8
+1414,2026-10-02,With Caravan,15,Return visit,Desk,40–64,,,,,2.4
+1415,2026-10-02,With Caravan,15,Same-day add-on,Desk,18–39,,,,,3.7
+1416,2026-10-02,With Caravan,15,Lab only,Desk,40–64,,,,,2.7
+1417,2026-10-02,With Caravan,16,Lab only,Desk,65–79,,,,,2.4
+1418,2026-10-02,With Caravan,16,Lab only,Desk,65–79,,,,,4.7
+1419,2026-10-02,With Caravan,16,New patient,Desk,65–79,,,,,2.3
+1420,2026-10-05,With Caravan,8,Lab only,Desk,40–64,,,,,3.1
+1421,2026-10-05,With Caravan,8,Return visit,Phone,18–39,Simple words,0,1,0,1.9
+1422,2026-10-05,With Caravan,8,New patient,Desk,18–39,,,,,1.8
+1423,2026-10-05,With Caravan,8,Return visit,Phone,80+,Medical terms,1,1,1,1.8
+1424,2026-10-05,With Caravan,9,Lab only,Desk,18–39,,,,,3.7
+1425,2026-10-05,With Caravan,9,New patient,Desk,40–64,,,,,4.2
+1426,2026-10-05,With Caravan,9,Same-day add-on,Desk,40–64,,,,,2.6
+1427,2026-10-05,With Caravan,9,Return visit,Desk,65–79,,,,,1.7
+1428,2026-10-05,With Caravan,9,Return visit,Phone,80+,Simple words,0,1,1,2.1
+1429,2026-10-05,With Caravan,9,Return visit,Phone,18–39,Medical terms,1,1,0,2.1
+1430,2026-10-05,With Caravan,9,Lab only,Desk,80+,,,,,2.9
+1431,2026-10-05,With Caravan,10,Return visit,Phone,18–39,,,1,1,2.5
+1432,2026-10-05,With Caravan,10,Return visit,Phone,40–64,Medical terms,1,1,0,1.8
+1433,2026-10-05,With Caravan,10,Same-day add-on,Desk,65–79,,,,,6.2
+1434,2026-10-05,With Caravan,10,Lab only,Desk,65–79,,,,,3.3
+1435,2026-10-05,With Caravan,10,Lab only,Desk,40–64,,,,,3.4
+1436,2026-10-05,With Caravan,10,New patient,Desk,80+,,,,,4
+1437,2026-10-05,With Caravan,10,Same-day add-on,Desk,40–64,,,,,3.1
+1438,2026-10-05,With Caravan,10,Lab only,Desk,18–39,,,,,4.8
+1439,2026-10-05,With Caravan,10,New patient,Desk,65–79,,,,,2.6
+1440,2026-10-05,With Caravan,10,New patient,Desk,18–39,,,,,5.9
+1441,2026-10-05,With Caravan,11,Return visit,Desk,80+,,,,,2.3
+1442,2026-10-05,With Caravan,11,Return visit,Desk,80+,,,,,3.1
+1443,2026-10-05,With Caravan,11,Lab only,Desk,65–79,,,,,3.2
+1444,2026-10-05,With Caravan,11,Return visit,Desk,18–39,,,,,2.9
+1445,2026-10-05,With Caravan,11,Return visit,Desk,40–64,,,,,3.1
+1446,2026-10-05,With Caravan,11,Same-day add-on,Phone,40–64,Medical terms,1,1,0,1.8
+1447,2026-10-05,With Caravan,11,Lab only,Desk,80+,,,,,2.5
+1448,2026-10-05,With Caravan,12,Return visit,Phone,65–79,Medical terms,1,1,0,2.6
+1449,2026-10-05,With Caravan,12,Lab only,Desk,18–39,,,,,3
+1450,2026-10-05,With Caravan,12,Same-day add-on,Desk,65–79,,,,,2.6
+1451,2026-10-05,With Caravan,12,Lab only,Desk,65–79,,,,,2.8
+1452,2026-10-05,With Caravan,13,New patient,Desk,40–64,,,,,2
+1453,2026-10-05,With Caravan,13,Return visit,Desk,40–64,,,,,2.5
+1454,2026-10-05,With Caravan,13,New patient,Desk,65–79,,,,,3
+1455,2026-10-05,With Caravan,13,Lab only,Desk,40–64,,,,,2.4
+1456,2026-10-05,With Caravan,13,Return visit,Phone,65–79,Simple words,0,1,1,1.2
+1457,2026-10-05,With Caravan,14,Return visit,Desk,80+,,,,,4.7
+1458,2026-10-05,With Caravan,14,Return visit,Phone,40–64,Medical terms,1,1,0,3.2
+1459,2026-10-05,With Caravan,14,New patient,Desk,80+,,,,,3.1
+1460,2026-10-05,With Caravan,14,Same-day add-on,Phone,40–64,Simple words,0,1,0,0.9
+1461,2026-10-05,With Caravan,14,Return visit,Desk,80+,,,,,2.5
+1462,2026-10-05,With Caravan,14,Return visit,Desk,18–39,,,,,4
+1463,2026-10-05,With Caravan,14,Return visit,Phone,65–79,Medical terms,1,1,1,1.8
+1464,2026-10-05,With Caravan,14,Return visit,Phone,65–79,Medical terms,1,1,0,2
+1465,2026-10-05,With Caravan,15,Return visit,Desk,40–64,,,,,4.6
+1466,2026-10-05,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,1,0,1.3
+1467,2026-10-05,With Caravan,15,New patient,Desk,65–79,,,,,2.9
+1468,2026-10-05,With Caravan,15,Return visit,Phone,65–79,Medical terms,1,1,0,2.4
+1469,2026-10-05,With Caravan,16,Return visit,Phone,80+,Simple words,0,1,0,1.1
+1470,2026-10-05,With Caravan,16,Return visit,Phone,40–64,Medical terms,1,1,0,0.9
+1471,2026-10-06,With Caravan,8,Return visit,Desk,65–79,,,,,2.4
+1472,2026-10-06,With Caravan,8,Same-day add-on,Desk,40–64,,,,,2.7
+1473,2026-10-06,With Caravan,8,Same-day add-on,Phone,65–79,Simple words,0,1,1,1.5
+1474,2026-10-06,With Caravan,8,Return visit,Desk,18–39,,,,,4
+1475,2026-10-06,With Caravan,8,New patient,Desk,80+,,,,,2.4
+1476,2026-10-06,With Caravan,9,Return visit,Desk,65–79,,,,,3.3
+1477,2026-10-06,With Caravan,9,Lab only,Desk,40–64,,,,,3.1
+1478,2026-10-06,With Caravan,9,Return visit,Phone,18–39,Medical terms,1,1,0,1.1
+1479,2026-10-06,With Caravan,9,Return visit,Phone,65–79,Medical terms,1,1,0,1.2
+1480,2026-10-06,With Caravan,9,Return visit,Desk,40–64,,,,,2.6
+1481,2026-10-06,With Caravan,9,Return visit,Phone,40–64,Medical terms,1,0,0,2.8
+1482,2026-10-06,With Caravan,9,Same-day add-on,Desk,40–64,,,,,2.6
+1483,2026-10-06,With Caravan,9,Return visit,Phone,18–39,Medical terms,1,1,0,3.6
+1484,2026-10-06,With Caravan,9,Return visit,Desk,80+,,,,,2.8
+1485,2026-10-06,With Caravan,9,Same-day add-on,Desk,80+,,,,,4.6
+1486,2026-10-06,With Caravan,10,New patient,Desk,18–39,,,,,3.3
+1487,2026-10-06,With Caravan,10,New patient,Desk,80+,,,,,2
+1488,2026-10-06,With Caravan,10,Return visit,Phone,40–64,Simple words,0,1,0,3
+1489,2026-10-06,With Caravan,10,Return visit,Desk,65–79,,,,,3.5
+1490,2026-10-06,With Caravan,10,Return visit,Phone,65–79,Simple words,0,0,0,5.5
+1491,2026-10-06,With Caravan,10,Lab only,Desk,40–64,,,,,3.7
+1492,2026-10-06,With Caravan,10,Return visit,Phone,40–64,Medical terms,1,1,0,1.8
+1493,2026-10-06,With Caravan,10,Lab only,Desk,80+,,,,,3.2
+1494,2026-10-06,With Caravan,10,Same-day add-on,Phone,65–79,Simple words,0,1,0,2.8
+1495,2026-10-06,With Caravan,11,Lab only,Desk,40–64,,,,,5.7
+1496,2026-10-06,With Caravan,11,Lab only,Desk,40–64,,,,,8.4
+1497,2026-10-06,With Caravan,11,Return visit,Desk,80+,,,,,2.4
+1498,2026-10-06,With Caravan,11,Return visit,Desk,80+,,,,,2.5
+1499,2026-10-06,With Caravan,11,Lab only,Desk,80+,,,,,4.6
+1500,2026-10-06,With Caravan,11,Return visit,Phone,65–79,Simple words,0,1,1,0.8
+1501,2026-10-06,With Caravan,12,Same-day add-on,Phone,18–39,Medical terms,1,1,0,1.9
+1502,2026-10-06,With Caravan,12,Return visit,Phone,40–64,Medical terms,1,1,0,1.3
+1503,2026-10-06,With Caravan,12,Same-day add-on,Desk,40–64,,,,,3.1
+1504,2026-10-06,With Caravan,12,New patient,Desk,65–79,,,,,2.3
+1505,2026-10-06,With Caravan,12,Lab only,Desk,65–79,,,,,2.7
+1506,2026-10-06,With Caravan,13,Same-day add-on,Phone,40–64,Medical terms,1,1,1,2
+1507,2026-10-06,With Caravan,13,Same-day add-on,Phone,40–64,Simple words,0,0,0,3
+1508,2026-10-06,With Caravan,13,Return visit,Desk,18–39,,,,,5.1
+1509,2026-10-06,With Caravan,13,Return visit,Phone,18–39,Simple words,0,1,0,1.5
+1510,2026-10-06,With Caravan,13,Lab only,Desk,80+,,,,,2
+1511,2026-10-06,With Caravan,13,Lab only,Desk,18–39,,,,,2.9
+1512,2026-10-06,With Caravan,14,Return visit,Desk,65–79,,,,,4
+1513,2026-10-06,With Caravan,14,Return visit,Desk,80+,,,,,3.2
+1514,2026-10-06,With Caravan,14,Lab only,Desk,40–64,,,,,3.7
+1515,2026-10-06,With Caravan,14,Return visit,Desk,18–39,,,,,4.1
+1516,2026-10-06,With Caravan,15,New patient,Desk,65–79,,,,,7
+1517,2026-10-06,With Caravan,15,Same-day add-on,Desk,18–39,,,,,2.8
+1518,2026-10-06,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,1,0,1.5
+1519,2026-10-06,With Caravan,15,Return visit,Desk,18–39,,,,,4.3
+1520,2026-10-06,With Caravan,16,Lab only,Desk,18–39,,,,,3.1
+1521,2026-10-06,With Caravan,16,Return visit,Phone,18–39,Simple words,0,1,0,2.2
+1522,2026-10-07,With Caravan,8,New patient,Desk,18–39,,,,,5.2
+1523,2026-10-07,With Caravan,8,Lab only,Desk,80+,,,,,2.1
+1524,2026-10-07,With Caravan,8,Lab only,Desk,40–64,,,,,4.8
+1525,2026-10-07,With Caravan,8,Lab only,Desk,18–39,,,,,2.3
+1526,2026-10-07,With Caravan,8,Lab only,Desk,80+,,,,,4.8
+1527,2026-10-07,With Caravan,9,Same-day add-on,Desk,80+,,,,,4.2
+1528,2026-10-07,With Caravan,9,Return visit,Phone,40–64,,,1,0,3.5
+1529,2026-10-07,With Caravan,9,New patient,Desk,65–79,,,,,5.1
+1530,2026-10-07,With Caravan,9,Return visit,Phone,65–79,Medical terms,1,1,0,3.9
+1531,2026-10-07,With Caravan,9,Return visit,Phone,18–39,Simple words,0,1,0,2.5
+1532,2026-10-07,With Caravan,9,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.8
+1533,2026-10-07,With Caravan,9,Lab only,Desk,40–64,,,,,5.6
+1534,2026-10-07,With Caravan,9,Lab only,Desk,18–39,,,,,2
+1535,2026-10-07,With Caravan,9,Return visit,Desk,80+,,,,,3.2
+1536,2026-10-07,With Caravan,10,Lab only,Desk,65–79,,,,,1.9
+1537,2026-10-07,With Caravan,10,New patient,Desk,18–39,,,,,4
+1538,2026-10-07,With Caravan,10,Lab only,Desk,40–64,,,,,3.4
+1539,2026-10-07,With Caravan,10,Return visit,Phone,18–39,Simple words,0,1,0,1.1
+1540,2026-10-07,With Caravan,10,Return visit,Phone,40–64,Medical terms,1,1,0,1.5
+1541,2026-10-07,With Caravan,10,Return visit,Desk,80+,,,,,2.6
+1542,2026-10-07,With Caravan,10,Return visit,Phone,80+,Medical terms,1,0,1,1.7
+1543,2026-10-07,With Caravan,11,Return visit,Phone,18–39,Medical terms,1,1,0,2
+1544,2026-10-07,With Caravan,11,Return visit,Desk,18–39,,,,,2.8
+1545,2026-10-07,With Caravan,11,Lab only,Desk,18–39,,,,,3.8
+1546,2026-10-07,With Caravan,11,Return visit,Desk,18–39,,,,,4.5
+1547,2026-10-07,With Caravan,11,Lab only,Desk,80+,,,,,4.2
+1548,2026-10-07,With Caravan,11,Lab only,Desk,18–39,,,,,3.7
+1549,2026-10-07,With Caravan,11,Return visit,Phone,65–79,,,1,1,2.6
+1550,2026-10-07,With Caravan,11,Return visit,Phone,18–39,,,1,0,2.8
+1551,2026-10-07,With Caravan,12,Return visit,Desk,18–39,,,,,4.4
+1552,2026-10-07,With Caravan,12,New patient,Desk,40–64,,,,,3.3
+1553,2026-10-07,With Caravan,12,Lab only,Desk,40–64,,,,,2.8
+1554,2026-10-07,With Caravan,12,Lab only,Desk,80+,,,,,5.6
+1555,2026-10-07,With Caravan,12,Lab only,Desk,65–79,,,,,2.5
+1556,2026-10-07,With Caravan,13,New patient,Desk,40–64,,,,,2.6
+1557,2026-10-07,With Caravan,13,Return visit,Desk,65–79,,,,,3
+1558,2026-10-07,With Caravan,13,Lab only,Desk,65–79,,,,,1.9
+1559,2026-10-07,With Caravan,14,New patient,Desk,65–79,,,,,2.9
+1560,2026-10-07,With Caravan,14,Same-day add-on,Desk,65–79,,,,,2.7
+1561,2026-10-07,With Caravan,14,Return visit,Phone,65–79,Medical terms,1,1,1,1
+1562,2026-10-07,With Caravan,14,Lab only,Desk,65–79,,,,,4.5
+1563,2026-10-07,With Caravan,14,Same-day add-on,Desk,18–39,,,,,3.5
+1564,2026-10-07,With Caravan,14,New patient,Desk,40–64,,,,,3.9
+1565,2026-10-07,With Caravan,14,Same-day add-on,Desk,80+,,,,,3.7
+1566,2026-10-07,With Caravan,14,Return visit,Desk,18–39,,,,,2.2
+1567,2026-10-07,With Caravan,14,New patient,Desk,80+,,,,,3.8
+1568,2026-10-07,With Caravan,15,Same-day add-on,Desk,65–79,,,,,2.9
+1569,2026-10-07,With Caravan,15,Lab only,Desk,65–79,,,,,3.1
+1570,2026-10-07,With Caravan,15,Lab only,Desk,80+,,,,,2.4
+1571,2026-10-07,With Caravan,15,Same-day add-on,Phone,40–64,Medical terms,1,1,1,1.1
+1572,2026-10-07,With Caravan,15,New patient,Desk,80+,,,,,1.6
+1573,2026-10-07,With Caravan,15,Same-day add-on,Desk,40–64,,,,,5.1
+1574,2026-10-07,With Caravan,15,Return visit,Phone,65–79,Simple words,0,1,0,2
+1575,2026-10-07,With Caravan,15,Return visit,Phone,40–64,,,1,0,2.5
+1576,2026-10-07,With Caravan,16,Same-day add-on,Phone,65–79,Simple words,0,0,0,2.5
+1577,2026-10-07,With Caravan,16,Return visit,Desk,40–64,,,,,1.5
+1578,2026-10-07,With Caravan,16,Return visit,Phone,65–79,Medical terms,1,1,0,2
+1579,2026-10-07,With Caravan,16,Lab only,Desk,40–64,,,,,1.2
+1580,2026-10-08,With Caravan,8,New patient,Desk,65–79,,,,,2.6
+1581,2026-10-08,With Caravan,8,Return visit,Phone,40–64,,,1,1,1.6
+1582,2026-10-08,With Caravan,8,Lab only,Desk,40–64,,,,,3.5
+1583,2026-10-08,With Caravan,8,Return visit,Desk,80+,,,,,4.9
+1584,2026-10-08,With Caravan,8,Same-day add-on,Desk,65–79,,,,,2.5
+1585,2026-10-08,With Caravan,8,Return visit,Phone,40–64,,,0,0,3.4
+1586,2026-10-08,With Caravan,9,Same-day add-on,Phone,40–64,Medical terms,1,1,0,2.5
+1587,2026-10-08,With Caravan,9,Return visit,Phone,40–64,Simple words,0,1,0,2.1
+1588,2026-10-08,With Caravan,9,Return visit,Desk,40–64,,,,,4
+1589,2026-10-08,With Caravan,9,Return visit,Phone,65–79,Medical terms,1,1,0,1.3
+1590,2026-10-08,With Caravan,9,Return visit,Phone,65–79,Simple words,0,1,0,2.5
+1591,2026-10-08,With Caravan,9,Lab only,Desk,18–39,,,,,4.2
+1592,2026-10-08,With Caravan,9,Same-day add-on,Desk,65–79,,,,,2
+1593,2026-10-08,With Caravan,9,Lab only,Desk,40–64,,,,,3.7
+1594,2026-10-08,With Caravan,10,Same-day add-on,Desk,40–64,,,,,4.3
+1595,2026-10-08,With Caravan,10,Return visit,Desk,40–64,,,,,6.1
+1596,2026-10-08,With Caravan,10,Return visit,Phone,18–39,Medical terms,1,1,1,4.6
+1597,2026-10-08,With Caravan,10,Return visit,Phone,40–64,,,1,0,1.3
+1598,2026-10-08,With Caravan,10,Same-day add-on,Phone,65–79,Simple words,0,1,0,1.7
+1599,2026-10-08,With Caravan,10,Return visit,Desk,65–79,,,,,3.1
+1600,2026-10-08,With Caravan,10,Return visit,Desk,65–79,,,,,3.3
+1601,2026-10-08,With Caravan,10,Lab only,Desk,65–79,,,,,2.7
+1602,2026-10-08,With Caravan,10,Same-day add-on,Phone,18–39,Simple words,0,1,0,1.8
+1603,2026-10-08,With Caravan,10,Return visit,Phone,40–64,Medical terms,1,1,0,2
+1604,2026-10-08,With Caravan,11,New patient,Desk,40–64,,,,,2
+1605,2026-10-08,With Caravan,11,Return visit,Desk,65–79,,,,,6.3
+1606,2026-10-08,With Caravan,11,Same-day add-on,Phone,18–39,Simple words,0,1,0,1.3
+1607,2026-10-08,With Caravan,11,Return visit,Desk,80+,,,,,4.3
+1608,2026-10-08,With Caravan,11,Return visit,Desk,65–79,,,,,1.8
+1609,2026-10-08,With Caravan,11,New patient,Desk,65–79,,,,,1.9
+1610,2026-10-08,With Caravan,11,Lab only,Desk,65–79,,,,,2.9
+1611,2026-10-08,With Caravan,11,Return visit,Desk,65–79,,,,,3.5
+1612,2026-10-08,With Caravan,11,Return visit,Desk,80+,,,,,2.6
+1613,2026-10-08,With Caravan,11,Return visit,Desk,40–64,,,,,2.8
+1614,2026-10-08,With Caravan,11,Lab only,Desk,65–79,,,,,4.8
+1615,2026-10-08,With Caravan,11,Return visit,Desk,65–79,,,,,3.3
+1616,2026-10-08,With Caravan,11,Lab only,Desk,80+,,,,,1.7
+1617,2026-10-08,With Caravan,11,Lab only,Desk,80+,,,,,4.4
+1618,2026-10-08,With Caravan,12,Return visit,Desk,40–64,,,,,4
+1619,2026-10-08,With Caravan,12,New patient,Desk,80+,,,,,2.9
+1620,2026-10-08,With Caravan,12,Lab only,Desk,40–64,,,,,1.7
+1621,2026-10-08,With Caravan,13,Same-day add-on,Phone,40–64,Simple words,0,0,0,5
+1622,2026-10-08,With Caravan,13,Return visit,Phone,65–79,Simple words,0,1,0,1.5
+1623,2026-10-08,With Caravan,13,Same-day add-on,Phone,40–64,Medical terms,1,1,0,2
+1624,2026-10-08,With Caravan,14,Return visit,Desk,80+,,,,,2
+1625,2026-10-08,With Caravan,14,New patient,Desk,80+,,,,,2.3
+1626,2026-10-08,With Caravan,14,Lab only,Desk,40–64,,,,,5.1
+1627,2026-10-08,With Caravan,15,Return visit,Desk,65–79,,,,,1.1
+1628,2026-10-08,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,0,0,3.1
+1629,2026-10-08,With Caravan,15,Lab only,Desk,40–64,,,,,3.4
+1630,2026-10-08,With Caravan,15,Return visit,Desk,18–39,,,,,4
+1631,2026-10-08,With Caravan,16,Return visit,Desk,40–64,,,,,2.2
+1632,2026-10-08,With Caravan,16,New patient,Desk,80+,,,,,3.1
+1633,2026-10-08,With Caravan,16,New patient,Desk,40–64,,,,,1.2
+1634,2026-10-08,With Caravan,16,Lab only,Desk,18–39,,,,,1.4
+1635,2026-10-08,With Caravan,16,Lab only,Desk,40–64,,,,,2.2
+1636,2026-10-09,With Caravan,8,Lab only,Desk,80+,,,,,2.7
+1637,2026-10-09,With Caravan,8,Return visit,Phone,65–79,Medical terms,1,1,0,1.5
+1638,2026-10-09,With Caravan,8,Same-day add-on,Desk,80+,,,,,2.5
+1639,2026-10-09,With Caravan,8,Return visit,Phone,18–39,Medical terms,1,1,1,1.5
+1640,2026-10-09,With Caravan,9,Return visit,Phone,18–39,,,1,0,1.5
+1641,2026-10-09,With Caravan,9,Return visit,Phone,80+,Medical terms,1,0,0,1.8
+1642,2026-10-09,With Caravan,9,Same-day add-on,Desk,65–79,,,,,3.9
+1643,2026-10-09,With Caravan,9,Return visit,Desk,40–64,,,,,2.7
+1644,2026-10-09,With Caravan,9,Return visit,Desk,40–64,,,,,3.8
+1645,2026-10-09,With Caravan,9,Return visit,Phone,40–64,Medical terms,1,1,0,1.3
+1646,2026-10-09,With Caravan,10,New patient,Desk,18–39,,,,,4.5
+1647,2026-10-09,With Caravan,10,Same-day add-on,Phone,40–64,Medical terms,1,1,0,2.8
+1648,2026-10-09,With Caravan,10,Same-day add-on,Desk,18–39,,,,,2.5
+1649,2026-10-09,With Caravan,10,Return visit,Phone,18–39,Medical terms,1,1,0,2.6
+1650,2026-10-09,With Caravan,10,Return visit,Desk,65–79,,,,,3.8
+1651,2026-10-09,With Caravan,10,Return visit,Phone,80+,,,0,0,3.9
+1652,2026-10-09,With Caravan,11,Return visit,Phone,80+,,,0,0,5.5
+1653,2026-10-09,With Caravan,11,Lab only,Desk,80+,,,,,3.1
+1654,2026-10-09,With Caravan,11,Same-day add-on,Desk,80+,,,,,2
+1655,2026-10-09,With Caravan,11,Same-day add-on,Desk,65–79,,,,,1.9
+1656,2026-10-09,With Caravan,11,Lab only,Desk,40–64,,,,,1.8
+1657,2026-10-09,With Caravan,12,Return visit,Phone,65–79,Simple words,0,1,0,1.7
+1658,2026-10-09,With Caravan,12,Return visit,Phone,65–79,Medical terms,1,0,0,4
+1659,2026-10-09,With Caravan,12,Same-day add-on,Phone,65–79,Simple words,0,1,0,1.6
+1660,2026-10-09,With Caravan,12,Same-day add-on,Desk,80+,,,,,2.4
+1661,2026-10-09,With Caravan,12,New patient,Desk,18–39,,,,,3
+1662,2026-10-09,With Caravan,12,Same-day add-on,Phone,40–64,Medical terms,1,1,0,1.5
+1663,2026-10-09,With Caravan,12,Lab only,Desk,40–64,,,,,2.2
+1664,2026-10-09,With Caravan,12,Return visit,Desk,18–39,,,,,2.5
+1665,2026-10-09,With Caravan,13,Same-day add-on,Desk,65–79,,,,,5.9
+1666,2026-10-09,With Caravan,13,Lab only,Desk,40–64,,,,,1.6
+1667,2026-10-09,With Caravan,13,Same-day add-on,Desk,65–79,,,,,4.8
+1668,2026-10-09,With Caravan,13,Same-day add-on,Phone,80+,Medical terms,1,1,0,1.9
+1669,2026-10-09,With Caravan,13,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.5
+1670,2026-10-09,With Caravan,13,Return visit,Desk,18–39,,,,,5.1
+1671,2026-10-09,With Caravan,13,Lab only,Desk,65–79,,,,,2
+1672,2026-10-09,With Caravan,13,Return visit,Phone,65–79,Medical terms,1,1,1,1.7
+1673,2026-10-09,With Caravan,13,Return visit,Desk,65–79,,,,,1.5
+1674,2026-10-09,With Caravan,14,Return visit,Phone,18–39,,,1,0,1
+1675,2026-10-09,With Caravan,14,Same-day add-on,Phone,40–64,,,1,0,1
+1676,2026-10-09,With Caravan,14,Return visit,Desk,80+,,,,,4.6
+1677,2026-10-09,With Caravan,14,Lab only,Desk,65–79,,,,,4.6
+1678,2026-10-09,With Caravan,14,Same-day add-on,Phone,18–39,Medical terms,1,1,0,0.9
+1679,2026-10-09,With Caravan,14,Return visit,Desk,80+,,,,,2.1
+1680,2026-10-09,With Caravan,14,Return visit,Desk,65–79,,,,,2.8
+1681,2026-10-09,With Caravan,14,Lab only,Desk,65–79,,,,,3
+1682,2026-10-09,With Caravan,15,Lab only,Desk,18–39,,,,,2.9
+1683,2026-10-09,With Caravan,15,Return visit,Phone,40–64,Simple words,0,1,1,1.8
+1684,2026-10-09,With Caravan,15,Same-day add-on,Phone,40–64,Medical terms,1,0,0,3.4
+1685,2026-10-09,With Caravan,15,Return visit,Desk,40–64,,,,,2.3
+1686,2026-10-09,With Caravan,15,Return visit,Phone,80+,Simple words,0,1,1,1.9
+1687,2026-10-09,With Caravan,15,Same-day add-on,Phone,80+,Simple words,0,1,0,1.7
+1688,2026-10-09,With Caravan,15,Lab only,Desk,65–79,,,,,1.7
+1689,2026-10-09,With Caravan,15,Return visit,Phone,80+,Simple words,0,1,0,1.4
+1690,2026-10-09,With Caravan,16,Lab only,Desk,18–39,,,,,1.9
+1691,2026-10-09,With Caravan,16,Same-day add-on,Desk,80+,,,,,2.1
+1692,2026-10-09,With Caravan,16,Same-day add-on,Desk,80+,,,,,2.9
+1693,2026-10-09,With Caravan,16,Return visit,Phone,65–79,,,0,0,4.4
+1694,2026-10-12,With Caravan,8,Lab only,Desk,40–64,,,,,2.5
+1695,2026-10-12,With Caravan,8,Lab only,Desk,40–64,,,,,2.7
+1696,2026-10-12,With Caravan,8,New patient,Desk,40–64,,,,,3.2
+1697,2026-10-12,With Caravan,8,Lab only,Desk,65–79,,,,,2.4
+1698,2026-10-12,With Caravan,8,Same-day add-on,Phone,65–79,Medical terms,1,1,0,0.6
+1699,2026-10-12,With Caravan,8,Lab only,Desk,18–39,,,,,2.3
+1700,2026-10-12,With Caravan,8,Same-day add-on,Desk,18–39,,,,,2.9
+1701,2026-10-12,With Caravan,9,New patient,Desk,18–39,,,,,3.4
+1702,2026-10-12,With Caravan,9,Same-day add-on,Desk,40–64,,,,,2.6
+1703,2026-10-12,With Caravan,9,Same-day add-on,Desk,65–79,,,,,2.3
+1704,2026-10-12,With Caravan,9,Same-day add-on,Phone,18–39,Medical terms,1,1,0,1.5
+1705,2026-10-12,With Caravan,9,Return visit,Phone,40–64,Simple words,0,1,0,1.2
+1706,2026-10-12,With Caravan,9,Lab only,Desk,80+,,,,,2.4
+1707,2026-10-12,With Caravan,9,Return visit,Phone,65–79,Simple words,0,0,1,7.9
+1708,2026-10-12,With Caravan,9,Return visit,Desk,40–64,,,,,3.7
+1709,2026-10-12,With Caravan,9,New patient,Desk,65–79,,,,,3.5
+1710,2026-10-12,With Caravan,10,New patient,Desk,18–39,,,,,3.4
+1711,2026-10-12,With Caravan,10,New patient,Desk,80+,,,,,2.7
+1712,2026-10-12,With Caravan,10,New patient,Desk,18–39,,,,,1.9
+1713,2026-10-12,With Caravan,10,New patient,Desk,80+,,,,,3.2
+1714,2026-10-12,With Caravan,10,Return visit,Phone,65–79,Medical terms,1,1,0,1.7
+1715,2026-10-12,With Caravan,10,Return visit,Desk,65–79,,,,,3.1
+1716,2026-10-12,With Caravan,10,Same-day add-on,Desk,65–79,,,,,2.3
+1717,2026-10-12,With Caravan,10,Return visit,Phone,18–39,,,1,0,1.6
+1718,2026-10-12,With Caravan,10,Lab only,Desk,40–64,,,,,2.2
+1719,2026-10-12,With Caravan,10,Same-day add-on,Desk,65–79,,,,,4
+1720,2026-10-12,With Caravan,11,Return visit,Phone,80+,,,0,0,1.8
+1721,2026-10-12,With Caravan,11,Return visit,Phone,40–64,Medical terms,1,0,0,5.2
+1722,2026-10-12,With Caravan,11,Return visit,Desk,65–79,,,,,2.9
+1723,2026-10-12,With Caravan,11,Return visit,Desk,65–79,,,,,3
+1724,2026-10-12,With Caravan,12,Lab only,Desk,18–39,,,,,4.3
+1725,2026-10-12,With Caravan,12,Return visit,Phone,65–79,Simple words,0,1,0,1.3
+1726,2026-10-12,With Caravan,12,Same-day add-on,Desk,40–64,,,,,2.9
+1727,2026-10-12,With Caravan,12,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.5
+1728,2026-10-12,With Caravan,12,Return visit,Desk,80+,,,,,1.8
+1729,2026-10-12,With Caravan,13,New patient,Desk,18–39,,,,,2.9
+1730,2026-10-12,With Caravan,13,Lab only,Desk,40–64,,,,,2.4
+1731,2026-10-12,With Caravan,14,Return visit,Desk,80+,,,,,5.6
+1732,2026-10-12,With Caravan,14,Lab only,Desk,40–64,,,,,3.3
+1733,2026-10-12,With Caravan,14,New patient,Desk,40–64,,,,,3.2
+1734,2026-10-12,With Caravan,14,Lab only,Desk,80+,,,,,1.6
+1735,2026-10-12,With Caravan,14,Return visit,Desk,40–64,,,,,3.1
+1736,2026-10-12,With Caravan,15,Same-day add-on,Desk,40–64,,,,,1.7
+1737,2026-10-12,With Caravan,15,Lab only,Desk,65–79,,,,,2.3
+1738,2026-10-12,With Caravan,15,Return visit,Phone,65–79,Simple words,0,1,0,0.9
+1739,2026-10-12,With Caravan,15,New patient,Desk,40–64,,,,,3.9
+1740,2026-10-12,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,1,0,2.5
+1741,2026-10-12,With Caravan,15,Return visit,Desk,18–39,,,,,3.8
+1742,2026-10-12,With Caravan,15,New patient,Desk,40–64,,,,,2.1
+1743,2026-10-12,With Caravan,16,Lab only,Desk,80+,,,,,1.8
+1744,2026-10-12,With Caravan,16,New patient,Desk,80+,,,,,4.4
+1745,2026-10-12,With Caravan,16,Lab only,Desk,65–79,,,,,1.8
+1746,2026-10-13,With Caravan,8,New patient,Desk,80+,,,,,4.3
+1747,2026-10-13,With Caravan,8,Lab only,Desk,40–64,,,,,2.2
+1748,2026-10-13,With Caravan,8,Return visit,Phone,18–39,Medical terms,1,1,0,2.3
+1749,2026-10-13,With Caravan,8,New patient,Desk,65–79,,,,,4.4
+1750,2026-10-13,With Caravan,9,New patient,Desk,80+,,,,,3.5
+1751,2026-10-13,With Caravan,9,Return visit,Desk,65–79,,,,,4.8
+1752,2026-10-13,With Caravan,9,Return visit,Desk,65–79,,,,,2.6
+1753,2026-10-13,With Caravan,9,Return visit,Desk,18–39,,,,,2.7
+1754,2026-10-13,With Caravan,9,Same-day add-on,Desk,80+,,,,,2.7
+1755,2026-10-13,With Caravan,9,Lab only,Desk,18–39,,,,,4.2
+1756,2026-10-13,With Caravan,9,Lab only,Desk,80+,,,,,3.2
+1757,2026-10-13,With Caravan,9,New patient,Desk,80+,,,,,5.6
+1758,2026-10-13,With Caravan,10,Return visit,Phone,65–79,Simple words,0,1,0,0.8
+1759,2026-10-13,With Caravan,10,Lab only,Desk,65–79,,,,,3.7
+1760,2026-10-13,With Caravan,10,Return visit,Phone,65–79,Simple words,0,1,0,1.7
+1761,2026-10-13,With Caravan,10,Same-day add-on,Desk,18–39,,,,,6.7
+1762,2026-10-13,With Caravan,10,Return visit,Desk,40–64,,,,,2.3
+1763,2026-10-13,With Caravan,11,Return visit,Desk,18–39,,,,,4.2
+1764,2026-10-13,With Caravan,11,Lab only,Desk,18–39,,,,,6.4
+1765,2026-10-13,With Caravan,11,Same-day add-on,Phone,65–79,,,0,0,6.2
+1766,2026-10-13,With Caravan,11,New patient,Desk,80+,,,,,2.2
+1767,2026-10-13,With Caravan,11,Lab only,Desk,65–79,,,,,2.2
+1768,2026-10-13,With Caravan,11,Lab only,Desk,40–64,,,,,5.6
+1769,2026-10-13,With Caravan,11,Lab only,Desk,65–79,,,,,4.9
+1770,2026-10-13,With Caravan,12,New patient,Desk,40–64,,,,,1.2
+1771,2026-10-13,With Caravan,12,Return visit,Phone,40–64,Simple words,0,1,0,2.3
+1772,2026-10-13,With Caravan,12,Return visit,Phone,80+,Simple words,0,1,0,1.4
+1773,2026-10-13,With Caravan,12,Same-day add-on,Desk,80+,,,,,2.5
+1774,2026-10-13,With Caravan,13,Return visit,Desk,65–79,,,,,3.2
+1775,2026-10-13,With Caravan,13,Same-day add-on,Desk,80+,,,,,2.5
+1776,2026-10-13,With Caravan,13,New patient,Desk,18–39,,,,,2.9
+1777,2026-10-13,With Caravan,13,Same-day add-on,Phone,18–39,Simple words,0,1,0,3.5
+1778,2026-10-13,With Caravan,13,New patient,Desk,80+,,,,,2.3
+1779,2026-10-13,With Caravan,13,Return visit,Phone,40–64,Medical terms,1,1,1,2
+1780,2026-10-13,With Caravan,13,Same-day add-on,Desk,80+,,,,,3
+1781,2026-10-13,With Caravan,13,Lab only,Desk,18–39,,,,,2.6
+1782,2026-10-13,With Caravan,13,Lab only,Desk,40–64,,,,,2.5
+1783,2026-10-13,With Caravan,13,Return visit,Phone,80+,,,1,1,2.3
+1784,2026-10-13,With Caravan,13,Return visit,Phone,40–64,Simple words,0,1,0,1.4
+1785,2026-10-13,With Caravan,13,Return visit,Phone,40–64,Simple words,0,1,0,2.3
+1786,2026-10-13,With Caravan,14,Return visit,Phone,65–79,,,0,0,4
+1787,2026-10-13,With Caravan,14,Lab only,Desk,18–39,,,,,2.7
+1788,2026-10-13,With Caravan,14,Lab only,Desk,18–39,,,,,2.1
+1789,2026-10-13,With Caravan,14,Same-day add-on,Phone,65–79,Simple words,0,1,1,2.3
+1790,2026-10-13,With Caravan,14,Same-day add-on,Desk,65–79,,,,,3.7
+1791,2026-10-13,With Caravan,15,Same-day add-on,Desk,18–39,,,,,1.8
+1792,2026-10-13,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,1,0,2.7
+1793,2026-10-13,With Caravan,15,Return visit,Desk,65–79,,,,,1.8
+1794,2026-10-13,With Caravan,15,Same-day add-on,Desk,65–79,,,,,2.6
+1795,2026-10-13,With Caravan,15,Lab only,Desk,40–64,,,,,1.2
+1796,2026-10-13,With Caravan,15,Lab only,Desk,65–79,,,,,2
+1797,2026-10-13,With Caravan,15,Return visit,Phone,65–79,Medical terms,1,1,0,1.7
+1798,2026-10-13,With Caravan,15,Lab only,Desk,65–79,,,,,2.1
+1799,2026-10-14,With Caravan,8,Same-day add-on,Desk,80+,,,,,4.4
+1800,2026-10-14,With Caravan,8,Lab only,Desk,65–79,,,,,3.5
+1801,2026-10-14,With Caravan,8,Return visit,Phone,18–39,,,1,0,1.2
+1802,2026-10-14,With Caravan,8,Lab only,Desk,80+,,,,,2.5
+1803,2026-10-14,With Caravan,8,Return visit,Desk,40–64,,,,,8.2
+1804,2026-10-14,With Caravan,8,Lab only,Desk,40–64,,,,,2.7
+1805,2026-10-14,With Caravan,8,Return visit,Phone,40–64,Medical terms,1,1,0,1.2
+1806,2026-10-14,With Caravan,8,Return visit,Desk,80+,,,,,2
+1807,2026-10-14,With Caravan,9,Lab only,Desk,80+,,,,,4
+1808,2026-10-14,With Caravan,9,Return visit,Phone,40–64,Medical terms,1,1,0,1.8
+1809,2026-10-14,With Caravan,9,Return visit,Desk,65–79,,,,,4.1
+1810,2026-10-14,With Caravan,9,Lab only,Desk,65–79,,,,,1.8
+1811,2026-10-14,With Caravan,9,Lab only,Desk,40–64,,,,,4.3
+1812,2026-10-14,With Caravan,9,Return visit,Phone,40–64,Simple words,0,1,0,1.7
+1813,2026-10-14,With Caravan,9,Return visit,Desk,80+,,,,,3.2
+1814,2026-10-14,With Caravan,9,Same-day add-on,Phone,80+,Simple words,0,1,1,2.7
+1815,2026-10-14,With Caravan,9,Lab only,Desk,40–64,,,,,4.8
+1816,2026-10-14,With Caravan,9,Same-day add-on,Phone,80+,Medical terms,1,0,1,8.1
+1817,2026-10-14,With Caravan,9,Same-day add-on,Desk,65–79,,,,,3.4
+1818,2026-10-14,With Caravan,10,New patient,Desk,80+,,,,,4.8
+1819,2026-10-14,With Caravan,10,Lab only,Desk,65–79,,,,,4
+1820,2026-10-14,With Caravan,10,Same-day add-on,Phone,18–39,Simple words,0,1,0,2.2
+1821,2026-10-14,With Caravan,10,Return visit,Desk,80+,,,,,2.8
+1822,2026-10-14,With Caravan,10,Return visit,Desk,40–64,,,,,3.3
+1823,2026-10-14,With Caravan,10,Return visit,Desk,65–79,,,,,3
+1824,2026-10-14,With Caravan,10,Same-day add-on,Desk,40–64,,,,,3.2
+1825,2026-10-14,With Caravan,10,Return visit,Desk,40–64,,,,,2.5
+1826,2026-10-14,With Caravan,10,Lab only,Desk,18–39,,,,,3.6
+1827,2026-10-14,With Caravan,11,Return visit,Phone,80+,Simple words,0,1,0,2.1
+1828,2026-10-14,With Caravan,11,New patient,Desk,80+,,,,,3.4
+1829,2026-10-14,With Caravan,11,Return visit,Phone,18–39,Medical terms,1,1,0,1.1
+1830,2026-10-14,With Caravan,11,Same-day add-on,Phone,80+,Simple words,0,1,0,2
+1831,2026-10-14,With Caravan,12,Return visit,Phone,40–64,,,1,0,1.7
+1832,2026-10-14,With Caravan,12,Return visit,Phone,40–64,Medical terms,1,1,1,2.4
+1833,2026-10-14,With Caravan,12,Lab only,Desk,80+,,,,,3.6
+1834,2026-10-14,With Caravan,13,Lab only,Desk,65–79,,,,,1.9
+1835,2026-10-14,With Caravan,13,Same-day add-on,Phone,65–79,Simple words,0,1,0,1.6
+1836,2026-10-14,With Caravan,13,Same-day add-on,Desk,65–79,,,,,2.5
+1837,2026-10-14,With Caravan,13,Return visit,Desk,65–79,,,,,4.4
+1838,2026-10-14,With Caravan,13,Return visit,Desk,80+,,,,,1.8
+1839,2026-10-14,With Caravan,13,Lab only,Desk,65–79,,,,,2.9
+1840,2026-10-14,With Caravan,13,New patient,Desk,65–79,,,,,3.4
+1841,2026-10-14,With Caravan,13,Return visit,Phone,80+,,,0,0,5
+1842,2026-10-14,With Caravan,14,Lab only,Desk,65–79,,,,,1.9
+1843,2026-10-14,With Caravan,15,Lab only,Desk,40–64,,,,,2
+1844,2026-10-14,With Caravan,15,Return visit,Desk,65–79,,,,,4.4
+1845,2026-10-14,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,1,0,1.8
+1846,2026-10-14,With Caravan,15,Return visit,Desk,40–64,,,,,1.7
+1847,2026-10-14,With Caravan,16,Lab only,Desk,40–64,,,,,3.7
+1848,2026-10-14,With Caravan,16,Lab only,Desk,40–64,,,,,3.6
+1849,2026-10-14,With Caravan,16,Return visit,Desk,65–79,,,,,3.6
+1850,2026-10-14,With Caravan,16,Return visit,Phone,40–64,Medical terms,1,1,0,1.4
+1851,2026-10-14,With Caravan,16,Return visit,Phone,40–64,,,1,0,1.7
+1852,2026-10-15,With Caravan,8,Return visit,Phone,18–39,,,1,0,1.6
+1853,2026-10-15,With Caravan,8,Return visit,Phone,80+,Medical terms,1,1,0,2.5
+1854,2026-10-15,With Caravan,8,Lab only,Desk,80+,,,,,2.1
+1855,2026-10-15,With Caravan,8,New patient,Desk,65–79,,,,,3.5
+1856,2026-10-15,With Caravan,8,Return visit,Desk,18–39,,,,,5.2
+1857,2026-10-15,With Caravan,8,New patient,Desk,18–39,,,,,3.2
+1858,2026-10-15,With Caravan,8,Same-day add-on,Desk,80+,,,,,8.8
+1859,2026-10-15,With Caravan,8,New patient,Desk,18–39,,,,,4.4
+1860,2026-10-15,With Caravan,8,New patient,Desk,40–64,,,,,2.7
+1861,2026-10-15,With Caravan,8,Return visit,Phone,40–64,Medical terms,1,1,0,2.1
+1862,2026-10-15,With Caravan,9,Return visit,Phone,80+,Simple words,0,1,1,2.1
+1863,2026-10-15,With Caravan,9,Return visit,Phone,65–79,Simple words,0,1,0,2.2
+1864,2026-10-15,With Caravan,9,Return visit,Phone,80+,Medical terms,1,1,0,2.6
+1865,2026-10-15,With Caravan,9,Return visit,Phone,40–64,Medical terms,1,1,0,2.5
+1866,2026-10-15,With Caravan,9,Return visit,Phone,65–79,Medical terms,1,0,0,4.9
+1867,2026-10-15,With Caravan,9,Lab only,Desk,40–64,,,,,3
+1868,2026-10-15,With Caravan,9,Lab only,Desk,40–64,,,,,3.2
+1869,2026-10-15,With Caravan,10,New patient,Desk,65–79,,,,,2.2
+1870,2026-10-15,With Caravan,10,Return visit,Phone,18–39,,,1,0,2
+1871,2026-10-15,With Caravan,10,Same-day add-on,Phone,65–79,Simple words,0,1,0,1.7
+1872,2026-10-15,With Caravan,10,Return visit,Desk,40–64,,,,,3.5
+1873,2026-10-15,With Caravan,10,Same-day add-on,Phone,65–79,Simple words,0,0,0,4.7
+1874,2026-10-15,With Caravan,10,Return visit,Desk,65–79,,,,,3.9
+1875,2026-10-15,With Caravan,10,New patient,Desk,80+,,,,,3.6
+1876,2026-10-15,With Caravan,11,Lab only,Desk,18–39,,,,,2.1
+1877,2026-10-15,With Caravan,11,Return visit,Phone,65–79,Medical terms,1,1,1,2
+1878,2026-10-15,With Caravan,11,Return visit,Desk,40–64,,,,,3.7
+1879,2026-10-15,With Caravan,12,Return visit,Phone,65–79,Medical terms,1,1,0,4.5
+1880,2026-10-15,With Caravan,12,Return visit,Desk,40–64,,,,,3.7
+1881,2026-10-15,With Caravan,12,New patient,Desk,65–79,,,,,2
+1882,2026-10-15,With Caravan,12,Return visit,Phone,40–64,Simple words,0,1,0,1.5
+1883,2026-10-15,With Caravan,12,Same-day add-on,Desk,40–64,,,,,1.3
+1884,2026-10-15,With Caravan,12,Return visit,Desk,40–64,,,,,2.6
+1885,2026-10-15,With Caravan,12,Return visit,Phone,65–79,,,1,0,2.8
+1886,2026-10-15,With Caravan,13,Return visit,Phone,40–64,Simple words,0,1,0,2.2
+1887,2026-10-15,With Caravan,13,Lab only,Desk,65–79,,,,,2.3
+1888,2026-10-15,With Caravan,13,Lab only,Desk,65–79,,,,,2.9
+1889,2026-10-15,With Caravan,13,Lab only,Desk,65–79,,,,,4
+1890,2026-10-15,With Caravan,13,Return visit,Desk,40–64,,,,,2.9
+1891,2026-10-15,With Caravan,13,Return visit,Phone,80+,Simple words,0,1,0,2.4
+1892,2026-10-15,With Caravan,14,Return visit,Phone,40–64,Simple words,0,1,0,0.9
+1893,2026-10-15,With Caravan,14,Lab only,Desk,65–79,,,,,4.3
+1894,2026-10-15,With Caravan,14,Return visit,Phone,65–79,Medical terms,1,1,1,2.2
+1895,2026-10-15,With Caravan,14,Return visit,Desk,80+,,,,,3.3
+1896,2026-10-15,With Caravan,14,New patient,Desk,65–79,,,,,2.5
+1897,2026-10-15,With Caravan,14,Return visit,Desk,40–64,,,,,2.6
+1898,2026-10-15,With Caravan,14,Same-day add-on,Phone,80+,Simple words,0,1,1,1.9
+1899,2026-10-15,With Caravan,14,Return visit,Phone,40–64,Medical terms,1,0,0,3.2
+1900,2026-10-15,With Caravan,15,Lab only,Desk,18–39,,,,,3.9
+1901,2026-10-15,With Caravan,15,Return visit,Desk,65–79,,,,,2.9
+1902,2026-10-15,With Caravan,15,Same-day add-on,Phone,40–64,Medical terms,1,1,1,1.9
+1903,2026-10-15,With Caravan,15,Lab only,Desk,18–39,,,,,2.5
+1904,2026-10-15,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,1,0,2.3
+1905,2026-10-15,With Caravan,15,Return visit,Phone,18–39,Medical terms,1,1,0,2.6
+1906,2026-10-15,With Caravan,15,Return visit,Phone,18–39,,,1,0,1.2
+1907,2026-10-15,With Caravan,16,Return visit,Phone,40–64,Medical terms,1,1,0,2.2
+1908,2026-10-15,With Caravan,16,Same-day add-on,Desk,80+,,,,,1.7
+1909,2026-10-16,With Caravan,8,Return visit,Phone,18–39,Medical terms,1,1,0,2.3
+1910,2026-10-16,With Caravan,8,Lab only,Desk,80+,,,,,3.4
+1911,2026-10-16,With Caravan,8,Same-day add-on,Phone,40–64,Medical terms,1,0,0,5.3
+1912,2026-10-16,With Caravan,8,Lab only,Desk,40–64,,,,,2.7
+1913,2026-10-16,With Caravan,8,New patient,Desk,80+,,,,,3.6
+1914,2026-10-16,With Caravan,8,Lab only,Desk,40–64,,,,,2.3
+1915,2026-10-16,With Caravan,8,Return visit,Desk,65–79,,,,,2.5
+1916,2026-10-16,With Caravan,8,Return visit,Desk,65–79,,,,,2.1
+1917,2026-10-16,With Caravan,8,Return visit,Phone,40–64,Simple words,0,1,0,1.9
+1918,2026-10-16,With Caravan,8,New patient,Desk,80+,,,,,4.8
+1919,2026-10-16,With Caravan,8,New patient,Desk,65–79,,,,,3.6
+1920,2026-10-16,With Caravan,9,Return visit,Phone,80+,,,0,0,3.9
+1921,2026-10-16,With Caravan,9,Lab only,Desk,40–64,,,,,3.3
+1922,2026-10-16,With Caravan,9,Lab only,Desk,65–79,,,,,1.7
+1923,2026-10-16,With Caravan,9,Same-day add-on,Phone,18–39,Medical terms,1,1,0,1.9
+1924,2026-10-16,With Caravan,9,Return visit,Phone,65–79,Medical terms,1,1,0,2.2
+1925,2026-10-16,With Caravan,9,Lab only,Desk,65–79,,,,,4.8
+1926,2026-10-16,With Caravan,9,Same-day add-on,Phone,65–79,Simple words,0,1,0,2.6
+1927,2026-10-16,With Caravan,9,Lab only,Desk,65–79,,,,,2.6
+1928,2026-10-16,With Caravan,9,Lab only,Desk,80+,,,,,6.2
+1929,2026-10-16,With Caravan,9,Return visit,Phone,40–64,Simple words,0,1,0,1.7
+1930,2026-10-16,With Caravan,9,New patient,Desk,80+,,,,,2.9
+1931,2026-10-16,With Caravan,10,Same-day add-on,Phone,65–79,Medical terms,1,0,0,3.6
+1932,2026-10-16,With Caravan,10,Lab only,Desk,80+,,,,,2
+1933,2026-10-16,With Caravan,10,Lab only,Desk,40–64,,,,,3.7
+1934,2026-10-16,With Caravan,10,Same-day add-on,Phone,40–64,,,1,0,5.8
+1935,2026-10-16,With Caravan,10,Return visit,Phone,40–64,,,1,1,1.2
+1936,2026-10-16,With Caravan,10,Return visit,Desk,65–79,,,,,2.4
+1937,2026-10-16,With Caravan,10,Return visit,Phone,40–64,Medical terms,1,0,0,6.5
+1938,2026-10-16,With Caravan,10,Return visit,Phone,18–39,Medical terms,1,1,0,2.3
+1939,2026-10-16,With Caravan,11,Return visit,Phone,80+,Simple words,0,1,0,1.5
+1940,2026-10-16,With Caravan,11,New patient,Desk,80+,,,,,2.5
+1941,2026-10-16,With Caravan,11,Return visit,Desk,40–64,,,,,3.8
+1942,2026-10-16,With Caravan,12,Lab only,Desk,80+,,,,,2.2
+1943,2026-10-16,With Caravan,12,Return visit,Desk,65–79,,,,,7.3
+1944,2026-10-16,With Caravan,12,Return visit,Phone,65–79,Simple words,0,1,0,1.7
+1945,2026-10-16,With Caravan,12,Return visit,Phone,40–64,Medical terms,1,1,0,1.4
+1946,2026-10-16,With Caravan,13,Lab only,Desk,40–64,,,,,4.3
+1947,2026-10-16,With Caravan,13,Return visit,Desk,18–39,,,,,3
+1948,2026-10-16,With Caravan,13,Lab only,Desk,40–64,,,,,2.7
+1949,2026-10-16,With Caravan,14,Return visit,Phone,40–64,Simple words,0,1,0,1.2
+1950,2026-10-16,With Caravan,14,Return visit,Phone,80+,Simple words,0,1,0,2.2
+1951,2026-10-16,With Caravan,14,New patient,Desk,40–64,,,,,3.7
+1952,2026-10-16,With Caravan,14,Same-day add-on,Desk,65–79,,,,,3.4
+1953,2026-10-16,With Caravan,14,Return visit,Phone,40–64,,,0,0,4
+1954,2026-10-16,With Caravan,14,New patient,Desk,65–79,,,,,3.3
+1955,2026-10-16,With Caravan,15,Return visit,Phone,65–79,Medical terms,1,1,0,1.2
+1956,2026-10-16,With Caravan,15,Lab only,Desk,80+,,,,,3.3
+1957,2026-10-16,With Caravan,15,New patient,Desk,80+,,,,,3.2
+1958,2026-10-16,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,1,0,1.5
+1959,2026-10-16,With Caravan,15,Return visit,Phone,40–64,Simple words,0,1,0,1.8
+1960,2026-10-16,With Caravan,16,Same-day add-on,Phone,65–79,Medical terms,1,1,0,0.8
+1961,2026-10-16,With Caravan,16,Return visit,Desk,80+,,,,,4.2
+1962,2026-10-16,With Caravan,16,Return visit,Desk,65–79,,,,,2.5
+1963,2026-10-19,With Caravan,8,New patient,Desk,18–39,,,,,3.9
+1964,2026-10-19,With Caravan,8,Lab only,Desk,80+,,,,,3.5
+1965,2026-10-19,With Caravan,8,Same-day add-on,Phone,80+,Simple words,0,1,1,3
+1966,2026-10-19,With Caravan,8,Same-day add-on,Phone,18–39,Medical terms,1,1,0,2.5
+1967,2026-10-19,With Caravan,8,Return visit,Phone,65–79,Simple words,0,1,0,1.7
+1968,2026-10-19,With Caravan,8,Return visit,Desk,65–79,,,,,2.8
+1969,2026-10-19,With Caravan,8,Lab only,Desk,65–79,,,,,2.1
+1970,2026-10-19,With Caravan,9,New patient,Desk,80+,,,,,3.7
+1971,2026-10-19,With Caravan,9,Lab only,Desk,65–79,,,,,6
+1972,2026-10-19,With Caravan,9,Return visit,Phone,40–64,Simple words,0,0,0,3
+1973,2026-10-19,With Caravan,9,Same-day add-on,Phone,18–39,,,1,0,1.2
+1974,2026-10-19,With Caravan,9,Return visit,Desk,65–79,,,,,5.1
+1975,2026-10-19,With Caravan,9,Return visit,Phone,40–64,,,1,0,3.9
+1976,2026-10-19,With Caravan,10,Lab only,Desk,40–64,,,,,3.4
+1977,2026-10-19,With Caravan,10,New patient,Desk,40–64,,,,,3.2
+1978,2026-10-19,With Caravan,10,Return visit,Desk,65–79,,,,,2.4
+1979,2026-10-19,With Caravan,10,Return visit,Phone,80+,Simple words,0,0,0,4.8
+1980,2026-10-19,With Caravan,10,Return visit,Desk,65–79,,,,,2
+1981,2026-10-19,With Caravan,10,Return visit,Desk,40–64,,,,,2.6
+1982,2026-10-19,With Caravan,10,New patient,Desk,80+,,,,,3.9
+1983,2026-10-19,With Caravan,11,Lab only,Desk,65–79,,,,,1.9
+1984,2026-10-19,With Caravan,11,New patient,Desk,40–64,,,,,2.5
+1985,2026-10-19,With Caravan,11,Return visit,Desk,40–64,,,,,2.6
+1986,2026-10-19,With Caravan,11,Return visit,Desk,65–79,,,,,3.4
+1987,2026-10-19,With Caravan,11,Return visit,Phone,40–64,,,1,0,2.3
+1988,2026-10-19,With Caravan,11,Return visit,Phone,80+,Simple words,0,1,0,2.8
+1989,2026-10-19,With Caravan,11,New patient,Desk,65–79,,,,,3.5
+1990,2026-10-19,With Caravan,11,Same-day add-on,Phone,40–64,Simple words,0,0,0,3.5
+1991,2026-10-19,With Caravan,11,Return visit,Phone,80+,Simple words,0,1,0,1.3
+1992,2026-10-19,With Caravan,12,Return visit,Desk,65–79,,,,,4.8
+1993,2026-10-19,With Caravan,12,Same-day add-on,Desk,65–79,,,,,2.2
+1994,2026-10-19,With Caravan,13,Lab only,Desk,65–79,,,,,2.7
+1995,2026-10-19,With Caravan,13,Same-day add-on,Phone,80+,Simple words,0,1,0,1.8
+1996,2026-10-19,With Caravan,13,Lab only,Desk,40–64,,,,,3
+1997,2026-10-19,With Caravan,14,New patient,Desk,65–79,,,,,2.3
+1998,2026-10-19,With Caravan,14,Return visit,Phone,65–79,Simple words,0,1,0,2.2
+1999,2026-10-19,With Caravan,14,Return visit,Phone,40–64,Medical terms,1,1,1,1.7
+2000,2026-10-19,With Caravan,14,Lab only,Desk,40–64,,,,,4
+2001,2026-10-19,With Caravan,14,Return visit,Desk,65–79,,,,,2.2
+2002,2026-10-19,With Caravan,14,Return visit,Phone,80+,,,1,0,3.2
+2003,2026-10-19,With Caravan,14,New patient,Desk,80+,,,,,2.9
+2004,2026-10-19,With Caravan,14,Lab only,Desk,40–64,,,,,2.2
+2005,2026-10-19,With Caravan,14,Same-day add-on,Phone,80+,Simple words,0,1,1,3.1
+2006,2026-10-19,With Caravan,15,New patient,Desk,65–79,,,,,2.8
+2007,2026-10-19,With Caravan,15,Lab only,Desk,65–79,,,,,1.7
+2008,2026-10-19,With Caravan,15,Return visit,Desk,80+,,,,,2.5
+2009,2026-10-19,With Caravan,16,Return visit,Desk,65–79,,,,,3.6
+2010,2026-10-19,With Caravan,16,Return visit,Phone,65–79,Medical terms,1,1,0,1.5
+2011,2026-10-19,With Caravan,16,Return visit,Desk,18–39,,,,,1.4
+2012,2026-10-20,With Caravan,8,Same-day add-on,Phone,18–39,Medical terms,1,0,0,5.2
+2013,2026-10-20,With Caravan,8,Return visit,Phone,18–39,,,0,0,5.3
+2014,2026-10-20,With Caravan,8,Same-day add-on,Phone,40–64,Simple words,0,1,0,1.3
+2015,2026-10-20,With Caravan,8,Return visit,Desk,40–64,,,,,2.4
+2016,2026-10-20,With Caravan,8,Same-day add-on,Phone,40–64,Medical terms,1,1,1,1.8
+2017,2026-10-20,With Caravan,8,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.4
+2018,2026-10-20,With Caravan,9,Return visit,Desk,65–79,,,,,3
+2019,2026-10-20,With Caravan,9,Return visit,Desk,80+,,,,,3.6
+2020,2026-10-20,With Caravan,9,Return visit,Desk,18–39,,,,,2.3
+2021,2026-10-20,With Caravan,9,Same-day add-on,Phone,18–39,,,1,0,2.7
+2022,2026-10-20,With Caravan,9,Lab only,Desk,40–64,,,,,2.6
+2023,2026-10-20,With Caravan,9,New patient,Desk,18–39,,,,,3.3
+2024,2026-10-20,With Caravan,10,Lab only,Desk,65–79,,,,,2.3
+2025,2026-10-20,With Caravan,10,Return visit,Phone,65–79,Simple words,0,1,0,1
+2026,2026-10-20,With Caravan,10,New patient,Desk,65–79,,,,,2.9
+2027,2026-10-20,With Caravan,10,Same-day add-on,Phone,18–39,,,1,0,3.5
+2028,2026-10-20,With Caravan,10,Same-day add-on,Phone,18–39,Medical terms,1,1,0,2
+2029,2026-10-20,With Caravan,10,Return visit,Phone,65–79,Medical terms,1,1,0,1.2
+2030,2026-10-20,With Caravan,10,Lab only,Desk,65–79,,,,,2
+2031,2026-10-20,With Caravan,11,Return visit,Desk,80+,,,,,2.4
+2032,2026-10-20,With Caravan,11,Lab only,Desk,65–79,,,,,4.1
+2033,2026-10-20,With Caravan,11,Same-day add-on,Phone,40–64,Medical terms,1,1,0,1.7
+2034,2026-10-20,With Caravan,11,Return visit,Phone,18–39,Medical terms,1,1,0,1.4
+2035,2026-10-20,With Caravan,11,Lab only,Desk,65–79,,,,,3.5
+2036,2026-10-20,With Caravan,11,Same-day add-on,Phone,18–39,Medical terms,1,0,0,3.1
+2037,2026-10-20,With Caravan,11,Lab only,Desk,80+,,,,,1.9
+2038,2026-10-20,With Caravan,12,Return visit,Phone,40–64,Simple words,0,1,0,2.1
+2039,2026-10-20,With Caravan,12,Return visit,Desk,65–79,,,,,2.7
+2040,2026-10-20,With Caravan,12,Return visit,Phone,65–79,Simple words,0,0,0,8.1
+2041,2026-10-20,With Caravan,12,Lab only,Desk,80+,,,,,2.5
+2042,2026-10-20,With Caravan,12,New patient,Desk,40–64,,,,,4
+2043,2026-10-20,With Caravan,12,New patient,Desk,65–79,,,,,1.9
+2044,2026-10-20,With Caravan,13,New patient,Desk,40–64,,,,,1.6
+2045,2026-10-20,With Caravan,13,Return visit,Desk,18–39,,,,,4.6
+2046,2026-10-20,With Caravan,13,New patient,Desk,65–79,,,,,2.5
+2047,2026-10-20,With Caravan,13,Return visit,Phone,65–79,Medical terms,1,1,0,1.9
+2048,2026-10-20,With Caravan,13,Return visit,Phone,80+,Medical terms,1,1,0,1.4
+2049,2026-10-20,With Caravan,13,Return visit,Desk,65–79,,,,,2.3
+2050,2026-10-20,With Caravan,13,Return visit,Phone,65–79,Simple words,0,1,0,0.7
+2051,2026-10-20,With Caravan,13,Return visit,Phone,65–79,Simple words,0,1,0,0.8
+2052,2026-10-20,With Caravan,13,New patient,Desk,18–39,,,,,3.7
+2053,2026-10-20,With Caravan,14,Lab only,Desk,65–79,,,,,3
+2054,2026-10-20,With Caravan,14,Return visit,Phone,40–64,Medical terms,1,1,0,2.1
+2055,2026-10-20,With Caravan,14,Lab only,Desk,80+,,,,,3.2
+2056,2026-10-20,With Caravan,14,Lab only,Desk,40–64,,,,,3.2
+2057,2026-10-20,With Caravan,15,Return visit,Desk,65–79,,,,,1.5
+2058,2026-10-20,With Caravan,15,Return visit,Desk,40–64,,,,,2.3
+2059,2026-10-20,With Caravan,15,Return visit,Desk,65–79,,,,,3.5
+2060,2026-10-20,With Caravan,15,Return visit,Phone,65–79,Medical terms,1,1,0,1.2
+2061,2026-10-20,With Caravan,15,Same-day add-on,Phone,40–64,Medical terms,1,0,0,5.9
+2062,2026-10-20,With Caravan,15,Same-day add-on,Phone,65–79,Simple words,0,1,1,1.8
+2063,2026-10-20,With Caravan,15,Return visit,Desk,65–79,,,,,2.5
+2064,2026-10-20,With Caravan,15,Return visit,Phone,40–64,Simple words,0,1,0,0.9
+2065,2026-10-20,With Caravan,16,Lab only,Desk,18–39,,,,,2.8
+2066,2026-10-20,With Caravan,16,Return visit,Phone,65–79,Simple words,0,1,0,1
+2067,2026-10-20,With Caravan,16,Return visit,Desk,18–39,,,,,2.1
+2068,2026-10-20,With Caravan,16,New patient,Desk,18–39,,,,,1.7
+2069,2026-10-20,With Caravan,16,Return visit,Desk,40–64,,,,,2.7
+2070,2026-10-21,With Caravan,8,New patient,Desk,40–64,,,,,3.1
+2071,2026-10-21,With Caravan,8,New patient,Desk,40–64,,,,,2.2
+2072,2026-10-21,With Caravan,8,Lab only,Desk,65–79,,,,,2.7
+2073,2026-10-21,With Caravan,8,Return visit,Desk,18–39,,,,,6.1
+2074,2026-10-21,With Caravan,8,New patient,Desk,65–79,,,,,3.9
+2075,2026-10-21,With Caravan,9,New patient,Desk,40–64,,,,,3.5
+2076,2026-10-21,With Caravan,9,Same-day add-on,Desk,40–64,,,,,3.3
+2077,2026-10-21,With Caravan,9,Lab only,Desk,65–79,,,,,3
+2078,2026-10-21,With Caravan,9,Same-day add-on,Desk,18–39,,,,,3.7
+2079,2026-10-21,With Caravan,9,Lab only,Desk,40–64,,,,,4.5
+2080,2026-10-21,With Caravan,9,Return visit,Phone,40–64,Simple words,0,1,0,1.4
+2081,2026-10-21,With Caravan,9,Lab only,Desk,40–64,,,,,3.9
+2082,2026-10-21,With Caravan,10,New patient,Desk,40–64,,,,,4.6
+2083,2026-10-21,With Caravan,10,Lab only,Desk,80+,,,,,2.5
+2084,2026-10-21,With Caravan,10,Return visit,Phone,65–79,Simple words,0,1,0,2
+2085,2026-10-21,With Caravan,10,Return visit,Phone,80+,Simple words,0,1,0,1.7
+2086,2026-10-21,With Caravan,10,Return visit,Phone,40–64,Simple words,0,0,0,3.5
+2087,2026-10-21,With Caravan,10,Return visit,Phone,40–64,Medical terms,1,1,0,2.4
+2088,2026-10-21,With Caravan,11,Same-day add-on,Phone,65–79,,,0,0,3.9
+2089,2026-10-21,With Caravan,11,New patient,Desk,80+,,,,,2.3
+2090,2026-10-21,With Caravan,11,New patient,Desk,65–79,,,,,1.9
+2091,2026-10-21,With Caravan,11,Same-day add-on,Phone,65–79,Simple words,0,1,0,1.3
+2092,2026-10-21,With Caravan,11,Lab only,Desk,40–64,,,,,3.3
+2093,2026-10-21,With Caravan,11,Same-day add-on,Desk,65–79,,,,,3.1
+2094,2026-10-21,With Caravan,11,Return visit,Phone,40–64,Medical terms,1,1,0,2.3
+2095,2026-10-21,With Caravan,11,Lab only,Desk,80+,,,,,4
+2096,2026-10-21,With Caravan,11,Return visit,Desk,65–79,,,,,1.8
+2097,2026-10-21,With Caravan,12,Lab only,Desk,65–79,,,,,2.5
+2098,2026-10-21,With Caravan,12,Return visit,Desk,40–64,,,,,2.5
+2099,2026-10-21,With Caravan,12,Return visit,Phone,18–39,Medical terms,1,1,0,1.1
+2100,2026-10-21,With Caravan,12,Return visit,Phone,80+,Medical terms,1,1,0,1.3
+2101,2026-10-21,With Caravan,12,Lab only,Desk,40–64,,,,,5.9
+2102,2026-10-21,With Caravan,12,Return visit,Phone,40–64,Simple words,0,1,0,1.9
+2103,2026-10-21,With Caravan,13,New patient,Desk,65–79,,,,,2
+2104,2026-10-21,With Caravan,13,New patient,Desk,18–39,,,,,3.2
+2105,2026-10-21,With Caravan,13,Return visit,Phone,40–64,Medical terms,1,1,0,0.9
+2106,2026-10-21,With Caravan,13,Return visit,Desk,65–79,,,,,2.7
+2107,2026-10-21,With Caravan,14,Return visit,Phone,65–79,Simple words,0,1,0,0.9
+2108,2026-10-21,With Caravan,14,Return visit,Phone,80+,Simple words,0,0,0,4
+2109,2026-10-21,With Caravan,14,Return visit,Desk,40–64,,,,,3.3
+2110,2026-10-21,With Caravan,14,Same-day add-on,Desk,65–79,,,,,3.1
+2111,2026-10-21,With Caravan,14,Return visit,Desk,65–79,,,,,4.4
+2112,2026-10-21,With Caravan,14,New patient,Desk,65–79,,,,,3
+2113,2026-10-21,With Caravan,14,Return visit,Phone,18–39,Medical terms,1,1,0,1.5
+2114,2026-10-21,With Caravan,14,Return visit,Desk,40–64,,,,,3.5
+2115,2026-10-21,With Caravan,14,Same-day add-on,Desk,40–64,,,,,3.1
+2116,2026-10-21,With Caravan,14,Return visit,Desk,18–39,,,,,3.2
+2117,2026-10-21,With Caravan,15,Return visit,Desk,18–39,,,,,4.3
+2118,2026-10-21,With Caravan,15,Return visit,Desk,80+,,,,,3.5
+2119,2026-10-21,With Caravan,15,Return visit,Desk,80+,,,,,3.5
+2120,2026-10-21,With Caravan,15,Return visit,Desk,80+,,,,,2.4
+2121,2026-10-21,With Caravan,16,Return visit,Desk,40–64,,,,,2.4
+2122,2026-10-21,With Caravan,16,Same-day add-on,Phone,18–39,Medical terms,1,1,0,1.6
+2123,2026-10-21,With Caravan,16,Return visit,Phone,40–64,Medical terms,1,0,0,2.7
+2124,2026-10-21,With Caravan,16,Lab only,Desk,18–39,,,,,1.9
+2125,2026-10-21,With Caravan,16,Lab only,Desk,40–64,,,,,2.6
+2126,2026-10-22,With Caravan,8,Return visit,Phone,65–79,Medical terms,1,1,0,3
+2127,2026-10-22,With Caravan,8,Return visit,Desk,40–64,,,,,4
+2128,2026-10-22,With Caravan,8,Return visit,Phone,65–79,Medical terms,1,1,0,1.8
+2129,2026-10-22,With Caravan,8,Same-day add-on,Desk,40–64,,,,,4
+2130,2026-10-22,With Caravan,8,Same-day add-on,Phone,18–39,,,1,0,2.2
+2131,2026-10-22,With Caravan,8,Return visit,Phone,65–79,Simple words,0,1,0,2
+2132,2026-10-22,With Caravan,9,Lab only,Desk,18–39,,,,,3.9
+2133,2026-10-22,With Caravan,9,Return visit,Desk,65–79,,,,,6.7
+2134,2026-10-22,With Caravan,9,Return visit,Phone,40–64,Simple words,0,1,0,1.7
+2135,2026-10-22,With Caravan,9,Same-day add-on,Desk,65–79,,,,,4.1
+2136,2026-10-22,With Caravan,9,Return visit,Phone,40–64,Medical terms,1,1,0,2
+2137,2026-10-22,With Caravan,9,Return visit,Phone,40–64,Simple words,0,1,0,1.9
+2138,2026-10-22,With Caravan,10,Return visit,Desk,40–64,,,,,2.8
+2139,2026-10-22,With Caravan,10,Return visit,Phone,65–79,Medical terms,1,1,0,1.1
+2140,2026-10-22,With Caravan,10,Return visit,Phone,80+,Medical terms,1,1,0,2
+2141,2026-10-22,With Caravan,10,Same-day add-on,Desk,80+,,,,,4.4
+2142,2026-10-22,With Caravan,11,Return visit,Desk,80+,,,,,4
+2143,2026-10-22,With Caravan,11,Return visit,Phone,40–64,,,1,1,3
+2144,2026-10-22,With Caravan,11,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.5
+2145,2026-10-22,With Caravan,11,Same-day add-on,Phone,65–79,Medical terms,1,0,0,2.3
+2146,2026-10-22,With Caravan,11,Return visit,Desk,65–79,,,,,3.7
+2147,2026-10-22,With Caravan,11,Return visit,Phone,18–39,Medical terms,1,1,0,1.1
+2148,2026-10-22,With Caravan,11,Return visit,Phone,65–79,Simple words,0,1,0,1.7
+2149,2026-10-22,With Caravan,11,Same-day add-on,Phone,18–39,Medical terms,1,1,0,1
+2150,2026-10-22,With Caravan,11,New patient,Desk,40–64,,,,,3
+2151,2026-10-22,With Caravan,12,Return visit,Phone,40–64,,,0,0,2.2
+2152,2026-10-22,With Caravan,12,Return visit,Desk,80+,,,,,2.3
+2153,2026-10-22,With Caravan,12,Lab only,Desk,65–79,,,,,1.9
+2154,2026-10-22,With Caravan,12,Return visit,Desk,80+,,,,,2.7
+2155,2026-10-22,With Caravan,12,Return visit,Phone,65–79,Simple words,0,1,0,2.3
+2156,2026-10-22,With Caravan,13,New patient,Desk,80+,,,,,3.2
+2157,2026-10-22,With Caravan,13,Same-day add-on,Phone,40–64,Medical terms,1,1,0,1.1
+2158,2026-10-22,With Caravan,13,Return visit,Phone,18–39,,,1,0,1.4
+2159,2026-10-22,With Caravan,13,Return visit,Phone,18–39,Medical terms,1,0,0,4
+2160,2026-10-22,With Caravan,13,New patient,Desk,40–64,,,,,5.6
+2161,2026-10-22,With Caravan,13,Return visit,Phone,18–39,Medical terms,1,1,0,1.4
+2162,2026-10-22,With Caravan,13,New patient,Desk,80+,,,,,3.2
+2163,2026-10-22,With Caravan,14,Lab only,Desk,80+,,,,,2.7
+2164,2026-10-22,With Caravan,14,Lab only,Desk,40–64,,,,,2.8
+2165,2026-10-22,With Caravan,14,Return visit,Phone,40–64,Medical terms,1,1,0,2.1
+2166,2026-10-22,With Caravan,14,Lab only,Desk,80+,,,,,4.2
+2167,2026-10-22,With Caravan,14,Return visit,Desk,80+,,,,,4
+2168,2026-10-22,With Caravan,15,Return visit,Phone,40–64,Medical terms,1,1,0,1.7
+2169,2026-10-22,With Caravan,15,Lab only,Desk,18–39,,,,,3.3
+2170,2026-10-22,With Caravan,15,New patient,Desk,40–64,,,,,5.3
+2171,2026-10-22,With Caravan,15,Lab only,Desk,40–64,,,,,4.6
+2172,2026-10-22,With Caravan,15,Lab only,Desk,80+,,,,,2.1
+2173,2026-10-22,With Caravan,15,Lab only,Desk,65–79,,,,,3.5
+2174,2026-10-22,With Caravan,16,New patient,Desk,65–79,,,,,3.3
+2175,2026-10-23,With Caravan,8,Lab only,Desk,80+,,,,,2.7
+2176,2026-10-23,With Caravan,8,Return visit,Phone,18–39,Medical terms,1,1,0,1.9
+2177,2026-10-23,With Caravan,8,Lab only,Desk,65–79,,,,,3.1
+2178,2026-10-23,With Caravan,8,Lab only,Desk,40–64,,,,,4.5
+2179,2026-10-23,With Caravan,8,Return visit,Phone,40–64,Medical terms,1,1,0,1.1
+2180,2026-10-23,With Caravan,9,Lab only,Desk,40–64,,,,,3.4
+2181,2026-10-23,With Caravan,9,Same-day add-on,Phone,65–79,Simple words,0,0,0,4.8
+2182,2026-10-23,With Caravan,9,Same-day add-on,Phone,40–64,Simple words,0,1,0,2.8
+2183,2026-10-23,With Caravan,9,Return visit,Phone,80+,Simple words,0,1,0,1.8
+2184,2026-10-23,With Caravan,9,Return visit,Desk,40–64,,,,,3.8
+2185,2026-10-23,With Caravan,9,Same-day add-on,Desk,80+,,,,,3.7
+2186,2026-10-23,With Caravan,9,Return visit,Desk,40–64,,,,,3.5
+2187,2026-10-23,With Caravan,10,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.5
+2188,2026-10-23,With Caravan,10,New patient,Desk,18–39,,,,,3.1
+2189,2026-10-23,With Caravan,10,Same-day add-on,Desk,18–39,,,,,3.7
+2190,2026-10-23,With Caravan,10,Return visit,Desk,18–39,,,,,3.5
+2191,2026-10-23,With Caravan,10,Lab only,Desk,65–79,,,,,3.9
+2192,2026-10-23,With Caravan,10,Return visit,Phone,80+,Medical terms,1,0,0,5.1
+2193,2026-10-23,With Caravan,10,Return visit,Phone,65–79,Medical terms,1,1,0,2.1
+2194,2026-10-23,With Caravan,11,Lab only,Desk,40–64,,,,,1.9
+2195,2026-10-23,With Caravan,11,Lab only,Desk,40–64,,,,,3.2
+2196,2026-10-23,With Caravan,11,Lab only,Desk,65–79,,,,,4.2
+2197,2026-10-23,With Caravan,11,Return visit,Phone,65–79,Medical terms,1,0,0,4.3
+2198,2026-10-23,With Caravan,11,Return visit,Phone,18–39,Simple words,0,1,0,1.2
+2199,2026-10-23,With Caravan,12,Return visit,Phone,65–79,Medical terms,1,1,0,2
+2200,2026-10-23,With Caravan,12,Return visit,Desk,65–79,,,,,1.6
+2201,2026-10-23,With Caravan,12,Lab only,Desk,80+,,,,,2.2
+2202,2026-10-23,With Caravan,12,Same-day add-on,Desk,80+,,,,,2
+2203,2026-10-23,With Caravan,12,Return visit,Desk,40–64,,,,,2.6
+2204,2026-10-23,With Caravan,13,Return visit,Desk,80+,,,,,4.5
+2205,2026-10-23,With Caravan,13,Same-day add-on,Desk,18–39,,,,,2.3
+2206,2026-10-23,With Caravan,13,Return visit,Desk,65–79,,,,,2
+2207,2026-10-23,With Caravan,13,Return visit,Phone,65–79,Simple words,0,1,0,1
+2208,2026-10-23,With Caravan,14,Lab only,Desk,65–79,,,,,2.6
+2209,2026-10-23,With Caravan,14,Lab only,Desk,40–64,,,,,2.4
+2210,2026-10-23,With Caravan,14,Same-day add-on,Phone,40–64,Simple words,0,1,0,1.7
+2211,2026-10-23,With Caravan,14,Return visit,Phone,18–39,Simple words,0,1,0,1.8
+2212,2026-10-23,With Caravan,14,Return visit,Desk,65–79,,,,,3.1
+2213,2026-10-23,With Caravan,15,Same-day add-on,Phone,40–64,Simple words,0,1,0,1.8
+2214,2026-10-23,With Caravan,15,Return visit,Desk,65–79,,,,,2.2
+2215,2026-10-23,With Caravan,15,Return visit,Desk,65–79,,,,,1.1
+2216,2026-10-23,With Caravan,15,Return visit,Desk,80+,,,,,6.8
+2217,2026-10-23,With Caravan,15,Same-day add-on,Desk,80+,,,,,2.4
+2218,2026-10-23,With Caravan,16,Return visit,Desk,40–64,,,,,1.5
+2219,2026-10-23,With Caravan,16,Return visit,Phone,18–39,,,1,0,1
+2220,2026-10-23,With Caravan,16,New patient,Desk,18–39,,,,,2.1
+2221,2026-10-26,With Caravan,8,Return visit,Desk,40–64,,,,,2.9
+2222,2026-10-26,With Caravan,8,New patient,Desk,18–39,,,,,4
+2223,2026-10-26,With Caravan,8,Return visit,Desk,80+,,,,,2
+2224,2026-10-26,With Caravan,8,Return visit,Phone,40–64,,,1,0,2.3
+2225,2026-10-26,With Caravan,8,New patient,Desk,80+,,,,,2.2
+2226,2026-10-26,With Caravan,8,Lab only,Desk,80+,,,,,1.9
+2227,2026-10-26,With Caravan,8,New patient,Desk,65–79,,,,,3.3
+2228,2026-10-26,With Caravan,9,Return visit,Desk,40–64,,,,,2.8
+2229,2026-10-26,With Caravan,9,Return visit,Phone,80+,Medical terms,1,0,0,2.2
+2230,2026-10-26,With Caravan,9,Return visit,Phone,40–64,Simple words,0,0,0,4.7
+2231,2026-10-26,With Caravan,10,Lab only,Desk,65–79,,,,,3.5
+2232,2026-10-26,With Caravan,10,New patient,Desk,80+,,,,,2.4
+2233,2026-10-26,With Caravan,10,Return visit,Desk,65–79,,,,,3.5
+2234,2026-10-26,With Caravan,10,Return visit,Desk,65–79,,,,,2.1
+2235,2026-10-26,With Caravan,10,Same-day add-on,Desk,65–79,,,,,5.2
+2236,2026-10-26,With Caravan,10,Lab only,Desk,65–79,,,,,3
+2237,2026-10-26,With Caravan,10,Return visit,Phone,40–64,Medical terms,1,1,0,2.1
+2238,2026-10-26,With Caravan,10,Lab only,Desk,65–79,,,,,2.1
+2239,2026-10-26,With Caravan,10,Same-day add-on,Phone,80+,Medical terms,1,0,0,4.3
+2240,2026-10-26,With Caravan,10,Same-day add-on,Phone,65–79,Simple words,0,0,0,4
+2241,2026-10-26,With Caravan,10,Return visit,Desk,18–39,,,,,4.5
+2242,2026-10-26,With Caravan,10,Same-day add-on,Desk,40–64,,,,,1.6
+2243,2026-10-26,With Caravan,10,Same-day add-on,Phone,40–64,Medical terms,1,1,0,1.9
+2244,2026-10-26,With Caravan,10,Return visit,Phone,65–79,Simple words,0,1,1,1.9
+2245,2026-10-26,With Caravan,11,Return visit,Phone,18–39,Medical terms,1,1,0,2.1
+2246,2026-10-26,With Caravan,11,Lab only,Desk,80+,,,,,4.9
+2247,2026-10-26,With Caravan,11,Same-day add-on,Phone,80+,Medical terms,1,1,0,1.9
+2248,2026-10-26,With Caravan,12,New patient,Desk,40–64,,,,,1.9
+2249,2026-10-26,With Caravan,12,Same-day add-on,Phone,18–39,Medical terms,1,0,0,4.4
+2250,2026-10-26,With Caravan,12,Return visit,Phone,65–79,Simple words,0,1,0,1.3
+2251,2026-10-26,With Caravan,12,Lab only,Desk,80+,,,,,4.6
+2252,2026-10-26,With Caravan,12,Return visit,Phone,65–79,Simple words,0,1,0,1.9
+2253,2026-10-26,With Caravan,13,Lab only,Desk,40–64,,,,,3.4
+2254,2026-10-26,With Caravan,13,Return visit,Desk,80+,,,,,2.3
+2255,2026-10-26,With Caravan,13,Return visit,Desk,40–64,,,,,3.9
+2256,2026-10-26,With Caravan,13,Return visit,Phone,18–39,,,1,0,1.9
+2257,2026-10-26,With Caravan,13,Return visit,Phone,18–39,Simple words,0,1,0,2.8
+2258,2026-10-26,With Caravan,13,Same-day add-on,Phone,65–79,Medical terms,1,1,0,2.2
+2259,2026-10-26,With Caravan,13,Return visit,Phone,40–64,Medical terms,1,0,0,3.1
+2260,2026-10-26,With Caravan,14,New patient,Desk,65–79,,,,,2.9
+2261,2026-10-26,With Caravan,14,Lab only,Desk,65–79,,,,,1.4
+2262,2026-10-26,With Caravan,14,Same-day add-on,Desk,80+,,,,,3.4
+2263,2026-10-26,With Caravan,14,Return visit,Phone,65–79,Medical terms,1,1,0,2.2
+2264,2026-10-26,With Caravan,14,Same-day add-on,Phone,40–64,Simple words,0,1,0,1.8
+2265,2026-10-26,With Caravan,14,Return visit,Phone,65–79,Simple words,0,0,0,5.7
+2266,2026-10-26,With Caravan,14,Same-day add-on,Desk,65–79,,,,,2.7
+2267,2026-10-26,With Caravan,15,Return visit,Desk,65–79,,,,,2.7
+2268,2026-10-26,With Caravan,15,Return visit,Phone,65–79,Simple words,0,1,0,2.1
+2269,2026-10-26,With Caravan,15,Return visit,Desk,80+,,,,,2.9
+2270,2026-10-26,With Caravan,15,Same-day add-on,Phone,65–79,Simple words,0,1,1,1
+2271,2026-10-26,With Caravan,15,Same-day add-on,Phone,40–64,,,0,0,3.9
+2272,2026-10-26,With Caravan,15,Return visit,Desk,65–79,,,,,2
+2273,2026-10-26,With Caravan,15,Return visit,Desk,40–64,,,,,3
+2274,2026-10-26,With Caravan,16,Return visit,Desk,65–79,,,,,2.9
+2275,2026-10-26,With Caravan,16,Return visit,Phone,65–79,Simple words,0,1,0,3.5
+2276,2026-10-26,With Caravan,16,Return visit,Phone,80+,Medical terms,1,1,0,1.2
+2277,2026-10-27,With Caravan,8,Same-day add-on,Phone,40–64,,,1,0,2.1
+2278,2026-10-27,With Caravan,8,Return visit,Desk,65–79,,,,,2.9
+2279,2026-10-27,With Caravan,8,Return visit,Desk,18–39,,,,,2.5
+2280,2026-10-27,With Caravan,8,Return visit,Desk,18–39,,,,,3
+2281,2026-10-27,With Caravan,8,Same-day add-on,Desk,65–79,,,,,2.2
+2282,2026-10-27,With Caravan,8,Same-day add-on,Desk,80+,,,,,4.6
+2283,2026-10-27,With Caravan,8,Return visit,Phone,40–64,Simple words,0,1,0,3
+2284,2026-10-27,With Caravan,9,Return visit,Desk,40–64,,,,,3.5
+2285,2026-10-27,With Caravan,9,Return visit,Desk,65–79,,,,,2.9
+2286,2026-10-27,With Caravan,9,Same-day add-on,Desk,40–64,,,,,7.3
+2287,2026-10-27,With Caravan,9,Same-day add-on,Phone,65–79,Simple words,0,1,0,3
+2288,2026-10-27,With Caravan,9,Return visit,Phone,65–79,Simple words,0,1,0,1.8
+2289,2026-10-27,With Caravan,9,Return visit,Phone,80+,Simple words,0,1,0,1.8
+2290,2026-10-27,With Caravan,9,Lab only,Desk,18–39,,,,,2.8
+2291,2026-10-27,With Caravan,9,Return visit,Phone,18–39,,,1,0,2.1
+2292,2026-10-27,With Caravan,10,New patient,Desk,80+,,,,,4.3
+2293,2026-10-27,With Caravan,10,Return visit,Desk,65–79,,,,,4.2
+2294,2026-10-27,With Caravan,10,Return visit,Desk,40–64,,,,,4.4
+2295,2026-10-27,With Caravan,10,Same-day add-on,Desk,65–79,,,,,2.2
+2296,2026-10-27,With Caravan,10,Same-day add-on,Phone,18–39,,,1,0,2.2
+2297,2026-10-27,With Caravan,10,Lab only,Desk,18–39,,,,,5.5
+2298,2026-10-27,With Caravan,10,New patient,Desk,40–64,,,,,3.6
+2299,2026-10-27,With Caravan,10,Lab only,Desk,40–64,,,,,6.1
+2300,2026-10-27,With Caravan,11,Return visit,Desk,18–39,,,,,1.8
+2301,2026-10-27,With Caravan,11,Return visit,Phone,40–64,Simple words,0,1,0,3.9
+2302,2026-10-27,With Caravan,11,Return visit,Phone,65–79,Simple words,0,1,0,1.2
+2303,2026-10-27,With Caravan,11,Lab only,Desk,65–79,,,,,3
+2304,2026-10-27,With Caravan,11,Same-day add-on,Phone,40–64,Medical terms,1,1,0,0.9
+2305,2026-10-27,With Caravan,11,Return visit,Phone,40–64,Medical terms,1,1,0,2.8
+2306,2026-10-27,With Caravan,11,Lab only,Desk,65–79,,,,,2.3
+2307,2026-10-27,With Caravan,12,New patient,Desk,18–39,,,,,2.4
+2308,2026-10-27,With Caravan,13,Lab only,Desk,65–79,,,,,2.9
+2309,2026-10-27,With Caravan,13,Return visit,Desk,80+,,,,,4.9
+2310,2026-10-27,With Caravan,13,Return visit,Phone,18–39,,,1,0,2.4
+2311,2026-10-27,With Caravan,13,Return visit,Desk,40–64,,,,,1.3
+2312,2026-10-27,With Caravan,14,Same-day add-on,Phone,65–79,Medical terms,1,1,0,2.6
+2313,2026-10-27,With Caravan,14,New patient,Desk,40–64,,,,,10.6
+2314,2026-10-27,With Caravan,14,Same-day add-on,Desk,40–64,,,,,4
+2315,2026-10-27,With Caravan,14,New patient,Desk,18–39,,,,,1.4
+2316,2026-10-27,With Caravan,14,Lab only,Desk,40–64,,,,,3.6
+2317,2026-10-27,With Caravan,14,Return visit,Phone,65–79,Medical terms,1,1,0,1.8
+2318,2026-10-27,With Caravan,14,New patient,Desk,80+,,,,,2.5
+2319,2026-10-27,With Caravan,15,Same-day add-on,Phone,65–79,Medical terms,1,1,1,1.8
+2320,2026-10-27,With Caravan,15,Same-day add-on,Phone,65–79,Medical terms,1,1,0,1.8
+2321,2026-10-27,With Caravan,15,Lab only,Desk,40–64,,,,,4.7
+2322,2026-10-27,With Caravan,16,Same-day add-on,Phone,18–39,Medical terms,1,1,0,1.5
+2323,2026-10-27,With Caravan,16,Return visit,Desk,80+,,,,,1.8
+2324,2026-10-27,With Caravan,16,Lab only,Desk,65–79,,,,,5.1
+2325,2026-10-27,With Caravan,16,Lab only,Desk,18–39,,,,,2

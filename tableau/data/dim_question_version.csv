@@ -1,0 +1,16 @@
+question_version_key,question_set,version,published_on,question_no,question
+1,Return visit,2,2026-09-18,1,Q1 Phone and address
+2,Return visit,2,2026-09-18,2,Q2 Medicines
+3,Return visit,2,2026-09-18,3,Q3 Medicine follow-up
+4,Return visit,2,2026-09-18,4,Q4 Reason for visit
+5,Return visit,2,2026-09-18,5,Q5 Insurance
+6,Return visit,3,2026-10-02,1,Q1 Phone and address
+7,Return visit,3,2026-10-02,2,Q2 Medicines
+8,Return visit,3,2026-10-02,3,Q3 Medicine follow-up
+9,Return visit,3,2026-10-02,4,Q4 Reason for visit
+10,Return visit,3,2026-10-02,5,Q5 Insurance
+11,Return visit,4,2026-10-20,1,Q1 Phone and address
+12,Return visit,4,2026-10-20,2,Q2 Medicines
+13,Return visit,4,2026-10-20,3,Q3 Medicine follow-up
+14,Return visit,4,2026-10-20,4,Q4 Reason for visit
+15,Return visit,4,2026-10-20,5,Q5 Insurance
