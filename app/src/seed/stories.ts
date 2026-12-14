@@ -1,6 +1,6 @@
 import { MR_TYPE, MRN_SYSTEM, NPI_SYSTEM, PRONOUNS_URL, ROUTINE_SYSTEM, testData } from '../fhir/caravan.ts'
 import type { Address, Appointment, Coverage, HumanName, Location, MedicationRequest, Patient, Practitioner, ServiceRequest } from '../fhir/types'
-import { at, DEMO_DAY, hm, ROUTINES, type RoutineId } from './day.ts'
+import { at, DEMO_DAY, hm, ROUTINES, TOWN, type RoutineId } from './day.ts'
 
 // Hand-written patients, each showing a problem the desk runs into.
 // They share the demo day with the Synthea patients.
@@ -65,7 +65,7 @@ export const STORIES: Story[] = [
     name: [official('Thomas', 'Kerr')],
     gender: 'male',
     birthDate: '1961-07-02',
-    phone: '(507) 555-0110',
+    phone: '(555) 555-0110',
     plan: { name: 'Northstar Health Plan', memberId: 'KTR-310-552', end: '2026-12-31' },
     visit: { time: '10:20', routine: 'lab', status: 'checked-in' },
   },
@@ -76,7 +76,7 @@ export const STORIES: Story[] = [
     name: [{ use: 'official', text: 'Nguyen Thi Lan', family: 'Nguyen', given: ['Thi', 'Lan'] }],
     gender: 'female',
     birthDate: '1974-11-19',
-    phone: '(507) 555-0123',
+    phone: '(555) 555-0123',
     plan: { name: 'Prairie Lake Health', memberId: 'PLH-204-871', end: '2026-12-31' },
     visit: { time: '10:30', routine: 'new', status: 'arrived', doctor: 'osei', specialty: 'Cardiology' },
   },
@@ -86,7 +86,7 @@ export const STORIES: Story[] = [
     name: [official('Aamina', 'Warsame'), { use: 'usual', family: 'Warsame', given: ['Amina'] }],
     gender: 'female',
     birthDate: '1988-03-14',
-    phone: '(507) 555-0142',
+    phone: '(555) 555-0142',
     plan: { name: 'Northstar Health Plan', memberId: 'XJH-448-210', end: '2026-09-30' },
     language: ['so', 'Somali'],
     pronouns: 'she/her',
@@ -99,7 +99,7 @@ export const STORIES: Story[] = [
     name: [{ use: 'official', family: 'Warsame Abdi', given: ['Amina'] }],
     gender: 'female',
     birthDate: '1988-03-14',
-    phone: '507-555-0142',
+    phone: '555-555-0142',
     plan: { name: 'Northstar Health Plan', memberId: 'xjh448210' },
   },
   {
@@ -108,7 +108,7 @@ export const STORIES: Story[] = [
     name: [official('Rosa', 'Delgado')],
     gender: 'female',
     birthDate: '1957-05-30',
-    phone: '(507) 555-0156',
+    phone: '(555) 555-0156',
     plan: { name: 'Medicare', memberId: 'RDM-557-309' },
     visit: { time: '10:45', routine: 'lab', status: 'booked', performer: 'Radiology', service: 'Imaging', note: 'Prior chart lists SSN [number hidden], please update.' },
   },
@@ -118,7 +118,7 @@ export const STORIES: Story[] = [
     name: [official('Daniel', 'Lee')],
     gender: 'male',
     birthDate: '1990-01-08',
-    phone: '(507) 555-0164',
+    phone: '(555) 555-0164',
     plan: { name: 'Red Pine Health Plan', memberId: 'DLR-901-412', end: '2026-12-31' },
     visit: { time: '11:00', routine: 'return', status: 'booked', doctor: 'shah', specialty: 'Endocrinology' },
   },
@@ -128,7 +128,7 @@ export const STORIES: Story[] = [
     name: [{ use: 'official', text: 'Sukarni', given: ['Sukarni'] }],
     gender: 'male',
     birthDate: '1949-09-23',
-    phone: '(507) 555-0178',
+    phone: '(555) 555-0178',
     plan: { name: 'Medicare', memberId: 'SKM-327-500' },
     language: ['id', 'Indonesian'],
     visit: { time: '11:15', routine: 'new', status: 'booked', doctor: 'brandt', specialty: 'Neurology' },
@@ -139,7 +139,7 @@ export const STORIES: Story[] = [
     name: [official('Marcus', 'Webb')],
     gender: 'male',
     birthDate: '1962-04-02',
-    phone: '(507) 555-0189',
+    phone: '(555) 555-0189',
     plan: { name: 'Northstar Health Plan', memberId: 'MWN-876-511', end: '2024-12-31' },
     visit: { time: '11:30', routine: 'sameday', status: 'arrived', doctor: 'patel' },
   },
@@ -150,8 +150,8 @@ export const STORIES: Story[] = [
     name: [official('Dorothy', 'Wallace')],
     gender: 'female',
     birthDate: '1948-06-12',
-    phone: '(507) 555-0187',
-    address: { line: ['418 Birchwood Lane', 'Apt 2'], city: 'Owatonna', state: 'MN', postalCode: '55060' },
+    phone: '(555) 555-0187',
+    address: { line: ['418 Birchwood Lane', 'Apt 2'], ...TOWN },
     plan: { name: 'Northstar Health Plan', memberId: 'NHP-221-4410', end: '2026-12-31' },
     meds: [
       ['Lisinopril 10 mg tablet', '1 tab PO daily (AM)', '1 pill every morning'],
@@ -167,7 +167,7 @@ export const STORIES: Story[] = [
     name: [official('Harold', 'Bennett')],
     gender: 'male',
     birthDate: '1955-02-09',
-    phone: '(507) 555-0193',
+    phone: '(555) 555-0193',
     plan: { name: 'Medicare', memberId: 'HBM-954-712' },
     course: { of: 28, started: '2026-10-13' },
     visit: {

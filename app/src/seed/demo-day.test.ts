@@ -3,7 +3,7 @@ import committedJson from '../../fixtures/demo-day/bundle.json'
 import { checkCoverageEnd } from '../checks/dates'
 import type { AnyResource, Appointment, Bundle, Coverage, MedicationRequest, Patient, Practitioner, ServiceRequest } from '../fhir/types'
 import { WORDING_URL } from '../fhir/caravan'
-import { DEMO_DAY, ROUTINES } from './day'
+import { DEMO_DAY, ROUTINES, TOWN } from './day'
 import { buildDemoDay, type SyntheaOutput } from './demo-day'
 
 // a small stand-in for Synthea output, with the fields the seed has to drop
@@ -27,7 +27,7 @@ function synthea(n: number, change: (patient: AnyResource, i: number) => void = 
       ],
       gender: 'female',
       birthDate: '1950-01-01',
-      address: [{ extension: [{ url: 'http://hl7.org/fhir/StructureDefinition/geolocation' }], line: ['1 Main St'], city: 'Hastings', state: 'MN', postalCode: '55033' }],
+      address: [{ extension: [{ url: 'http://hl7.org/fhir/StructureDefinition/geolocation' }], line: ['1 Main St'], city: 'Realtown', state: 'ZZ', postalCode: '12345' }],
     }
     change(patient, i)
     const med = (k: number, status: string) => ({
@@ -56,7 +56,7 @@ function synthea(n: number, change: (patient: AnyResource, i: number) => void = 
         id: `dr${i}`,
         identifier: [{ system: 'http://hl7.org/fhir/sid/us-npi', value: `999999000${i}` }],
         name: [{ family: `Doc${i}`, given: ['Ada'], prefix: ['Dr.'] }],
-        telecom: [{ system: 'phone', value: '5075550100' }],
+        telecom: [{ system: 'phone', value: '5555550100' }],
         address: [{ line: ['1 Hospital Rd'] }],
         gender: 'male',
       },
@@ -167,6 +167,12 @@ describe.each([
   it('saves a "Simple words" choice for five patients', () => {
     const choices = patients.flatMap((p) => p.extension?.filter((e) => e.url === WORDING_URL) ?? [])
     expect(choices).toEqual(Array.from({ length: 5 }, () => ({ url: WORDING_URL, valueCode: 'simple' })))
+  })
+
+  it('moves every address to the generic town', () => {
+    const addresses = patients.flatMap((p) => p.address ?? [])
+    expect(addresses.length).toBeGreaterThan(40)
+    for (const { city, state, postalCode } of addresses) expect({ city, state, postalCode }).toEqual({ ...TOWN, state: undefined })
   })
 
   it('keeps no ID numbers, demographics, emails or provider contact details', () => {

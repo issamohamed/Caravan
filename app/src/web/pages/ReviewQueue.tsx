@@ -422,7 +422,7 @@ function SimpleFix({ item, onDone }: { item: QueueItem; onDone: () => void }) {
         <Card className="p-6">
           <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-subtle">Referral note (staged copy)</p>
           <p className="mt-2 max-w-2xl font-mono text-[14px] leading-relaxed">
-            Pt referred for imaging of L knee after fall on 10/18. SSN <mark className="rounded-md bg-ink px-1.5 py-0.5 text-white dark:bg-white dark:text-ink">•••-••-4821</mark> on file per pt. Please call daughter (507) 555-0139 with
+            Pt referred for imaging of L knee after fall on 10/18. SSN <mark className="rounded-md bg-ink px-1.5 py-0.5 text-white dark:bg-white dark:text-ink">•••-••-4821</mark> on file per pt. Please call daughter (555) 555-0139 with
             results.
           </p>
         </Card>

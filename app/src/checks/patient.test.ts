@@ -3,7 +3,7 @@ import { MASK } from './masking'
 import { checkPatient, type PatientCheck } from './patient'
 
 const TODAY = '2026-10-28'
-const clean: PatientCheck = { id: 'a', name: 'Thomas Kerr', family: 'Kerr', dob: '1961-07-02', phone: '507-555-0110', memberId: 'ABC-123-456', coverage: { end: '2026-12-31' } }
+const clean: PatientCheck = { id: 'a', name: 'Thomas Kerr', family: 'Kerr', dob: '1961-07-02', phone: '555-555-0110', memberId: 'ABC-123-456', coverage: { end: '2026-12-31' } }
 const checks = (p: Partial<PatientCheck>, records = [clean]) => checkPatient({ ...clean, ...p }, records, TODAY).flags.map((f) => f.check)
 
 describe('checkPatient()', () => {
@@ -23,8 +23,8 @@ describe('checkPatient()', () => {
   })
 
   it('compares the legal name against the other records, but not against itself', () => {
-    const aamina = { id: 'w', name: 'Amina Warsame', legalName: 'Aamina Warsame', family: 'Warsame', dob: '1988-03-14', phone: '(507) 555-0142', memberId: 'XJH-448-210', coverage: { end: '2026-12-31' } }
-    const referral = { id: 'r', name: 'Amina Warsame Abdi', dob: '03/14/1988', phone: '507-555-0142', memberId: 'xjh448210' }
+    const aamina = { id: 'w', name: 'Amina Warsame', legalName: 'Aamina Warsame', family: 'Warsame', dob: '1988-03-14', phone: '(555) 555-0142', memberId: 'XJH-448-210', coverage: { end: '2026-12-31' } }
+    const referral = { id: 'r', name: 'Amina Warsame Abdi', dob: '03/14/1988', phone: '555-555-0142', memberId: 'xjh448210' }
     expect(checkPatient(aamina, [aamina, referral], TODAY).flags.map((f) => f.check)).toEqual(['duplicate', 'preferred-name'])
     expect(checkPatient(aamina, [aamina], TODAY).flags.map((f) => f.check)).toEqual(['preferred-name'])
   })

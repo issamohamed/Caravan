@@ -25,7 +25,7 @@ describe('readability()', () => {
   })
 
   it('ignores numbers and symbols when counting words', () => {
-    expect(readability('Call (507) 555-0187 today.').words).toBe(2)
+    expect(readability('Call (555) 555-0187 today.').words).toBe(2)
   })
 })
 

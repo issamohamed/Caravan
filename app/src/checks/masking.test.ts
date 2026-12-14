@@ -23,7 +23,7 @@ describe('maskIds()', () => {
     expect(maskIds('000-12-3456 and 900123456').ssnShaped).toBe(2)
   })
 
-  it.each(['Call (507) 555-0142', 'Call 507-555-0142', 'Call 507.555.0142', 'Seen 03/14/1988', 'On 2026-10-28', 'ZIP 55901-1234', 'Metformin 500 mg', 'A1C 7.2', 'Ref 12345678'])('leaves %s alone', (value) => {
+  it.each(['Call (555) 555-0142', 'Call 555-555-0142', 'Call 555.555.0142', 'Seen 03/14/1988', 'On 2026-10-28', 'ZIP 00000-1234', 'Metformin 500 mg', 'A1C 7.2', 'Ref 12345678'])('leaves %s alone', (value) => {
     expect(maskIds(value)).toEqual({ text: value, ssnShaped: 0, other: 0 })
   })
 })

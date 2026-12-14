@@ -431,7 +431,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(507) 555-0110",
+            "value": "(555) 555-0110",
             "use": "mobile"
           }
         ],
@@ -498,7 +498,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(507) 555-0123",
+            "value": "(555) 555-0123",
             "use": "mobile"
           }
         ],
@@ -583,7 +583,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(507) 555-0142",
+            "value": "(555) 555-0142",
             "use": "mobile"
           }
         ],
@@ -648,7 +648,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "507-555-0142",
+            "value": "555-555-0142",
             "use": "mobile"
           }
         ],
@@ -713,7 +713,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(507) 555-0156",
+            "value": "(555) 555-0156",
             "use": "mobile"
           }
         ],
@@ -778,7 +778,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(507) 555-0164",
+            "value": "(555) 555-0164",
             "use": "mobile"
           }
         ],
@@ -843,7 +843,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(507) 555-0178",
+            "value": "(555) 555-0178",
             "use": "mobile"
           }
         ],
@@ -908,7 +908,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(507) 555-0189",
+            "value": "(555) 555-0189",
             "use": "mobile"
           }
         ],
@@ -973,7 +973,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(507) 555-0187",
+            "value": "(555) 555-0187",
             "use": "mobile"
           }
         ],
@@ -985,9 +985,8 @@
               "418 Birchwood Lane",
               "Apt 2"
             ],
-            "city": "Owatonna",
-            "state": "MN",
-            "postalCode": "55060",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1050,7 +1049,7 @@
         "telecom": [
           {
             "system": "phone",
-            "value": "(507) 555-0193",
+            "value": "(555) 555-0193",
             "use": "mobile"
           }
         ],
@@ -1127,9 +1126,8 @@
             "line": [
               "685 Batz Trafficway"
             ],
-            "city": "Richfield",
-            "state": "MN",
-            "postalCode": "55423",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1203,9 +1201,8 @@
             "line": [
               "823 Rohan Walk"
             ],
-            "city": "Baxter",
-            "state": "MN",
-            "postalCode": "56401",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1280,9 +1277,8 @@
             "line": [
               "741 Douglas Track Unit 29"
             ],
-            "city": "Lino Lakes",
-            "state": "MN",
-            "postalCode": "55126",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1356,9 +1352,8 @@
             "line": [
               "1055 Miller Vale"
             ],
-            "city": "Northfield",
-            "state": "MN",
-            "postalCode": "55019",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1433,9 +1428,8 @@
             "line": [
               "579 McKenzie Green"
             ],
-            "city": "Eden Prairie",
-            "state": "MN",
-            "postalCode": "55346",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1510,9 +1504,8 @@
             "line": [
               "332 Schulist Underpass"
             ],
-            "city": "New Brighton",
-            "state": "MN",
-            "postalCode": "55112",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1587,9 +1580,8 @@
             "line": [
               "733 Block Haven"
             ],
-            "city": "Edina",
-            "state": "MN",
-            "postalCode": "55416",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1670,9 +1662,8 @@
             "line": [
               "168 Murazik Terrace"
             ],
-            "city": "Plymouth",
-            "state": "MN",
-            "postalCode": "55442",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1747,9 +1738,8 @@
             "line": [
               "1065 Hamill Center Suite 34"
             ],
-            "city": "Cottage Grove",
-            "state": "MN",
-            "postalCode": "55071",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1824,8 +1814,7 @@
             "line": [
               "442 Murazik Track Unit 99"
             ],
-            "city": "Morrison",
-            "state": "MN",
+            "city": "Springfield",
             "postalCode": "00000",
             "country": "US"
           }
@@ -1901,9 +1890,8 @@
             "line": [
               "257 Wiza Forge Suite 31"
             ],
-            "city": "Maplewood",
-            "state": "MN",
-            "postalCode": "55113",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -1978,9 +1966,8 @@
             "line": [
               "574 Keebler Crossing"
             ],
-            "city": "Rochester",
-            "state": "MN",
-            "postalCode": "55902",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2055,9 +2042,8 @@
             "line": [
               "359 Nitzsche Crossing"
             ],
-            "city": "Oakdale",
-            "state": "MN",
-            "postalCode": "55128",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2132,8 +2118,7 @@
             "line": [
               "866 Deckow Lodge Apt 29"
             ],
-            "city": "Severance",
-            "state": "MN",
+            "city": "Springfield",
             "postalCode": "00000",
             "country": "US"
           }
@@ -2209,9 +2194,8 @@
             "line": [
               "1093 Gutmann Trail"
             ],
-            "city": "Minneapolis",
-            "state": "MN",
-            "postalCode": "55405",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2285,9 +2269,8 @@
             "line": [
               "234 Kuhn Gardens Apt 2"
             ],
-            "city": "Minneapolis",
-            "state": "MN",
-            "postalCode": "55414",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2361,9 +2344,8 @@
             "line": [
               "650 Olson Station"
             ],
-            "city": "Elko New Market",
-            "state": "MN",
-            "postalCode": "55020",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2438,9 +2420,8 @@
             "line": [
               "676 Konopelski Vista Unit 69"
             ],
-            "city": "New Prague",
-            "state": "MN",
-            "postalCode": "56071",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2515,9 +2496,8 @@
             "line": [
               "845 Streich View Unit 45"
             ],
-            "city": "St. Paul",
-            "state": "MN",
-            "postalCode": "55116",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2592,9 +2572,8 @@
             "line": [
               "265 Schamberger Rapid Unit 70"
             ],
-            "city": "Foley",
-            "state": "MN",
-            "postalCode": "56329",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2669,9 +2648,8 @@
             "line": [
               "789 Weissnat Burg"
             ],
-            "city": "Fergus Falls",
-            "state": "MN",
-            "postalCode": "56537",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2746,9 +2724,8 @@
             "line": [
               "1004 Feeney Union"
             ],
-            "city": "Andover",
-            "state": "MN",
-            "postalCode": "55303",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2829,9 +2806,8 @@
             "line": [
               "1089 Hahn Way Unit 93"
             ],
-            "city": "Victoria",
-            "state": "MN",
-            "postalCode": "55331",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2912,9 +2888,8 @@
             "line": [
               "142 Christiansen Camp"
             ],
-            "city": "St. Paul",
-            "state": "MN",
-            "postalCode": "55103",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -2989,9 +2964,8 @@
             "line": [
               "1028 Harber Skyway"
             ],
-            "city": "Woodbury",
-            "state": "MN",
-            "postalCode": "55129",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3066,8 +3040,7 @@
             "line": [
               "1094 Bahringer Mill Suite 73"
             ],
-            "city": "Fern",
-            "state": "MN",
+            "city": "Springfield",
             "postalCode": "00000",
             "country": "US"
           }
@@ -3148,9 +3121,8 @@
             "line": [
               "1066 Veum Dale Unit 10"
             ],
-            "city": "Rochester",
-            "state": "MN",
-            "postalCode": "55905",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3225,9 +3197,8 @@
             "line": [
               "910 Balistreri Divide Unit 65"
             ],
-            "city": "Owatonna",
-            "state": "MN",
-            "postalCode": "55060",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3301,9 +3272,8 @@
             "line": [
               "1030 Lehner Branch"
             ],
-            "city": "St. Cloud",
-            "state": "MN",
-            "postalCode": "56303",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3377,9 +3347,8 @@
             "line": [
               "1064 Beatty Parade"
             ],
-            "city": "Waterville",
-            "state": "MN",
-            "postalCode": "56096",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3454,9 +3423,8 @@
             "line": [
               "937 Altenwerth Station"
             ],
-            "city": "St. Paul Park",
-            "state": "MN",
-            "postalCode": "55071",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3531,9 +3499,8 @@
             "line": [
               "421 Barrows Forge Suite 83"
             ],
-            "city": "Minneapolis",
-            "state": "MN",
-            "postalCode": "55455",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3608,8 +3575,7 @@
             "line": [
               "958 Mills Frontage road"
             ],
-            "city": "Grand Lake",
-            "state": "MN",
+            "city": "Springfield",
             "postalCode": "00000",
             "country": "US"
           }
@@ -3685,9 +3651,8 @@
             "line": [
               "889 Farrell Mill Unit 60"
             ],
-            "city": "Robbinsdale",
-            "state": "MN",
-            "postalCode": "55422",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3762,8 +3727,7 @@
             "line": [
               "305 Yundt Heights"
             ],
-            "city": "Cedar Lake",
-            "state": "MN",
+            "city": "Springfield",
             "postalCode": "00000",
             "country": "US"
           }
@@ -3839,9 +3803,8 @@
             "line": [
               "282 Tromp Camp"
             ],
-            "city": "Apple Valley",
-            "state": "MN",
-            "postalCode": "55124",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3916,9 +3879,8 @@
             "line": [
               "336 Klein Well Apt 3"
             ],
-            "city": "Windom",
-            "state": "MN",
-            "postalCode": "56101",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -3993,9 +3955,8 @@
             "line": [
               "1091 Mayert Trace Unit 27"
             ],
-            "city": "Duluth",
-            "state": "MN",
-            "postalCode": "55803",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -4076,9 +4037,8 @@
             "line": [
               "761 Zboncak Gardens"
             ],
-            "city": "New Hope",
-            "state": "MN",
-            "postalCode": "55428",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -4153,9 +4113,8 @@
             "line": [
               "575 Blick Ville"
             ],
-            "city": "Harris",
-            "state": "MN",
-            "postalCode": "55069",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -4230,9 +4189,8 @@
             "line": [
               "479 Haag Camp"
             ],
-            "city": "Marshall",
-            "state": "MN",
-            "postalCode": "56258",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -4307,9 +4265,8 @@
             "line": [
               "368 Marquardt Highlands"
             ],
-            "city": "Wayzata",
-            "state": "MN",
-            "postalCode": "55391",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -4384,9 +4341,8 @@
             "line": [
               "1024 Labadie Estate"
             ],
-            "city": "Greenwald",
-            "state": "MN",
-            "postalCode": "56352",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -4461,9 +4417,8 @@
             "line": [
               "875 Gerhold Forge"
             ],
-            "city": "Andover",
-            "state": "MN",
-            "postalCode": "55304",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],
@@ -4538,9 +4493,8 @@
             "line": [
               "891 Ebert Fort"
             ],
-            "city": "Cottage Grove",
-            "state": "MN",
-            "postalCode": "55016",
+            "city": "Springfield",
+            "postalCode": "00000",
             "country": "US"
           }
         ],

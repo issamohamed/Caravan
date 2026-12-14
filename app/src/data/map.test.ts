@@ -13,7 +13,7 @@ const patient = (id: string, extra: Partial<Patient> = {}): Patient => ({
   id,
   identifier: [{ system: MRN_SYSTEM, value: `S-${id}` }],
   name: [{ use: 'official', family: 'Kerr', given: ['Thomas'] }],
-  telecom: [{ system: 'phone', value: '(507) 555-0110' }],
+  telecom: [{ system: 'phone', value: '(555) 555-0110' }],
   birthDate: '1961-07-02',
   ...extra,
 })

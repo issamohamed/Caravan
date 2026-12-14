@@ -6,7 +6,7 @@ export const patient = {
   visitTime: '11:00 AM',
   provider: 'Dr. Anita Patel',
   place: 'Family Medicine, 2nd floor',
-  phone: '(507) 555-0187',
+  phone: '(555) 555-0187',
   address: '418 Birchwood Lane, Apt 2',
   plan: 'Northstar Health Plan',
   memberEnd: '4410',

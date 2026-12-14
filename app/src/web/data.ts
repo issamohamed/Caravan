@@ -313,7 +313,7 @@ export const queue: QueueItem[] = [
 export const compareFields = [
   { field: 'Legal name', incoming: ['Amina Warsame ', 'Abdi'], existing: ['Aamina', ' Warsame'], result: 'close', why: 'Common spelling variant (Aamina / Amina) plus an added family name' },
   { field: 'Date of birth', incoming: ['03/14/1988'], existing: ['03/14/1988'], result: 'same' },
-  { field: 'Phone', incoming: ['(507) 555-0142'], existing: ['(507) 555-0142'], result: 'same' },
+  { field: 'Phone', incoming: ['(555) 555-0142'], existing: ['(555) 555-0142'], result: 'same' },
   { field: 'Address', incoming: ['1200 Elm St, Apt ', '4B'], existing: ['1200 Elm St, Apt ', '4'], result: 'close', why: 'Same street; unit differs' },
   { field: 'Insurance ID', incoming: ['XJH-448-210'], existing: ['XJH-448-210'], result: 'same' },
   { field: 'Sex', incoming: ['Female'], existing: ['Female'], result: 'same' },

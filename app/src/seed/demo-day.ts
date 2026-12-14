@@ -1,6 +1,6 @@
 import { MR_TYPE, MRN_SYSTEM, NPI_SYSTEM, ROUTINE_SYSTEM, testData, WORDING_URL } from '../fhir/caravan.ts'
 import type { AnyResource, Appointment, Bundle, Claim, Coverage, MedicationRequest, Patient, Practitioner } from '../fhir/types'
-import { at, DEMO_NOW, ROUTINES, type RoutineId } from './day.ts'
+import { at, DEMO_NOW, ROUTINES, TOWN, type RoutineId } from './day.ts'
 import { STORIES, storyResources } from './stories.ts'
 
 // Turns Synthea output into one clinic day. Same input and seed, same day.
@@ -158,7 +158,7 @@ export function buildDemoDay({ patients, practitioners }: SyntheaOutput, seed = 
       telecom: p.telecom?.filter((t) => t.system === 'phone'),
       gender: p.gender,
       birthDate: p.birthDate,
-      address: p.address?.map(({ line, city, state, postalCode, country }) => ({ line, city, state, postalCode, country })),
+      address: p.address?.map(({ line, country }) => ({ line, ...TOWN, country })),
       communication: p.communication,
     } satisfies Patient)
   })

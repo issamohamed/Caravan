@@ -39,7 +39,7 @@ describe('the messy referral file', () => {
   })
 
   it('leaves phone numbers and dates in notes alone', () => {
-    expect(results[5].note).toContain('(507) 555-0161')
+    expect(results[5].note).toContain('(555) 555-0161')
     expect(results[8].note).toContain('10/20/2026')
   })
 })
