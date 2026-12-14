@@ -2,11 +2,32 @@
 
 **The passenger seat of care.** A concept check-in system in two parts: a phone check-in that patients can actually get through, and a front desk app that shows what still needs a person.
 
+**Reading the code?** Start with [`app/src/checks`](app/src/checks), the tested rules behind the flags on the desk board.
+
 ![A patient's phone next to the front desk app. The patient reports pain 7 of 10, and a flag for the nurse appears on their card at the desk.](docs/screenshots/both-sides.jpg)
 
 *Both apps side by side. The patient's pain score travels to the desk and raises a flag for the nurse, with the rule that raised it.*
 
 > All data here is made up. There are no real patients, and this isn't connected to any clinic or health record system.
+
+## The checks
+
+This is the part I'd look at first. Each check is a small function that reads a record and returns flags with a plain reason. None of them change anything.
+
+| Check | What it looks for |
+|---|---|
+| [Duplicates](app/src/checks/duplicates.ts) | Two records that may be one person, scored on name, date of birth, phone and insurance ID. A shared name alone is never enough |
+| [Names](app/src/checks/names.ts) | Spelling variants, initials and name order. These count as close, never as errors |
+| [Dates](app/src/checks/dates.ts) | A date of birth that's blank, unreadable or in the future, and coverage that ended before the visit |
+| [Phone numbers](app/src/checks/phone.ts) | Missing or extra digits |
+| [Masking](app/src/checks/masking.ts) | Numbers shaped like an SSN or another ID, hidden in referral notes |
+| [Treatment day](app/src/checks/treatment.ts) | Answers a nurse should see, such as pain of 7 or more. The limits are sample values |
+
+The tests sit next to each file. There's also a [messy referral file](app/fixtures/referrals/referrals_week43.csv) with problems planted in it, and a [list of the flags it should raise](app/fixtures/referrals/referrals_week43.expected.json).
+
+## The case study
+
+The case study covers the five problems, before and after screens, the rules the build keeps and how I'd measure it. It's a page on the site, so [run the site](#try-it) and open `/case-study/`. To read it here, the text is in [CaseStudy.tsx](app/src/site/CaseStudy.tsx).
 
 ## Why I made this
 
@@ -107,6 +128,11 @@ Then open `/stage/` and press Play to watch a patient's visit run through both a
 - Imports, the review queue, question sets, the audit log and Insights run on sample data written by hand.
 - Card scanning, the camera and voice input are simulated.
 - Editing a question doesn't change the patient app yet.
+
+## Going further
+
+- [How Caravan maps to an Epic environment](docs/epic-mapping.md): where each part would sit, and what would differ in production.
+- [What I'd do with real data](docs/with-real-data.md): the rules I'd want, how I'd measure success, what could go wrong, and what needs a privacy and security review first.
 
 ## Built with
 
