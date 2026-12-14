@@ -1,6 +1,6 @@
 // Gallery screenshots from the production build. Run with `npm run shots`.
 import { chromium } from '@playwright/test'
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { preview } from 'vite'
 
 const SCREENS = JSON.parse(readFileSync('src/site/screens.json', 'utf8'))
@@ -14,9 +14,15 @@ mkdirSync(OUT, { recursive: true })
 const server = await preview({ preview: { port: PORT, strictPort: true, open: false }, logLevel: 'warn' })
 const browser = await chromium.launch()
 
-async function shoot(context, url, path, opts = {}) {
-  const page = await context.newPage()
+// One session per page. With a fixed clock, fades on a second page in the same session never start.
+async function morningPage(options) {
+  const page = await browser.newPage({ reducedMotion: 'reduce', colorScheme: 'light', ...options })
   await page.clock.setFixedTime(MORNING)
+  return page
+}
+
+async function shoot(options, url, path, opts = {}) {
+  const page = await morningPage(options)
   await page.goto(url, { waitUntil: 'networkidle' })
   if (opts.heading) await page.getByRole('heading', { name: opts.heading }).first().waitFor()
   await page.evaluate(() => document.fonts.ready)
@@ -28,8 +34,8 @@ async function shoot(context, url, path, opts = {}) {
 
 // Harold's pain answer on its way to the desk: the story is paused on the step where the
 // desk's flag lights up, and the shot waits until the pulse has landed. Real time, full motion.
-async function shootStage(browser) {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'no-preference', colorScheme: 'light' })
+async function shootStage(browser, path = `${OUT}/stage.jpg`, scale = 1) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale, reducedMotion: 'no-preference', colorScheme: 'light' })
   const page = await context.newPage()
   await page.goto(`${BASE}stage/?persona=harold&chapter=answers`, { waitUntil: 'networkidle' })
   const caption = page.locator('footer [aria-live] p').first()
@@ -38,9 +44,9 @@ async function shootStage(browser) {
   await caption.filter({ hasText: 'Next sends it' }).waitFor({ timeout: 15_000 })
   await page.locator('main svg > g').first().waitFor()
   await page.waitForTimeout(Number(process.env.STAGE_WAIT ?? 600))
-  await page.screenshot({ path: `${OUT}/stage.jpg`, type: 'jpeg', quality: 84 })
+  await page.screenshot({ path, type: 'jpeg', quality: 84 })
   await context.close()
-  console.log(`  ${OUT}/stage.jpg`)
+  console.log(`  ${path}`)
 }
 
 // Sharp (2x) shots for the scroll scenes on the home page, plus where things sit in them,
@@ -58,10 +64,9 @@ async function shootFilm(browser) {
     console.log(`  ${FILM}/${name}.jpg`)
   }
 
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: 'reduce', colorScheme: 'light' })
+  const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }
   for (const id of ['arrival', 'contact', 'brought', 'medlist', 'help', 'done']) {
-    const page = await phone.newPage()
-    await page.clock.setFixedTime(MORNING)
+    const page = await morningPage(phone)
     await page.goto(`${BASE}patient/#${id}`, { waitUntil: 'networkidle' })
     await page
       .getByRole('heading', { name: SCREENS.patient.find((s) => s.id === id).heading })
@@ -72,12 +77,10 @@ async function shootFilm(browser) {
     await save(page, `phone-${id}`)
     await page.close()
   }
-  await phone.close()
 
-  const desk = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce', colorScheme: 'light' })
+  const desk = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 }
   for (const id of ['desk', 'phone']) {
-    const page = await desk.newPage()
-    await page.clock.setFixedTime(MORNING)
+    const page = await morningPage(desk)
     await page.goto(`${BASE}clinic/#/${id}`, { waitUntil: 'networkidle' })
     await page
       .getByRole('heading', { name: SCREENS.clinic.find((s) => s.id === id).heading })
@@ -89,7 +92,6 @@ async function shootFilm(browser) {
     await save(page, `desk-${id}`)
     await page.close()
   }
-  await desk.close()
 
   // Harold through the stage, big enough that neither app is scaled down
   const wide = await browser.newContext({ viewport: { width: 1800, height: 1180 }, deviceScaleFactor: 2, reducedMotion: 'reduce', colorScheme: 'light' })
@@ -144,17 +146,61 @@ async function shootFilm(browser) {
   console.log('  src/site/film.json')
 }
 
+// The dense clinic screens, cropped to the part worth reading. The window is tall enough for the
+// whole page, so charts that fill in on scroll are already drawn. `above` adds room over a page title.
+const DOCS = '../docs/screenshots'
+const README_SHOTS = [
+  { id: 'desk', name: 'desk-board', from: 'Amina Warsame', to: 'How checks work' },
+  { id: 'imports', name: 'imports', from: 'Field mapping', to: 'Check results' },
+  { id: 'review', name: 'review-queue', from: 'Is this the same person?', to: 'Why this was flagged', above: 34 },
+  { id: 'questions', name: 'question-sets', from: 'Return visit check-in', to: 'Medicines: follow-up' },
+  { id: 'insights', name: 'insights', from: 'Insights', to: 'Fairness check: who gets which wording', above: 48 },
+  { id: 'audit', name: 'audit-log', from: 'Audit log', to: 'What happened', above: 40 },
+]
+async function shootReadme(browser) {
+  mkdirSync(DOCS, { recursive: true })
+  await shootStage(browser, `${DOCS}/both-sides.jpg`, 1.25)
+  for (const shot of README_SHOTS) {
+    const page = await morningPage({ viewport: { width: 1440, height: 2300 }, deviceScaleFactor: 1.25 })
+    await page.goto(`${BASE}clinic/#/${shot.id}`, { waitUntil: 'networkidle' })
+    await page.getByRole('heading', { name: shot.from }).last().waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(1500)
+    // from the top of the first card to the bottom of the last one
+    const edge = (text, side) =>
+      page
+        .getByRole('heading', { name: text })
+        .or(page.getByText(text, { exact: true }))
+        .last()
+        .evaluate((el, side) => {
+          let card = el
+          while (card.parentElement && parseFloat(getComputedStyle(card).borderTopLeftRadius) < 18 && card.parentElement.tagName !== 'MAIN') card = card.parentElement
+          const box = parseFloat(getComputedStyle(card).borderTopLeftRadius) < 18 ? el.getBoundingClientRect() : card.getBoundingClientRect()
+          return box[side]
+        }, side)
+    const y = Math.max(0, (await edge(shot.from, 'top')) - (shot.above ?? 12))
+    const bottom = (await edge(shot.to, 'bottom')) + 12
+    await page.screenshot({ path: `${DOCS}/${shot.name}.jpg`, type: 'jpeg', quality: 84, clip: { x: 0, y, width: 1440, height: bottom - y } })
+    await page.close()
+    console.log(`  ${DOCS}/${shot.name}.jpg`)
+  }
+}
+
 try {
+  if (process.argv.includes('--readme')) {
+    await shootReadme(browser)
+    process.exit(0)
+  }
   if (process.argv.includes('--film')) {
     await shootFilm(browser)
     process.exit(0)
   }
   console.log('Patient screens')
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: 'light' })
+  const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }
   for (const sc of SCREENS.patient) await shoot(phone, `${BASE}patient/#${sc.id}`, `${OUT}/patient-${sc.id}.jpg`, { heading: sc.heading })
 
   console.log('Clinic screens')
-  const desk = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: 'light' })
+  const desk = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 }
   for (const sc of SCREENS.clinic) await shoot(desk, `${BASE}clinic/#/${sc.id}`, `${OUT}/clinic-${sc.id}.jpg`, { heading: sc.heading })
   await shoot(desk, `${BASE}design/static-mockups/01-glass-combined/01-desk-board.html`, `${OUT}/mockup-desk-board.jpg`)
 
@@ -164,10 +210,8 @@ try {
   console.log('Scroll scenes')
   await shootFilm(browser)
 
-  console.log('Gallery, for the README')
-  cpSync(OUT, 'dist/shots', { recursive: true })
-  const wide = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: 'light' })
-  await shoot(wide, `${BASE}#patient`, '../docs/screenshots/site-gallery.png', { heading: 'The passenger seat of care.' })
+  console.log('Dense screens, for the README')
+  await shootReadme(browser)
 } finally {
   await browser.close()
   await new Promise((resolve) => server.httpServer.close(resolve))
