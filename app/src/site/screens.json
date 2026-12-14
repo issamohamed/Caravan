@@ -97,6 +97,14 @@
       "desc": "One check-in covers the lab, the treatment and the weekly visit."
     },
     {
+      "id": "treatment",
+      "file": "mobile-15-what-happens",
+      "num": "15",
+      "title": "What happens, and why",
+      "heading": "Your radiation treatment",
+      "desc": "A photo of the machine, why it’s used and what it’s like, before the room."
+    },
+    {
       "id": "pain",
       "file": "mobile-12-pain-today",
       "num": "12",

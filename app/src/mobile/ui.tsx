@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { motion } from 'motion/react'
-import { forwardRef, type ReactNode } from 'react'
+import { forwardRef, useRef, type ReactNode } from 'react'
 import { cn } from '../shared/util'
 import type { Choice, Wording } from './content'
 
@@ -202,38 +202,54 @@ export function Callout({ tone = 'teal', icon, children, live }: { tone?: 'teal'
 }
 
 /** A bottom sheet that stays inside the phone frame. */
-export const Sheet = forwardRef<HTMLDivElement, { open: boolean; onOpenChange: (o: boolean) => void; title: string; description?: string; container: HTMLElement | null; children: ReactNode; tone?: 'light' | 'dark' }>(function Sheet(
-  { open, onOpenChange, title, description, container, children, tone = 'light' },
-  ref,
-) {
-  return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal container={container}>
-        <Dialog.Overlay asChild>
-          <motion.div className="absolute inset-0 z-40 bg-ink/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} />
-        </Dialog.Overlay>
-        <Dialog.Content asChild>
-          <motion.div
-            ref={ref}
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-            className={cn('absolute inset-x-0 bottom-0 z-50 max-h-[88%] overflow-y-auto rounded-t-[2rem] px-6 pb-7 pt-3 font-read focus:outline-none', tone === 'dark' ? 'bg-[#141112] text-white' : 'bg-[#fdf3f4] text-ink [.hc_&]:bg-white')}
+export const Sheet = forwardRef<HTMLDivElement, { open: boolean; onOpenChange: (o: boolean) => void; title: string; description?: string; container: HTMLElement | null; children: ReactNode; tone?: 'light' | 'dark'; fromTop?: boolean }>(
+  function Sheet({ open, onOpenChange, title, description, container, children, tone = 'light', fromTop }, ref) {
+    // sheets open from state, not a Radix trigger, so focus has to be handed back by hand
+    const opener = useRef<HTMLElement | null>(null)
+    return (
+      <Dialog.Root open={open} onOpenChange={onOpenChange}>
+        <Dialog.Portal container={container}>
+          <Dialog.Overlay asChild>
+            <motion.div className="absolute inset-0 z-40 bg-ink/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} />
+          </Dialog.Overlay>
+          {/* a sheet with something to read starts at the top, not on its first button */}
+          <Dialog.Content
+            asChild
+            onOpenAutoFocus={(e) => {
+              opener.current = document.activeElement as HTMLElement | null
+              if (!fromTop) return
+              e.preventDefault()
+              ;(e.target as HTMLElement).focus({ preventScroll: true })
+            }}
+            onCloseAutoFocus={() => {
+              if (opener.current?.isConnected) opener.current.focus({ preventScroll: true })
+            }}
           >
-            <div aria-hidden="true" className={cn('mx-auto mb-4 h-1.5 w-12 rounded-full', tone === 'dark' ? 'bg-white/30' : 'bg-ink/20')} />
-            <Dialog.Title className="text-[1.6rem] font-bold leading-tight">{title}</Dialog.Title>
-            {description ? (
-              <Dialog.Description className={cn('mt-1.5 text-[1.1rem] leading-snug', tone === 'dark' ? 'text-white/75' : 'text-fg-muted')}>{description}</Dialog.Description>
-            ) : (
-              <Dialog.Description className="sr-only">{title}</Dialog.Description>
-            )}
-            <div className="mt-5">{children}</div>
-          </motion.div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
-  )
-})
+            <motion.div
+              ref={ref}
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 36 }}
+              className={cn(
+                'absolute inset-x-0 bottom-0 z-50 max-h-[88%] overflow-y-auto rounded-t-[2rem] px-6 pb-7 pt-3 font-read focus:outline-none',
+                tone === 'dark' ? 'bg-[#141112] text-white' : 'bg-[#fdf3f4] text-ink [.hc_&]:bg-white',
+              )}
+            >
+              <div aria-hidden="true" className={cn('mx-auto mb-4 h-1.5 w-12 rounded-full', tone === 'dark' ? 'bg-white/30' : 'bg-ink/20')} />
+              <Dialog.Title className="text-[1.6rem] font-bold leading-tight">{title}</Dialog.Title>
+              {description ? (
+                <Dialog.Description className={cn('mt-1.5 text-[1.1rem] leading-snug', tone === 'dark' ? 'text-white/75' : 'text-fg-muted')}>{description}</Dialog.Description>
+              ) : (
+                <Dialog.Description className="sr-only">{title}</Dialog.Description>
+              )}
+              <div className="mt-5">{children}</div>
+            </motion.div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    )
+  },
+)
 
 export function Seg<T extends string>({ value, options, onChange, label }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void; label: string }) {
   return (

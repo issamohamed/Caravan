@@ -8,6 +8,8 @@ import { harold } from './content-radonc'
 import { treatmentRows, YourDay } from './screens-radonc'
 import { questionNumber, questionTotal, type Screen } from './state'
 import { Callout, Choices, Progress, Seg, WordingToggle } from './ui'
+import { WhyButton } from './Why'
+import { WHYS } from './content-why'
 
 /* ---------- shared question frame ---------- */
 export function QuestionFrame({ screen, title, sub, children, lead }: { screen: Screen; title: string; sub?: string; children: React.ReactNode; lead?: React.ReactNode }) {
@@ -168,6 +170,7 @@ export function Meds() {
           </motion.div>
         )}
       </AnimatePresence>
+      <WhyButton id="medicines" label="Why we ask this" />
     </QuestionFrame>
   )
 }
@@ -194,6 +197,7 @@ export function Brought() {
           </motion.div>
         )}
       </AnimatePresence>
+      <WhyButton id="medicines" label="Why we ask this" />
     </QuestionFrame>
   )
 }
@@ -254,6 +258,7 @@ export function MedList() {
       <button onClick={() => setSheet('addMed')} className="glass-pill flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-hot text-[1.15rem] font-bold text-hot-700 hover:bg-white/80">
         <Plus size={20} strokeWidth={2.8} aria-hidden="true" /> Add a medicine
       </button>
+      <WhyButton id="medicines" label="Why we ask this" />
     </QuestionFrame>
   )
 }
@@ -477,6 +482,16 @@ export function Done() {
         </span>
       </p>
       <NurseHas what="your medicine list" />
+      <section aria-labelledby="first-h" className="glass overflow-hidden rounded-[1.6rem] text-left [.hc_&]:border-2 [.hc_&]:border-ink">
+        <img src={WHYS.vitals.photo} alt={WHYS.vitals.alt} width={880} height={660} className="h-[11rem] w-full object-cover" />
+        <div className="p-5 pt-4">
+          <h2 id="first-h" className="text-[1.35rem] font-bold leading-tight">
+            {WHYS.vitals[s.wording].title}
+          </h2>
+          <p className="mt-1.5 text-[1.12rem] leading-snug">{WHYS.vitals[s.wording].why}</p>
+          <p className="mt-1.5 text-[1.12rem] leading-snug text-fg-muted">{WHYS.vitals[s.wording].like}</p>
+        </div>
+      </section>
       <div className="grid grid-cols-2 gap-3 text-left">
         <div className="rounded-[1.3rem] bg-white/70 p-4 [.hc_&]:border-2 [.hc_&]:border-ink">
           <p className="text-[1rem] font-bold">Restroom</p>

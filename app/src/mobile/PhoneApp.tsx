@@ -8,7 +8,9 @@ import { useCheckin } from './ctx'
 import { Arrival, Brought, Contact, DeskInstead, Done, Insurance, MedList, Meds, NextLabel, Reason, Review } from './screens'
 import { Appetite, Pain, Plan, Symptoms, Where } from './screens-radonc'
 import { questionNumber, type Screen } from './state'
+import { readAloud, stopReading } from './read-aloud'
 import { BigButton, Sheet } from './ui'
+import { WhySheet } from './Why'
 
 const SCREEN_COMPONENTS: Record<Screen, () => ReactNode> = {
   arrival: Arrival,
@@ -36,7 +38,8 @@ function HeaderButton({ children, onClick, pressed, label, tour }: { children: R
       aria-pressed={pressed}
       aria-label={label}
       className={cn(
-        'flex h-[3.75rem] w-[5.6rem] flex-col items-center justify-center gap-0.5 rounded-[1.1rem] border-2 text-[0.92rem] font-bold leading-none transition-colors',
+        // capped in px, so both buttons still fit at the largest text size
+        'flex h-[3.75rem] w-[5.6rem] max-w-[102px] shrink-0 flex-col whitespace-nowrap items-center justify-center gap-0.5 rounded-[1.1rem] border-2 text-[min(0.92rem,17px)] font-bold leading-none transition-colors',
         pressed ? 'border-teal bg-teal text-white' : 'glass-pill border-[#8c5560]/70 text-ink hover:bg-white/85 [.hc_&]:border-ink [.hc_&]:bg-white',
       )}
     >
@@ -59,35 +62,22 @@ export function PhoneApp() {
     }
     const h = mainRef.current?.querySelector<HTMLElement>('h1')
     window.setTimeout(() => h?.focus({ preventScroll: true }), 320)
-    try {
-      window.speechSynthesis?.cancel()
-    } catch {
-      /* not supported */
-    }
+    stopReading()
     setSpeaking(false)
   }, [s.screen])
 
   const toggleRead = () => {
-    try {
-      const synth = window.speechSynthesis
-      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') throw new Error('no speech')
-      if (speaking) {
-        synth.cancel()
-        setSpeaking(false)
-        return
-      }
-      const root = mainRef.current
-      const parts = [root?.querySelector('h1')?.textContent, root?.querySelector('h1 + p')?.textContent, ...Array.from(root?.querySelectorAll('[role="radiogroup"][aria-labelledby] label') ?? []).map((l) => l.textContent)].filter(Boolean)
-      const u = new SpeechSynthesisUtterance(parts.join('. '))
-      u.rate = 0.9
-      u.onend = () => setSpeaking(false)
-      u.onerror = () => setSpeaking(false)
-      synth.cancel()
-      synth.speak(u)
-      setSpeaking(true)
-    } catch {
-      say('Read aloud isn’t available in this browser.')
+    if (speaking) {
+      stopReading()
+      setSpeaking(false)
+      return
     }
+    const root = mainRef.current
+    const parts = [root?.querySelector('h1')?.textContent, root?.querySelector('h1 + p')?.textContent, ...Array.from(root?.querySelectorAll('[role="radiogroup"][aria-labelledby] label') ?? []).map((l) => l.textContent)].filter(
+      (p) => p !== null && p !== undefined,
+    )
+    if (readAloud(parts, () => setSpeaking(false))) setSpeaking(true)
+    else say('Read aloud isn’t available in this browser.')
   }
 
   const Current = SCREEN_COMPONENTS[s.screen]
@@ -100,12 +90,12 @@ export function PhoneApp() {
         {canGoBack ? (
           <button
             onClick={() => dispatch({ type: 'back' })}
-            className="glass-pill flex h-[3.75rem] items-center gap-1 rounded-[1.1rem] border-2 border-[#8c5560]/70 pl-3 pr-5 text-[1.15rem] font-bold hover:bg-white/85 [.hc_&]:border-ink [.hc_&]:bg-white"
+            className="glass-pill flex h-[3.75rem] items-center gap-1 rounded-[1.1rem] border-2 border-[#8c5560]/70 pl-[12px] pr-[16px] text-[1.15rem] font-bold hover:bg-white/85 [.hc_&]:border-ink [.hc_&]:bg-white"
           >
             <ArrowLeft size={22} strokeWidth={2.6} aria-hidden="true" /> Back
           </button>
         ) : (
-          <Logo size="text-[1.95rem]" className="pl-1 text-ink" />
+          <Logo size="text-[min(31px,7.4vw)]" className="pl-1 text-ink" />
         )}
         <div className="flex gap-2">
           <HeaderButton label="Text size and display" onClick={() => setSheet('display')} tour="display">
@@ -137,7 +127,7 @@ export function PhoneApp() {
 
       <main ref={mainRef} id="phone-main" data-screen={s.screen} data-wording-by={s.wordingBy} data-help={s.help} className="flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-2">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={s.screen} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -28 }} transition={{ duration: 0.26, ease: [0.2, 0.8, 0.2, 1] }}>
+          <motion.div key={s.screen} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -28 }} transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}>
             <Current />
           </motion.div>
         </AnimatePresence>
@@ -230,6 +220,7 @@ export function PhoneApp() {
       </Sheet>
 
       <AddMedSheet />
+      <WhySheet />
       <CameraSheet />
       <Announcer />
     </div>

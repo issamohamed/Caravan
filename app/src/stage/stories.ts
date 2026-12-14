@@ -82,7 +82,25 @@ const harold: Story = {
       note: 'The count comes from his record. He never types it.',
       hold: 4000,
     },
-    { chapter: 'arrive', caption: 'He taps “I’m here for today”.', focus: { side: 'patient', sel: '[data-sync="phone-actions"] > :first-child' }, act: next, hold: 2200 },
+    {
+      chapter: 'arrive',
+      caption: 'Before he starts, he can see the machine, why it’s used and what it’s like.',
+      focus: { side: 'patient', sel: '[role="dialog"]' },
+      note: 'Every stop has a photo and a reason, so nothing in the room is a surprise.',
+      act: (io) => io.click('patient', '[data-stage-id="why-treatment"]'),
+      hold: 4200,
+    },
+    {
+      chapter: 'arrive',
+      caption: 'He taps “I’m here for today”.',
+      focus: { side: 'patient', sel: '[data-sync="phone-actions"] > :first-child' },
+      act: async (io) => {
+        await io.click('patient', '[role="dialog"] button', 'Got it')
+        await io.wait(300)
+        return next(io)
+      },
+      hold: 2200,
+    },
     {
       chapter: 'answers',
       caption: 'Four short questions, once a week. Pain comes first. He taps 7.',

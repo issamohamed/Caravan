@@ -48,6 +48,14 @@ const PROBLEMS: { problem: string; answer: string; links: { label: string; app: 
   },
 ]
 
+const PHOTOS = [
+  { what: 'treatment machine', by: 'Bot1070, Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Varian-like_Linear_Accelerator_for_Precision_Radiation_Therapy.jpg' },
+  { what: 'blood test tube', by: 'rawpixel', url: 'https://www.rawpixel.com/image/3338342/free-photo-image-blood-collection-tube-cc0-creative-commons' },
+  { what: 'pill organizer', by: 'Stevepb, Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:Pill_Organizer_With_Vitamins_And_Medicines.jpg' },
+  { what: 'scale', by: 'rawpixel', url: 'https://www.rawpixel.com/image/5901250/photo-image-public-domain-wooden-black' },
+  { what: 'blood pressure cuff', by: 'rawpixel', url: 'https://www.rawpixel.com/image/6041854/photo-image-public-domain-wood-person' },
+]
+
 const STAGES: { n: number; name: string; what: string; status: 'Done' | 'Now' | 'Later' | 'Set aside' }[] = [
   { n: 0, name: 'Interactive demo', what: 'Both apps, working in the browser on made-up data.', status: 'Done' },
   { n: 1, name: 'Gallery and foundations', what: 'This site, guided tours, unit tests, accessibility checks and CI.', status: 'Done' },
@@ -136,6 +144,13 @@ export function CaseStudy() {
             >
               <Shot src={img('patient', 'help')} app="patient" caption="Help requested" from={-1} />
               <Shot src={img('clinic', 'phone')} app="clinic" caption="What the desk sees" />
+            </BeforeAfter>
+            <BeforeAfter
+              before="A room number and a time. What happens in the room, and why, is left for the patient to ask."
+              after="Each stop on a treatment day has a photo, a reason and what it’s like, in the wording the patient chose. The phone brings up the next one as the day moves along."
+            >
+              <Shot src={img('patient', 'treatment')} app="patient" caption="What happens, and why" from={-1} />
+              <Shot src={img('patient', 'day')} app="patient" caption="Right now" />
             </BeforeAfter>
             <BeforeAfter
               before="Retyping referrals. Each row of a referral file is typed into the record by hand, and mistakes travel with it."
@@ -274,6 +289,23 @@ export function CaseStudy() {
             </a>
           </div>
         </motion.section>
+
+        <section aria-labelledby="photos-h" className="mt-10 text-[14.5px] leading-relaxed text-fg-muted">
+          <h2 id="photos-h" className="font-display text-[16px] font-semibold text-ink">
+            Photo credits
+          </h2>
+          <p className="mt-1 max-w-[80ch]">
+            The photos in the patient app are released under CC0, free to use and change. They were cropped, and maker’s names were removed:{' '}
+            {PHOTOS.map((p, i) => (
+              <span key={p.url}>
+                <a href={p.url} className="font-medium text-accent-fg underline underline-offset-2">
+                  {p.what}
+                </a>{' '}
+                ({p.by}){i < PHOTOS.length - 1 ? ', ' : '.'}
+              </span>
+            ))}
+          </p>
+        </section>
       </main>
 
       <SiteFooter root={ROOT} />

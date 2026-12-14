@@ -5,6 +5,8 @@ import { dayUpdates, harold, painWords, stops, stopTime, weekly } from './conten
 import { useCheckin } from './ctx'
 import { NurseHas, QuestionFrame } from './screens'
 import { Callout, Choices, MultiChoices } from './ui'
+import { WhyButton } from './Why'
+import { WHYS } from './content-why'
 
 /* ---------- the course so far: one dot per treatment ---------- */
 export function TreatmentRing({ given, size = 148 }: { given: number; size?: number }) {
@@ -77,7 +79,7 @@ function StopList({ states, detail }: { states?: StopState[]; detail?: boolean }
       {stops.map((st, i) => {
         const state = states?.[i] ?? 'later'
         return (
-          <li key={st.time} className={cn('glass relative flex gap-3.5 rounded-[1.4rem] p-4 [.hc_&]:border-2 [.hc_&]:border-ink', (state === 'now' || state === 'ready') && 'ring-[3px] ring-hot [.hc_&]:ring-ink')}>
+          <li key={st.time} className={cn('glass relative flex flex-wrap gap-3.5 rounded-[1.4rem] p-4 [.hc_&]:border-2 [.hc_&]:border-ink', (state === 'now' || state === 'ready') && 'ring-[3px] ring-hot [.hc_&]:ring-ink')}>
             <span
               aria-hidden="true"
               className={cn(
@@ -100,6 +102,7 @@ function StopList({ states, detail }: { states?: StopState[]; detail?: boolean }
                 </p>
               )}
             </div>
+            {detail && <WhyButton id={st.why} label="See what happens, and why" about={st.what} />}
           </li>
         )
       })}
@@ -219,6 +222,7 @@ export function Appetite() {
   return (
     <QuestionFrame screen="appetite" title={copy.title} sub={copy.sub}>
       <Choices name="appetite" labelledBy="q-title" choices={q.choices} value={s.answers.appetite} onChange={(v) => dispatch({ type: 'answer', patch: { appetite: v as 'yes' | 'little' | 'no' } })} wording={s.wording} />
+      <WhyButton id="eating" label="Why we ask this" />
     </QuestionFrame>
   )
 }
@@ -250,9 +254,11 @@ export function treatmentRows(s: ReturnType<typeof useCheckin>['s']) {
 
 /* ---------- Your day: moves along as the desk marks each stop ---------- */
 export function YourDay() {
-  const { s } = useCheckin()
+  const { s, setSheet } = useCheckin()
   const update = dayUpdates[s.dayStep]
   const given = s.dayStep >= 3 ? harold.treatment.n : harold.treatment.n - 1
+  const stop = stops[update.stop]
+  const waiting = s.dayStep === 1 || s.dayStep === 3
   const states: StopState[] = stops.map((_, i) => (i < update.stop ? 'done' : i === update.stop ? (s.dayStep === 2 ? 'ready' : 'now') : 'later'))
   return (
     <div className="flex flex-col gap-5 pt-1">
@@ -270,22 +276,44 @@ export function YourDay() {
           You’re checked in for today.
         </h1>
       </div>
-      <section
-        aria-label="Right now"
-        data-stage-id="day-now"
-        data-sync="day-now"
-        className="relative overflow-hidden rounded-[1.8rem] bg-teal-deep p-5 text-white shadow-[0_24px_44px_-22px_rgb(6_41_44/0.9)] [.hc_&]:border-2 [.hc_&]:border-ink"
-      >
-        <p className="flex items-center gap-2 text-[1rem] font-bold text-teal-300">
-          <span aria-hidden="true" className="size-2.5 animate-live-dot rounded-full bg-hot-200" /> Right now
-        </p>
-        <div aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={s.dayStep} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}>
-              <p className="mt-2 text-[1.65rem] font-bold leading-tight">{update.title}</p>
-              <p className="mt-1.5 text-[1.12rem] leading-snug text-white/85">{update.body}</p>
-            </motion.div>
+      <section aria-label="Right now" data-stage-id="day-now" data-sync="day-now" className="relative overflow-hidden rounded-[1.8rem] bg-teal-deep text-white shadow-[0_24px_44px_-22px_rgb(6_41_44/0.9)] [.hc_&]:border-2 [.hc_&]:border-ink">
+        <div className="relative h-[11.5rem] overflow-hidden bg-teal-700">
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={stop.why}
+              src={WHYS[stop.why].photo}
+              alt={WHYS[stop.why].alt}
+              initial={{ opacity: 0, scale: 1.06 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="absolute inset-0 size-full object-cover"
+            />
           </AnimatePresence>
+          <span className="absolute bottom-3 left-4 rounded-full bg-ink px-3 py-1 text-[1rem] font-bold text-white">
+            {waiting && 'Next: '}
+            {stop.what}
+          </span>
+        </div>
+        <div className="p-5 pt-4">
+          <p className="flex items-center gap-2 text-[1rem] font-bold text-teal-300">
+            <span aria-hidden="true" className="size-2.5 animate-live-dot rounded-full bg-hot-200" /> Right now
+          </p>
+          <div aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={s.dayStep} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}>
+                <p className="mt-2 text-[1.65rem] font-bold leading-tight">{update.title}</p>
+                <p className="mt-1.5 text-[1.12rem] leading-snug text-white/85">{update.body}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <button
+            onClick={() => setSheet(`why:${stop.why}`)}
+            className="mt-3.5 flex min-h-14 w-full items-center justify-center rounded-full bg-white px-4 text-[1.12rem] font-bold text-teal-deep hover:bg-mist [.hc_&]:border-2 [.hc_&]:border-ink"
+          >
+            See what happens, and why
+            <span className="sr-only">: {stop.what}</span>
+          </button>
         </div>
       </section>
       <section aria-label="Today’s stops">

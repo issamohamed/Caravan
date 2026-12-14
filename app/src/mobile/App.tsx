@@ -30,6 +30,7 @@ const JUMPS: { route: Route; label: string; group: string }[] = [
   { route: 'done', label: 'Checked in', group: 'Finish' },
   { route: 'help', label: 'Help requested', group: 'Finish' },
   { route: 'plan', label: 'Today’s plan', group: 'Treatment day' },
+  { route: 'treatment', label: 'What happens, with a photo', group: 'Treatment day' },
   { route: 'pain', label: '1 · Pain today', group: 'Treatment day' },
   { route: 'where', label: '2 · Where it hurts', group: 'Treatment day' },
   { route: 'appetite', label: '3 · Eating', group: 'Treatment day' },
@@ -38,11 +39,13 @@ const JUMPS: { route: Route; label: string; group: string }[] = [
 ]
 const GROUPS = ['Start', 'Questions', 'Finish', 'Treatment day']
 
+const startSheet = (route: Route): Sheets => (route === 'treatment' ? 'why:treatment' : 'none')
+
 export function App() {
   const initialRoute = useMemo(() => startRoute(SCREENS, 'arrival'), [])
   const [s, dispatch] = useReducer(reducer, undefined, () => preset(initialRoute, now()))
   const live = useMemo(() => embedded(), [])
-  const [sheet, setSheet] = useState<Sheets>('none')
+  const [sheet, setSheet] = useState<Sheets>(() => startSheet(initialRoute))
   const [scale, setScale] = useState<0 | 1 | 2>(0)
   const [contrast, setContrast] = useState(false)
   const [calm, setCalm] = useState(false)
@@ -58,7 +61,7 @@ export function App() {
   const jump = useCallback((r: string) => {
     const route = r as Route
     dispatch({ type: 'load', state: preset(route, now()) })
-    setSheet('none')
+    setSheet(startSheet(route))
     setActiveJump(route)
     try {
       history.replaceState(null, '', `#${route}`)
@@ -143,6 +146,7 @@ export function App() {
                   <li>Flip the Wording switch on any question.</li>
                   <li>Tap Get help and watch the desk panel.</li>
                   <li>Open Text size for large text and high contrast.</li>
+                  <li>On Today’s plan, tap “See what happens, and why”.</li>
                 </ul>
               </div>
             </aside>

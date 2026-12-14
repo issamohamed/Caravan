@@ -1,13 +1,13 @@
 import { starterMeds, type Med, type MedStatus, type Wording } from './content'
 import { dayUpdates, harold, weekly } from './content-radonc'
 
-export const SCREENS = ['arrival', 'contact', 'meds', 'brought', 'medlist', 'reason', 'insurance', 'review', 'done', 'desk', 'help', 'plan', 'pain', 'where', 'appetite', 'symptoms', 'day'] as const
+export const SCREENS = ['arrival', 'contact', 'meds', 'brought', 'medlist', 'reason', 'insurance', 'review', 'done', 'desk', 'help', 'plan', 'treatment', 'pain', 'where', 'appetite', 'symptoms', 'day'] as const
 export type Route = (typeof SCREENS)[number]
-// 'help' and 'day' are starting points, not screens of their own
-export type Screen = Exclude<Route, 'help' | 'day'>
+// 'help', 'treatment' and 'day' are starting points, not screens of their own
+export type Screen = Exclude<Route, 'help' | 'treatment' | 'day'>
 // a primary care visit, or a radiation oncology treatment day
 export type VisitKind = 'primary' | 'radonc'
-export const TREATMENT_ROUTES: readonly Route[] = ['plan', 'pain', 'where', 'appetite', 'symptoms', 'day']
+export const TREATMENT_ROUTES: readonly Route[] = ['plan', 'treatment', 'pain', 'where', 'appetite', 'symptoms', 'day']
 
 export type Answers = {
   contact: 'same' | 'changed' | null
@@ -173,7 +173,7 @@ function treatmentPreset(route: Route, at: string): State {
   }
   const a = base.answers
   const order: Screen[] = ['plan', 'pain', 'where', 'appetite', 'symptoms']
-  if (route === 'plan') return base
+  if (route === 'plan' || route === 'treatment') return base
   base.events.unshift(ev(at, 'fhir', 'Patient tapped “I’m here for today”', 'Appointment.status = arrived · lab, treatment, visit'))
   const fill: Partial<Answers> = {}
   if (route !== 'pain') fill.pain = 7

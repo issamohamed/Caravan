@@ -1,4 +1,5 @@
 import type { Choice } from './content'
+import type { WhyId } from './content-why'
 
 // Harold's treatment day. It mirrors his record on the demo day; a test keeps the two in step
 // until the patient app reads the data layer itself.
@@ -15,12 +16,20 @@ export const harold = {
   checkinNo: '231',
 }
 
-export type DayStop = { time: string; what: string; where: string; simple: string; medical: string; minutes: string }
+export type DayStop = { time: string; what: string; where: string; simple: string; medical: string; minutes: string; why: WhyId }
 
 export const stops: DayStop[] = [
-  { time: '10:50', what: 'Lab draw', where: 'Lab, room L-12', simple: 'A quick blood test, like every week.', medical: 'Weekly complete blood count.', minutes: 'About 10 minutes' },
-  { time: '11:20', what: 'Radiation treatment', where: 'Treatment Room 3', simple: 'Your treatment. You lie still while the machine works.', medical: 'Fraction 12 of 28.', minutes: 'About 15 minutes' },
-  { time: '11:50', what: 'Weekly visit', where: 'Exam rooms, Lower Level', simple: 'Dr. Lund checks how you’re doing. Staff will weigh you first.', medical: 'On-treatment visit with rooming and weight.', minutes: 'About 20 minutes' },
+  { time: '10:50', what: 'Lab draw', where: 'Lab, room L-12', simple: 'A quick blood test, like every week.', medical: 'Weekly complete blood count.', minutes: 'About 10 minutes', why: 'lab' },
+  { time: '11:20', what: 'Radiation treatment', where: 'Treatment Room 3', simple: 'Your treatment. You lie still while the machine works.', medical: 'Fraction 12 of 28.', minutes: 'About 15 minutes', why: 'treatment' },
+  {
+    time: '11:50',
+    what: 'Weekly visit',
+    where: 'Exam rooms, Lower Level',
+    simple: 'Dr. Lund checks how you’re doing. Staff will weigh you first.',
+    medical: 'On-treatment visit with rooming and weight.',
+    minutes: 'About 20 minutes',
+    why: 'weekly',
+  },
 ]
 
 const clock12 = (t: string) => {

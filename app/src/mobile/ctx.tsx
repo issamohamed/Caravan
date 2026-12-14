@@ -1,7 +1,8 @@
 import { createContext, useContext } from 'react'
 import type { Action, State } from './state'
+import type { WhyId } from './content-why'
 
-export type Sheets = 'none' | 'display' | 'addMed' | 'camera'
+export type Sheets = 'none' | 'display' | 'addMed' | 'camera' | `why:${WhyId}`
 
 export type Ctx = {
   s: State
