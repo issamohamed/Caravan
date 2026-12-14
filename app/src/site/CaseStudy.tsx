@@ -84,7 +84,8 @@ export function CaseStudy() {
             <Words text="Check-in, redesigned from the front desk." delay={0.1} step={0.06} />
           </h1>
           <motion.p {...rise(0.55)} className="mt-5 text-[19px] leading-relaxed text-fg-muted">
-            Caravan is a concept project by a front-desk specialist in primary care. It asks one question: what would check-in look like if it worked for the patients who avoid the kiosk, and for the staff who repeat the same steps all day?
+            Caravan is a concept project by someone who works in clinic operations in the healthcare industry. It asks one question: what would check-in look like if it worked for the patients who avoid the kiosk, and for the staff who
+            repeat the same steps all day?
           </motion.p>
           <motion.div {...rise(0.7)} className="mt-6 flex flex-wrap gap-2">
             <SampleTag />
