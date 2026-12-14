@@ -10,7 +10,7 @@
 
 ## Why I made this
 
-I work in clinic operations in the healthcare industry, and I wanted to bring my own twist to medical intake. The way information moves through reception is dated: it gets asked for, written down, retyped and checked again, often while the patient is standing at the counter.
+I work in clinic operations in the healthcare industry, and I wanted to bring my own twist to medical intake. The way information moves on the backend, to the care team providers who need it, is dated: it gets asked for, written down, retyped and checked again, often while the patient waits.
 
 Caravan is my take on how that could work instead. It goes after five problems:
 
