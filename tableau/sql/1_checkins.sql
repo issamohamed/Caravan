@@ -19,4 +19,5 @@ FROM fact_checkin c
 JOIN dim_date d       ON d.date_key = c.date_key
 JOIN dim_patient p    ON p.patient_key = c.patient_key
 JOIN dim_visit_type v ON v.visit_type_key = c.visit_type_key
-ORDER BY c.checkin_key;
+-- Filled-in rows first: Tableau guesses a field's type from the top of the file, and blanks there turn the 1/0 fields into text.
+ORDER BY c.wording IS NULL, c.channel DESC, c.checkin_key;
